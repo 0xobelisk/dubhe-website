@@ -153,6 +153,7 @@ describe('public product routes', () => {
       expectExternalLink(link as HTMLElement, href)
     }
     expect(screen.getByRole('link', { name: 'Explore Labs' })).toHaveAttribute('href', '/contact')
+    expect(screen.queryByText('Awaiting confirmation')).not.toBeInTheDocument()
   })
 })
 

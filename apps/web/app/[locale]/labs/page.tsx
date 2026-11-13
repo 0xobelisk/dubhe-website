@@ -72,7 +72,7 @@ export default function LabsPage() {
       website: "https://obelisk.build",
       contributions: t.raw('labsList.obelisk.contributions') as string[],
       status: t('labsList.obelisk.status'),
-      team: t('labsList.obelisk.team')
+      team: ""
     },
     {
       name: t('labsList.cyferio.name'),
@@ -82,7 +82,7 @@ export default function LabsPage() {
       website: "https://cyferio.com",
       contributions: t.raw('labsList.cyferio.contributions') as string[],
       status: t('labsList.cyferio.status'),
-      team: t('labsList.cyferio.team')
+      team: ""
     },
     {
       name: t('labsList.numeron.name'),
@@ -332,9 +332,9 @@ export default function LabsPage() {
                     <span className="bg-green-500/20 text-green-400 px-2 py-1 rounded text-xs">
                       {lab.status}
                     </span>
-                    <span className="bg-blue-500/20 text-blue-400 px-2 py-1 rounded text-xs">
+                    {lab.team && <span className="bg-blue-500/20 text-blue-400 px-2 py-1 rounded text-xs">
                       {lab.team}
-                    </span>
+                    </span>}
                   </div>
                 </div>
 
