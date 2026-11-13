@@ -23,25 +23,25 @@ const customStyles = `
     0% { transform: scale(1); opacity: 1; }
     100% { transform: scale(2); opacity: 0; }
   }
-  
+
   @keyframes signal-flow {
     0% { transform: translateX(-100%); opacity: 0; }
     50% { opacity: 1; }
     100% { transform: translateX(100%); opacity: 0; }
   }
-  
+
   @keyframes network-pulse {
     0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.3); }
     50% { box-shadow: 0 0 40px rgba(34, 197, 94, 0.6); }
   }
-  
+
   .channel-gradient {
     background: linear-gradient(135deg, 
       #22c55e 0%, 
       #3b82f6 50%, 
       #8b5cf6 100%);
   }
-  
+
   .network-card {
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -150,15 +150,15 @@ export default function ChannelPage() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: customStyles }} />
-      
-      
+
+
       {/* Hero Section */}
       <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-emerald-900 to-blue-900 overflow-hidden pt-16">
         {/* Background Effects */}
         <div className="absolute inset-0">
           <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-green-500/30 to-blue-500/40 rounded-full blur-3xl"></div>
           <div className="absolute bottom-1/4 left-1/3 w-80 h-80 bg-gradient-to-br from-blue-600/30 to-purple-600/40 rounded-full blur-3xl"></div>
-          
+
           {/* Network visualization */}
           <div className="absolute inset-0 overflow-hidden">
             {isClient && Array.from({ length: 30 }).map((_, i) => {
@@ -167,7 +167,7 @@ export default function ChannelPage() {
               const leftPositions = Array.from({length: 30}, (_, idx) => (idx * 17.3) % 100);
               const durations = Array.from({length: 30}, (_, idx) => 2 + (idx * 0.1) % 3);
               const delays = Array.from({length: 30}, (_, idx) => (idx * 0.067) % 2);
-              
+
               return (
                 <div
                   key={`node-${i}`}
@@ -188,7 +188,7 @@ export default function ChannelPage() {
                 const y1Values = Array.from({length: 15}, (_, idx) => (idx * 31.3) % 100);
                 const x2Values = Array.from({length: 15}, (_, idx) => (idx * 19.7 + 50) % 100);
                 const y2Values = Array.from({length: 15}, (_, idx) => (idx * 27.3 + 50) % 100);
-                
+
                 return (
                   <line
                     key={`line-${i}`}
@@ -210,7 +210,7 @@ export default function ChannelPage() {
         <div className="relative z-10 min-h-screen flex items-center">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
             <div className="text-center">
-              
+
               {/* Badge */}
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
@@ -236,7 +236,7 @@ export default function ChannelPage() {
                     {t('hero.titleHighlight')}
                   </span>
                 </motion.h1>
-                
+
                 <motion.p 
                   className="text-xl text-green-100 max-w-3xl mx-auto leading-relaxed"
                   initial={false}
@@ -246,27 +246,6 @@ export default function ChannelPage() {
                   {t('hero.subtitle')}
                 </motion.p>
               </div>
-
-              {/* Performance Metrics */}
-              <motion.div 
-                className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-4xl mx-auto"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-              >
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.metrics.latency')}</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.metrics.users')}</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-purple-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.metrics.uptime')}</div>
-                </div>
-              </motion.div>
 
               {/* CTA Buttons */}
               <motion.div 
@@ -279,7 +258,7 @@ export default function ChannelPage() {
                   {t('hero.cta1')}
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Link>
-                
+
                 <Link href="https://dubhe.mintlify.app" target="_blank" rel="noopener noreferrer" className="border-2 border-green-400/50 hover:border-green-300 bg-green-900/20 backdrop-blur-sm text-green-100 hover:text-white hover:bg-green-800/30 px-8 py-3 text-lg font-semibold rounded-lg transition-all duration-200 inline-flex items-center justify-center">
                   {t('hero.cta2')}
                 </Link>
@@ -494,7 +473,7 @@ export default function ChannelPage() {
           {/* Network Visualization */}
           <div className="relative w-full max-w-4xl mx-auto h-80 mb-16">
             <div className="absolute inset-0 bg-gradient-to-br from-slate-800/50 to-green-900/50 rounded-2xl border border-green-500/20 backdrop-blur-sm">
-              
+
               {/* Grid Background */}
               <div className="absolute inset-0 opacity-30">
                 <div className="w-full h-full relative">
@@ -531,7 +510,7 @@ export default function ChannelPage() {
                       <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.8" />
                     </linearGradient>
                   </defs>
-                  
+
                   {/* Connection Lines */}
                   <g stroke="url(#connectionGradient)" strokeWidth="0.3" fill="none">
                     {/* Dubhe (main node) to others */}
@@ -556,7 +535,7 @@ export default function ChannelPage() {
                       viewport={{ once: true }}
                       transition={{ duration: 0.8, delay: 0.6 }}
                     />
-                    
+
                     {/* Inter-node connections to form Big Dipper shape */}
                     <motion.line 
                       x1="65" y1="55" x2="45" y2="65"
@@ -638,7 +617,7 @@ export default function ChannelPage() {
                           }}
                         />
                       )}
-                      
+
                       {/* Data pulse rings */}
                       <motion.div 
                         className="absolute inset-0 rounded-full border-2 border-green-400/50"
@@ -654,7 +633,7 @@ export default function ChannelPage() {
                         }}
                       />
                     </div>
-                    
+
                     {/* Node labels */}
                     <motion.div 
                       className={`absolute ${node.primary ? 'top-8' : 'top-6'} left-1/2 transform -translate-x-1/2 whitespace-nowrap`}

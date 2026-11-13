@@ -3,9 +3,8 @@
 import { useState, useEffect } from "react"
 import { m as motion } from "framer-motion"
 import { Button } from "@workspace/ui/components/button"
-import { ArrowRight, TrendingUp, Users, DollarSign, Zap } from "lucide-react"
+import { ArrowRight, DollarSign, Zap } from "lucide-react"
 import Section from "../ui/Section"
-import Card from "../ui/Card"
 import GradientText from "../ui/GradientText"
 import Image from "next/image"
 
@@ -16,40 +15,6 @@ const investmentLinks = {
   deck: "https://docsend.com/view/iqua3sqswib2jbnv",
   scheduleMeeting: "https://calendly.com/dubheengine/30min"
 }
-
-/**
- * 关键指标数据
- */
-const keyMetrics = [
-  {
-    icon: <Users className="w-6 h-6" />,
-    label: "Move Developers",
-    value: "—",
-    trend: "",
-    color: "text-blue-500"
-  },
-  {
-    icon: <DollarSign className="w-6 h-6" />,
-    label: "Revenue Generated", 
-    value: "—",
-    trend: "",
-    color: "text-green-500"
-  },
-  {
-    icon: <Zap className="w-6 h-6" />,
-    label: "Transaction Volume",
-    value: "—",
-    trend: "",
-    color: "text-purple-500"
-  },
-  {
-    icon: <TrendingUp className="w-6 h-6" />,
-    label: "Dev Efficiency",
-    value: "—",
-    trend: "",
-    color: "text-orange-500"
-  }
-]
 
 /**
  * InvestorHero组件 - 投资者导向的Hero区域
@@ -83,7 +48,7 @@ export default function InvestorHero() {
       <div className="absolute top-20 right-20 w-64 h-64 rounded-full filter blur-[80px] bg-green-500 opacity-5 -z-10" />
 
       <div className={`w-full transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-        
+
         {/* 主标题区域 */}
         <motion.div
           className="text-center mb-16"
@@ -96,7 +61,7 @@ export default function InvestorHero() {
               Investor information
             </span>
           </div>
-          
+
           <GradientText
             preset="blue-purple"
             size="4xl"
@@ -105,76 +70,16 @@ export default function InvestorHero() {
           >
             The Infrastructure Powering<br />Move Application Development
           </GradientText>
-          
+
           <p className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed mb-8">
             <strong className="text-white">Move development tooling</strong> —
             Supporting application development with Dubhe tooling.
           </p>
-          
+
           <p className="text-lg text-gray-400 max-w-3xl mx-auto">
             Dubhe simplifies Move development with auto-generated code, one-click deployment, 
             and Web2-level user experience across Sui, Aptos, and emerging Move chains.
           </p>
-        </motion.div>
-
-        {/* 关键指标网格 */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          {keyMetrics.map((metric, index) => (
-            <motion.div
-              key={metric.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-            >
-              <Card variant="glass" padding="lg" className="text-center h-full">
-                <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full bg-gray-800/50 ${metric.color} mb-4`}>
-                  {metric.icon}
-                </div>
-                <div className="text-3xl font-bold text-white mb-2">
-                  {metric.value}
-                </div>
-                <div className="text-sm font-medium text-gray-300 mb-1">
-                  {metric.label}
-                </div>
-                <div className="text-xs text-gray-500">
-                  {metric.trend}
-                </div>
-              </Card>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* 核心价值主张 */}
-        <motion.div
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-        >
-          <Card variant="glass" padding="lg" className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-              <div>
-                <div className="text-4xl font-bold text-blue-400 mb-2">—</div>
-                <div className="text-lg font-semibold text-white mb-2">Code Auto-Generation</div>
-                <div className="text-sm text-gray-400">Generated code depends on the application schema.</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-green-400 mb-2">—</div>
-                <div className="text-lg font-semibold text-white mb-2">Cost Reduction vs Ethereum</div>
-                <div className="text-sm text-gray-400">Verified comparative cost data is not yet published.</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-purple-400 mb-2">—</div>
-                <div className="text-lg font-semibold text-white mb-2">Average Latency</div>
-                <div className="text-sm text-gray-400">Performance depends on workload and configuration.</div>
-              </div>
-            </div>
-          </Card>
         </motion.div>
 
         {/* CTA按钮组 */}
@@ -198,7 +103,7 @@ export default function InvestorHero() {
               <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
           </a>
-          
+
           <a
             href={investmentLinks.scheduleMeeting}
             target="_blank"

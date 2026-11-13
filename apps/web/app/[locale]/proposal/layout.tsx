@@ -4,7 +4,7 @@ import Footer from '@/components/footer'
 
 export const metadata: Metadata = {
   title: 'Dubhe Proposals - Decentralized Governance System',
-  description: 'Dubhe governance information. Historical rules and example referenda await verification; examples are not live treasury or voting data.',
+  description: 'Explore Dubhe governance concepts and access the DubheOS devnet explorer.',
   keywords: [
     'Dubhe proposals',
     'decentralized governance',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Dubhe Proposals - Decentralized Governance System',
-    description: 'Dubhe governance information. Historical rules and example referenda await verification; examples are not live treasury or voting data.',
+    description: 'Explore Dubhe governance concepts and access the DubheOS devnet explorer.',
     url: '/proposal',
     type: 'website',
     images: [
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: 'Dubhe Proposals - Decentralized Governance System',
-    description: 'Dubhe governance information. Historical rules and example referenda await verification; examples are not live treasury or voting data.',
+    description: 'Explore Dubhe governance concepts and access the DubheOS devnet explorer.',
     images: ['/mediakit/dubhe/png/a.png'],
   },
   alternates: {
@@ -46,50 +46,6 @@ export default function ProposalLayout({
 }) {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "GovernmentService",
-            "name": "Dubhe Governance System",
-            "description": "Dubhe governance information. Historical rules and example referenda await verification; examples are not live treasury or voting data.",
-            "url": "https://dubhe.obelisk.build/proposal",
-            "provider": {
-              "@type": "Organization",
-              "name": "Dubhe Foundation"
-            },
-            "serviceType": "Decentralized Governance",
-            "areaServed": "Global",
-            "availableChannel": {
-              "@type": "ServiceChannel",
-              "name": "DubheOS Governance Portal",
-              "description": "Dubhe governance information. Historical rules and example referenda await verification; examples are not live treasury or voting data."
-            },
-            "hasOfferCatalog": {
-              "@type": "OfferCatalog",
-              "name": "Governance Proposals",
-              "itemListElement": [
-                {
-                  "@type": "Offer",
-                  "name": "Treasury Proposals",
-                  "description": "Dubhe governance information. Historical rules and example referenda await verification; examples are not live treasury or voting data."
-                },
-                {
-                  "@type": "Offer",
-                  "name": "Runtime Upgrades",
-                  "description": "Dubhe governance information. Historical rules and example referenda await verification; examples are not live treasury or voting data."
-                },
-                {
-                  "@type": "Offer",
-                  "name": "Governance Changes",
-                  "description": "Dubhe governance information. Historical rules and example referenda await verification; examples are not live treasury or voting data."
-                }
-              ]
-            }
-          })
-        }}
-      />
       <Navigation />
       <main className="pt-16">
         {children}

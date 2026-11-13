@@ -1,6 +1,5 @@
 "use client"
 
-import ContentReviewNotice from "@/components/content-review-notice"
 
 import { useEffect, useState } from "react"
 import { m as motion } from "framer-motion"
@@ -20,7 +19,7 @@ import { useTranslations } from 'next-intl'
 
 export default function AmbassadorPage() {
   const t = useTranslations('ambassador')
-  const review = useTranslations("contentReview")
+
   const [isClient, setIsClient] = useState(false)
 
   useEffect(() => {
@@ -136,14 +135,14 @@ export default function AmbassadorPage() {
 
   return (
     <>
-      
+
       {/* Hero Section */}
       <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-rose-900 to-purple-900 overflow-hidden pt-16">
         {/* Background Effects */}
         <div className="absolute inset-0">
           <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-rose-500/30 to-purple-500/40 rounded-full blur-3xl"></div>
           <div className="absolute bottom-1/4 left-1/3 w-80 h-80 bg-gradient-to-br from-purple-600/30 to-blue-600/40 rounded-full blur-3xl"></div>
-          
+
           {/* Floating elements */}
           <div className="absolute inset-0 overflow-hidden">
             {isClient && Array.from({ length: 20 }).map((_, i) => {
@@ -152,7 +151,7 @@ export default function AmbassadorPage() {
               const leftPositions = [5, 15, 25, 35, 45, 55, 65, 75, 85, 95, 10, 20, 30, 40, 50, 60, 70, 80, 90, 12];
               const durations = [3, 4, 5, 3.5, 4.5, 3.2, 4.2, 5.2, 3.8, 4.8, 3.3, 4.3, 5.3, 3.7, 4.7, 3.1, 4.1, 5.1, 3.6, 4.6];
               const delays = [0, 0.5, 1, 1.5, 2, 0.2, 0.7, 1.2, 1.7, 0.3, 0.8, 1.3, 1.8, 0.1, 0.6, 1.1, 1.6, 0.4, 0.9, 1.4];
-              
+
               return (
                 <div
                   key={`float-${i}`}
@@ -174,7 +173,7 @@ export default function AmbassadorPage() {
         <div className="relative z-10 min-h-screen flex items-center">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
             <div className="text-center">
-              
+
               {/* Badge */}
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
@@ -188,7 +187,7 @@ export default function AmbassadorPage() {
 
               {/* Main Headline */}
               <div className="space-y-6 max-w-5xl mx-auto">
-                <ContentReviewNotice kind="rules" />
+
                 <motion.h1 
                   className="text-5xl lg:text-7xl font-bold text-white leading-tight"
                   initial={{ opacity: 0, y: 20 }}
@@ -201,7 +200,7 @@ export default function AmbassadorPage() {
                     {t('hero.title2')}
                   </span>
                 </motion.h1>
-                
+
                 <motion.p 
                   className="text-xl text-rose-100 max-w-3xl mx-auto leading-relaxed"
                   initial={{ opacity: 0, y: 20 }}
@@ -211,27 +210,6 @@ export default function AmbassadorPage() {
                   {t('hero.subtitle')}
                 </motion.p>
               </div>
-
-              {/* Stats */}
-              <motion.div 
-                className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-4xl mx-auto"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-              >
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-rose-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.stats.activeAmbassadors')}</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-purple-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.stats.countries')}</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.stats.communityReach')}</div>
-                </div>
-              </motion.div>
 
               {/* CTA Buttons */}
               <motion.div 
@@ -244,7 +222,7 @@ export default function AmbassadorPage() {
                   {t('hero.cta1')}
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </a>
-                
+
                 <a href="#responsibilities" className="border-2 border-rose-400/50 hover:border-rose-300 bg-rose-900/20 backdrop-blur-sm text-rose-100 hover:text-white hover:bg-rose-800/30 px-8 py-3 text-lg font-semibold rounded-lg transition-all duration-200 inline-flex items-center justify-center">
                   {t('hero.cta2')}
                 </a>
@@ -312,15 +290,7 @@ export default function AmbassadorPage() {
             >
               {t('ambassadorsSection.title')}
             </motion.h2>
-            <motion.p 
-              className="text-lg text-gray-300 max-w-3xl mx-auto"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              {t('ambassadorsSection.description')}
-            </motion.p>
+
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -372,10 +342,7 @@ export default function AmbassadorPage() {
                     <span className="text-gray-400 text-sm">{t('ambassadorsSection.expertise')}</span>
                     <span className="text-white text-sm">{ambassador.expertise}</span>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-400 text-sm">{t('ambassadorsSection.projectsLed')}</span>
-                    <span className="text-rose-400 font-semibold text-sm">{review("pending")}</span>
-                  </div>
+
                 </div>
               </motion.div>
             ))}

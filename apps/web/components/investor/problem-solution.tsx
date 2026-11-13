@@ -8,18 +8,6 @@ import Card from "../ui/Card"
 import GradientText from "../ui/GradientText"
 
 /**
- * 市场背景数据
- */
-const marketContext = {
-  title: "Move Ecosystem: Developer Tooling Ecosystem",
-  moveDevs: "—",
-  timeFrame: "",
-  ethereumDevs: "—",
-  comparison: "Comparative ecosystem figures await verification",
-  insight: "Strong network effects but high friction hurts entire ecosystem"
-}
-
-/**
  * 问题数据配置
  */
 const problems = [
@@ -29,7 +17,7 @@ const problems = [
     title: "Development Costs",
     description: "Same dApp development costs significantly more on Move chains",
     impact: "Barriers preventing mass developer adoption",
-    stats: "Comparative cost figures await verification",
+    stats: "",
     color: "from-red-500 to-pink-500"
   },
   {
@@ -111,73 +99,6 @@ export default function ProblemSolution() {
       className="relative"
     >
       <div className={`transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-        
-        {/* 市场背景 */}
-        <motion.div
-          className="mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <Card variant="glass" padding="lg" className="max-w-6xl mx-auto">
-            <div className="text-center mb-8">
-              <GradientText
-                preset="green-blue"
-                size="2xl"
-                weight="bold"
-                className="mb-4"
-              >
-                {marketContext.title}
-              </GradientText>
-              <p className="text-lg text-gray-300 max-w-4xl mx-auto">
-                {marketContext.insight}
-              </p>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-              <div className="space-y-4">
-                <div className="text-5xl font-bold text-blue-400">
-                  {marketContext.moveDevs}
-                </div>
-                <div className="text-lg font-semibold text-white">
-                  Move Stack Developers
-                </div>
-                <div className="text-sm text-gray-400">
-                  Active in {marketContext.timeFrame}
-                </div>
-              </div>
-              
-              <div className="flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-lg font-semibold text-purple-400 mb-2">vs</div>
-                  <div className="text-sm text-gray-400">
-                    Comparative figures<br />await verification
-                  </div>
-                </div>
-              </div>
-              
-              <div className="space-y-4">
-                <div className="text-5xl font-bold text-gray-500">
-                  {marketContext.ethereumDevs}
-                </div>
-                <div className="text-lg font-semibold text-gray-400">
-                  Ethereum Developers
-                </div>
-                <div className="text-sm text-gray-500">
-                  Established ecosystem
-                </div>
-              </div>
-            </div>
-            
-            <div className="mt-8 text-center">
-              <p className="text-base text-gray-300 max-w-3xl mx-auto">
-                <strong className="text-white">{marketContext.comparison}</strong> — 
-                demonstrating massive growth potential, but current friction prevents mass adoption.
-              </p>
-            </div>
-          </Card>
-        </motion.div>
 
         {/* 问题与解决方案切换 */}
         <motion.div
@@ -244,7 +165,7 @@ export default function ProblemSolution() {
                         {problem.description}
                       </p>
                     </div>
-                    
+
                     <div className="space-y-4">
                       <div className="bg-gray-800/50 rounded-lg p-4 border border-gray-700">
                         <div className="text-sm font-semibold text-red-400 mb-2">
@@ -256,15 +177,15 @@ export default function ProblemSolution() {
                         </p>
                       </div>
                     </div>
-                    
-                    <div className="bg-gray-900/50 rounded-lg p-4 border border-gray-600">
+
+                    {problem.stats && <div className="bg-gray-900/50 rounded-lg p-4 border border-gray-600">
                       <div className="text-sm font-semibold text-blue-400 mb-2">
                         Data Point
                       </div>
                       <p className="text-gray-300 text-sm">
                         {problem.stats}
                       </p>
-                    </div>
+                    </div>}
                   </div>
                 </Card>
               </motion.div>
@@ -294,7 +215,7 @@ export default function ProblemSolution() {
                 {solution.subtitle}
               </p>
             </div>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {solution.benefits.map((benefit, index) => (
                 <motion.div
@@ -308,15 +229,15 @@ export default function ProblemSolution() {
                     <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-green-500/10 text-green-400 mb-6">
                       {benefit.icon}
                     </div>
-                    
+
                     <h3 className="text-xl font-bold text-white mb-4">
                       {benefit.title}
                     </h3>
-                    
+
                     <p className="text-gray-300 mb-6 leading-relaxed">
                       {benefit.description}
                     </p>
-                    
+
                     <div className="bg-green-500/10 rounded-lg p-4 border border-green-500/20">
                       <div className="text-sm font-semibold text-green-400 mb-1">
                         Result

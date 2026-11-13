@@ -1,6 +1,5 @@
 "use client"
 
-import ContentReviewNotice from "@/components/content-review-notice"
 
 import { useEffect, useState } from "react"
 import { m as motion } from "framer-motion"
@@ -152,14 +151,14 @@ export default function ModeratorsPage() {
 
   return (
     <>
-      
+
       {/* Hero Section */}
       <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-emerald-900 to-blue-900 overflow-hidden pt-16">
         {/* Background Effects */}
         <div className="absolute inset-0">
           <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-emerald-500/30 to-blue-500/40 rounded-full blur-3xl"></div>
           <div className="absolute bottom-1/4 left-1/3 w-80 h-80 bg-gradient-to-br from-blue-600/30 to-emerald-600/40 rounded-full blur-3xl"></div>
-          
+
           {/* Floating shield elements */}
           <div className="absolute inset-0 overflow-hidden">
             {isClient && Array.from({ length: 15 }).map((_, i) => {
@@ -168,7 +167,7 @@ export default function ModeratorsPage() {
               const leftPositions = [8, 22, 36, 50, 64, 78, 92, 14, 28, 42, 56, 70, 84, 98, 16];
               const durations = [3, 4, 5, 3.5, 4.5, 3.2, 4.2, 5.2, 3.8, 4.8, 3.3, 4.3, 5.3, 3.7, 4.7];
               const delays = [0, 0.4, 0.8, 1.2, 1.6, 0.2, 0.6, 1.0, 1.4, 1.8, 0.3, 0.7, 1.1, 1.5, 1.9];
-              
+
               return (
                 <div
                   key={`shield-${i}`}
@@ -190,7 +189,7 @@ export default function ModeratorsPage() {
         <div className="relative z-10 min-h-screen flex items-center">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
             <div className="text-center">
-              
+
               {/* Badge */}
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
@@ -204,7 +203,7 @@ export default function ModeratorsPage() {
 
               {/* Main Headline */}
               <div className="space-y-6 max-w-5xl mx-auto">
-                <ContentReviewNotice kind="rules" />
+
                 <motion.h1 
                   className="text-5xl lg:text-7xl font-bold text-white leading-tight"
                   initial={{ opacity: 0, y: 20 }}
@@ -217,7 +216,7 @@ export default function ModeratorsPage() {
                     {t('hero.title2')}
                   </span>
                 </motion.h1>
-                
+
                 <motion.p 
                   className="text-xl text-emerald-100 max-w-3xl mx-auto leading-relaxed"
                   initial={{ opacity: 0, y: 20 }}
@@ -227,27 +226,6 @@ export default function ModeratorsPage() {
                   {t('hero.subtitle')}
                 </motion.p>
               </div>
-
-              {/* Stats */}
-              <motion.div 
-                className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-4xl mx-auto"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-              >
-                <div className="text-center flex flex-col items-center justify-center">
-                  <div className="text-3xl font-bold text-emerald-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.stats.coverage')}</div>
-                </div>
-                <div className="text-center flex flex-col items-center justify-center">
-                  <div className="text-3xl font-bold text-blue-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.stats.activeModerators')}</div>
-                </div>
-                <div className="text-center flex flex-col items-center justify-center">
-                  <div className="text-3xl font-bold text-purple-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.stats.membersProtected')}</div>
-                </div>
-              </motion.div>
 
               {/* CTA Buttons */}
               <motion.div 
@@ -265,7 +243,7 @@ export default function ModeratorsPage() {
                   {t('hero.cta1')}
                   <ArrowRight className="w-5 h-5 inline ml-2" />
                 </a>
-                
+
                 <a href="#guidelines" className="border-2 border-emerald-400/50 hover:border-emerald-300 bg-emerald-900/20 backdrop-blur-sm text-emerald-100 hover:text-white hover:bg-emerald-800/30 px-8 py-3 text-lg font-semibold rounded-lg transition-all duration-200 inline-flex items-center justify-center">
                   {t('hero.cta2')}
                 </a>
@@ -333,15 +311,7 @@ export default function ModeratorsPage() {
             >
               {t('moderatorsSection.title')}
             </motion.h2>
-            <motion.p 
-              className="text-lg text-gray-300 max-w-3xl mx-auto"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              {t('moderatorsSection.description')}
-            </motion.p>
+
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

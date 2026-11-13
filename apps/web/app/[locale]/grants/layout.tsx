@@ -4,7 +4,7 @@ import Footer from '@/components/footer'
 
 export const metadata: Metadata = {
   title: 'Foundation Grants - Open Source Funding Program',
-  description: 'Dubhe ecosystem grant information. Historical terms and funding availability await confirmation; contact the team for current details.',
+  description: 'Explore Dubhe ecosystem development tracks and contact the team about grant enquiries.',
   keywords: [
     'Dubhe Foundation grants',
     'open source funding',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Dubhe Foundation Grants - Open Source Funding',
-    description: 'Dubhe ecosystem grant information. Historical terms and funding availability await confirmation; contact the team for current details.',
+    description: 'Explore Dubhe ecosystem development tracks and contact the team about grant enquiries.',
     url: '/grants',
     type: 'website',
     images: [
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: 'Dubhe Foundation Grants - Open Source Funding',
-    description: 'Dubhe ecosystem grant information. Historical terms and funding availability await confirmation; contact the team for current details.',
+    description: 'Explore Dubhe ecosystem development tracks and contact the team about grant enquiries.',
     images: ['/mediakit/dubhe/png/a.png'],
   },
   alternates: {
@@ -46,22 +46,6 @@ export default function GrantsLayout({
 }) {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FinancialProduct",
-            "name": "Dubhe Foundation Grants",
-            "description": "Dubhe ecosystem grant information. Historical terms and funding availability await confirmation; contact the team for current details.",
-            "provider": {
-              "@type": "Organization",
-              "name": "Dubhe Foundation",
-              "url": "https://dubhe.obelisk.build"
-            },
-          })
-        }}
-      />
       <Navigation />
       <main className="pt-16">
         {children}

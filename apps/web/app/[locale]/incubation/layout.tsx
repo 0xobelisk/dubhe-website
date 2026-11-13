@@ -4,7 +4,7 @@ import Footer from '@/components/footer'
 
 export const metadata: Metadata = {
   title: 'Startup Incubation - Collaborative Ecosystem Program',
-  description: 'Dubhe ecosystem incubation information. Historical program terms and external partner commitments await confirmation.',
+  description: 'Contact the Dubhe team about ecosystem collaboration and incubation enquiries.',
   keywords: [
     'startup incubation',
     'Dubhe Foundation incubation',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Dubhe Foundation Incubation - Collaborative Startup Ecosystem',
-    description: 'Dubhe ecosystem incubation information. Historical program terms and external partner commitments await confirmation.',
+    description: 'Contact the Dubhe team about ecosystem collaboration and incubation enquiries.',
     url: '/incubation',
     type: 'website',
     images: [
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: 'Dubhe Foundation Incubation - Collaborative Startup Ecosystem',
-    description: 'Dubhe ecosystem incubation information. Historical program terms and external partner commitments await confirmation.',
+    description: 'Contact the Dubhe team about ecosystem collaboration and incubation enquiries.',
     images: ['/mediakit/dubhe/png/a.png'],
   },
   alternates: {
@@ -46,22 +46,6 @@ export default function IncubationLayout({
 }) {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "EducationalOrganization",
-            "name": "Dubhe Foundation Incubation",
-            "description": "Dubhe ecosystem incubation information. Historical program terms and external partner commitments await confirmation.",
-            "url": "https://dubhe.obelisk.build/incubation",
-            "founder": {
-              "@type": "Organization",
-              "name": "Dubhe Foundation"
-            },
-          })
-        }}
-      />
       <Navigation />
       <main className="pt-16">
         {children}

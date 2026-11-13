@@ -96,7 +96,6 @@ vi.mock('next-intl/server', async () => {
 })
 
 const params = Promise.resolve({ locale: 'en' })
-const rulesNotice = 'Historical page rules; current validity awaits confirmation. These are not confirmed funding offers or payment records.'
 
 let restoreSpies: Array<() => void> = []
 function trackSpy<T extends { mockRestore: () => void }>(spy: T): T {
@@ -161,20 +160,21 @@ describe('historical program and community contracts', () => {
   it.each([
     ['Incubation', <IncubationPage key="incubation" />, /Build the Next Unicorn Startup/, 'Apply Now'],
     ['Grants', <GrantsPage key="grants" params={params} />, /Fund Your Innovation/, 'Apply for Grant'],
-  ])('%s discloses unconfirmed funding rules and routes applications through contact', (_name, page, heading, primaryCta) => {
+  ])('%s keeps contact entry points without internal review notes or unverified funding metrics', (_name, page, heading, primaryCta) => {
     render(page as React.ReactElement)
     expect(screen.getByRole('heading', { level: 1, name: heading as RegExp })).toBeVisible()
-    expect(screen.getByRole('note')).toHaveTextContent(rulesNotice)
-    expect(screen.getAllByText('Coming Soon').length).toBeGreaterThanOrEqual(3)
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
+    expect(screen.queryByText('Coming Soon')).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: primaryCta as string })).toHaveAttribute('href', '/contact')
   })
 
-  it('Grants labels Numeron as external playtesting, without implying verified grant payments', () => {
+  it('Grants keeps development tracks without publishing unverified awards or funding terms', () => {
     render(<GrantsPage params={params} />)
-    expect(screen.getByText('Numeron')).toBeVisible()
-    expect(screen.getByText('External players invited to playtest')).toBeVisible()
-    expect(screen.getAllByText('Awaiting confirmation').length).toBeGreaterThan(0)
-    expect(screen.getByRole('note')).toHaveTextContent('not confirmed funding offers or payment records')
+    expect(screen.getByRole('heading', { name: 'Infrastructure Grants' })).toBeVisible()
+    expect(screen.queryByText('Numeron')).not.toBeInTheDocument()
+    expect(screen.queryByText('Awaiting confirmation')).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Grant Terms & Conditions' })).not.toBeInTheDocument()
+    expect(screen.queryByText(/All grants are unconditional donations/)).not.toBeInTheDocument()
   })
 
   it('Proposal links specifically to the devnet explorer and referenda and labels its examples', () => {
@@ -183,8 +183,9 @@ describe('historical program and community contracts', () => {
     expect(screen.getByRole('heading', { level: 1, name: /Shape the Future\s*Together/ })).toBeVisible()
     expectExternalLink(screen.getByRole('link', { name: 'DubheOS Devnet' }), `${base}#/explorer`)
     expectExternalLink(screen.getByRole('link', { name: 'View All Referenda' }), `${base}#/referenda`)
-    expect(screen.getAllByRole('note').some(note => note.textContent?.includes('Interface example'))).toBe(true)
-    expect(screen.getAllByRole('note').some(note => note.textContent === rulesNotice)).toBe(true)
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Active Referenda' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Treasury Balance')).not.toBeInTheDocument()
   })
 
   it.each([
@@ -198,28 +199,29 @@ describe('historical program and community contracts', () => {
     }
     expect(container.querySelector(`a[href="${anchor}"]`)).not.toBeNull()
     expect(container.querySelector(anchor as string)).not.toBeNull()
-    expect(screen.getByRole('note')).toHaveTextContent(rulesNotice)
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
+    expect(screen.queryByText('—')).not.toBeInTheDocument()
   })
 
   it('Team keeps named members while clearly withholding unverified roles', () => {
     render(<TeamPage params={params} />)
     expect(screen.getByRole('heading', { level: 1, name: /Meet the Dubhe Foundation Team/ })).toBeVisible()
-    expect(screen.getByRole('note')).toHaveTextContent('Names and current roles are being checked.')
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
     for (const name of ['Jason', 'Joan', 'David', 'Bonnie', 'Liam McKenzie', 'Emily Smith']) {
       expect(screen.getByRole('heading', { name })).toBeVisible()
     }
-    expect(screen.getAllByText('Awaiting confirmation').length).toBeGreaterThanOrEqual(6)
+    expect(screen.queryByText('Awaiting confirmation')).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Join the Team' })).toHaveAttribute('href', '/contact')
   })
 
-  it('Token describes proposed utilities and explicitly withholds allocation and availability claims', () => {
-    render(<TokenPage key="TokenPage" />)
+  it('Token omits unverified supplies, allocation and acquisition controls', () => {
+    render(<TokenPage />)
     expect(screen.getByRole('heading', { level: 1, name: /DUBHE & STARS\s*Token Ecosystem/ })).toBeVisible()
-    expect(screen.getByRole('note')).toHaveTextContent(rulesNotice)
-    expect(screen.getByText('Proposed DUBHE utility — current availability awaits confirmation')).toBeVisible()
-    expect(screen.getByText('Proposed STARS utility — current availability awaits confirmation')).toBeVisible()
-    expect(screen.getByText('Historical allocation categories — quantities and current validity await confirmation')).toBeVisible()
-    expect(screen.getAllByText('Awaiting confirmation').length).toBeGreaterThan(1)
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
+    for (const value of ['1B Supply', '1T', 'Awaiting confirmation', 'Get DUBHE', 'Start Trading']) {
+      expect(screen.queryByText(value)).not.toBeInTheDocument()
+    }
+    expect(screen.getByRole('link', { name: 'Documentation' })).toHaveAttribute('href', 'https://dubhe.mintlify.app')
   })
 
   it('Foundation provides the mission and routes team inquiries to contact', () => {
@@ -231,17 +233,18 @@ describe('historical program and community contracts', () => {
     }
   })
 
-  it('Portal labels sample addresses, schedule and balances as examples', () => {
+  it('Portal hides non-functional reward controls, mock addresses and unlock data', () => {
     render(<PortalPage />)
     expect(screen.getByRole('heading', { level: 1, name: 'Foundation Portal' })).toBeVisible()
-    expect(screen.getAllByRole('note').some(note => note.textContent?.includes('not a verified account or payment record'))).toBe(true)
-    expect(screen.getByText('Example destination address (not a confirmed payout):')).toBeVisible()
-    expect(screen.getByText('Example schedule — current rules awaiting confirmation')).toBeVisible()
-    expect(screen.getAllByText('— DUBHE').length).toBeGreaterThan(1)
-    expect(screen.getByText('Completed')).toBeVisible()
-    expect(screen.getAllByText('Ongoing')).toHaveLength(3)
-    expect(screen.getAllByText('Pending')).toHaveLength(56)
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
+    expect(screen.queryByText(/0x553F/)).not.toBeInTheDocument()
+    expect(screen.queryByText('Daily Unlock Progress')).not.toBeInTheDocument()
+    expect(screen.queryByText('Completed')).not.toBeInTheDocument()
+    expect(screen.queryByText('— DUBHE')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Claim/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Documentation' })).toHaveAttribute('href', 'https://dubhe.mintlify.app')
   })
+
 })
 
 describe('events and public information', () => {
@@ -303,10 +306,9 @@ describe('real home and investor sections', () => {
     expect(within(card as HTMLElement).getByText(/different 2025 hackathon game/)).toBeVisible()
   })
 
-  it('Network statistics withhold unsourced values', () => {
-    render(<NetworkStats />)
-    expect(screen.getAllByText('—')).toHaveLength(4)
-    expect(screen.getByText(/Figures withheld pending verifiable sources/)).toBeVisible()
+  it('Network statistics omit unsourced values and internal review placeholders', () => {
+    const { container } = render(<NetworkStats />)
+    expect(container).toBeEmptyDOMElement()
   })
 
   it('the home product suite includes the three distinct infrastructure products', () => {
@@ -319,24 +321,26 @@ describe('real home and investor sections', () => {
     expect(within(engineCard as HTMLElement).getByText('Code Generation')).toBeVisible()
   })
 
-  it('the full investor page preserves verification notices and traceable contact destinations', async () => {
+  it('the investor page hides internal review placeholders and keeps product navigation and contact links', async () => {
     const user = userEvent.setup()
     const { container } = render(<InvestorPage />)
-    expect(screen.getByText('Verified production metrics are not yet published.')).toBeVisible()
-    await user.click(screen.getByRole('button', { name: 'Metrics Review' }))
-    expect(screen.getByText(/Revenue and product-market fit claims await verifiable sources/)).toBeVisible()
-    expect(screen.getByText('External players have been invited to playtest Numeron')).toBeVisible()
-    expect(screen.getByRole('note')).toHaveTextContent('Names and current roles are being checked.')
-    expect(container.querySelector('a[href^="mailto:"]')).not.toBeNull()
+    expect(container.textContent).not.toMatch(/await(?:s|ing)? (?:confirmation|verification|verifiable)|withheld pending|being checked/i)
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
+    expect(screen.queryByText('—', { exact: true })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Try Live Demo' })).not.toBeInTheDocument()
+    expect(screen.getByText('Henry', { exact: true })).toBeVisible()
+    expect(container.querySelector('a[href="mailto:dubhe@obelisk.build"]')).not.toBeNull()
+    expect(screen.getByRole('link', { name: 'View Investment Deck' })).toHaveAttribute('href', 'https://docsend.com/view/iqua3sqswib2jbnv')
+    expect(screen.getByRole('link', { name: 'Schedule Meeting' })).toHaveAttribute('href', 'https://calendly.com/dubheengine/30min')
     expect(screen.getAllByRole('button', { name: /Dubhe (Engine|Channel|OS)/ }).length).toBeGreaterThanOrEqual(3)
     await user.click(screen.getByRole('button', { name: /Dubhe Channel/ }))
     expect(screen.getByText('Real-time programmable P2P interaction layer that makes blockchain feel like Web2')).toBeVisible()
     await user.click(screen.getByRole('button', { name: /Dubhe OS/ }))
     expect(screen.getByText('Blockchain operating system with native cross-chain support and developer incentive mechanisms')).toBeVisible()
-    await user.click(screen.getByRole('button', { name: 'Tech Adoption' }))
-    expect(screen.getAllByText('Awaiting confirmation').length).toBeGreaterThan(1)
-    await user.click(screen.getByRole('button', { name: 'Community', exact: true }))
-    expect(screen.getByText(/Quantitative community claims await verification/)).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Dubhe Solution', exact: true }))
+    expect(screen.getByText('Schema-Based Code Generation')).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Market Problems', exact: true }))
+    expect(screen.getByText('Development Costs', { exact: true })).toBeVisible()
   })
 })
 
@@ -476,20 +480,18 @@ describe('public route layout and search metadata contracts', () => {
     expect(within(footer).getByRole('link', { name: /Privacy/i })).toHaveAttribute('href', '/en/privacy')
     expect(within(footer).getByRole('link', { name: /Terms/i })).toHaveAttribute('href', '/en/terms')
 
-    const structured = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!)
-    expect(structured['@context']).toBe('https://schema.org')
-    expect(structured['@type']).toBe(schemaType)
-    if (structured.url) {
-      expect(new URL(structured.url).origin).toBe('https://dubhe.obelisk.build')
-    }
-    if (['grants', 'incubation', 'token'].includes(route)) {
-      expect(metadata.description).toMatch(/await confirmation/)
-      expect(metadata.openGraph?.description).toMatch(/await confirmation/)
-      expect(structured.description).toMatch(/await confirmation/)
-    }
-    if (route === 'portal') {
-      expect(metadata.description).toContain('sample data, not a verified account balance or payment record')
-      expect(structured.description).toContain('sample data, not a verified account balance or payment record')
+    const schema = container.querySelector('script[type="application/ld+json"]')
+    if (['grants', 'incubation', 'token', 'portal', 'proposal'].includes(route)) {
+      expect(schema).toBeNull()
+      expect(metadata.description).not.toMatch(/await confirmation|sample data|not a verified/)
+      expect(metadata.openGraph?.description).toBe(metadata.description)
+    } else {
+      const structured = JSON.parse(schema!.textContent!)
+      expect(structured['@context']).toBe('https://schema.org')
+      expect(structured['@type']).toBe(schemaType)
+      if (structured.url) {
+        expect(new URL(structured.url).origin).toBe('https://dubhe.obelisk.build')
+      }
     }
   })
 })

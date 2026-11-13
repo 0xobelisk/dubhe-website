@@ -4,7 +4,7 @@ import Footer from '@/components/footer'
 
 export const metadata: Metadata = {
   title: 'Developer Portal - Tools & Resources',
-  description: 'Example rewards interface. Balances, dates and addresses are sample data, not a verified account balance or payment record.',
+  description: 'Dubhe portal and links to developer documentation.',
   keywords: [
     'Dubhe portal',
     'developer tools',
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Dubhe Developer Portal - Tools & Resources',
-    description: 'Example rewards interface. Balances, dates and addresses are sample data, not a verified account balance or payment record.',
+    description: 'Dubhe portal and links to developer documentation.',
     url: '/portal',
     type: 'website',
   },
@@ -31,23 +31,6 @@ export default function PortalLayout({
 }) {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": "Dubhe Developer Portal",
-            "description": "Example rewards interface. Balances, dates and addresses are sample data, not a verified account balance or payment record.",
-            "url": "https://dubhe.obelisk.build/portal",
-            "applicationCategory": "DeveloperApplication",
-            "provider": {
-              "@type": "Organization",
-              "name": "Dubhe Foundation"
-            }
-          })
-        }}
-      />
       <Navigation />
       <main className="pt-16">
         {children}

@@ -1,6 +1,5 @@
 "use client"
 
-import ContentReviewNotice from "@/components/content-review-notice"
 
 import { useEffect, useState } from "react"
 import { m as motion } from "framer-motion"
@@ -21,7 +20,7 @@ type Params = {
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function TeamPage({params: _params}: {params: Promise<Params>}) {
   const t = useTranslations('team')
-  const review = useTranslations("contentReview")
+
   const [isClient, setIsClient] = useState(false)
 
   useEffect(() => {
@@ -142,7 +141,7 @@ export default function TeamPage({params: _params}: {params: Promise<Params>}) {
         <div className="absolute inset-0">
           <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-blue-500/30 to-purple-500/40 rounded-full blur-3xl"></div>
           <div className="absolute bottom-1/4 left-1/3 w-80 h-80 bg-gradient-to-br from-purple-600/30 to-pink-600/40 rounded-full blur-3xl"></div>
-          
+
           {/* Floating elements */}
           <div className="absolute inset-0 overflow-hidden">
             {isClient && Array.from({ length: 15 }).map((_, i) => {
@@ -150,7 +149,7 @@ export default function TeamPage({params: _params}: {params: Promise<Params>}) {
               const leftPositions = [8, 18, 28, 38, 48, 58, 68, 78, 88, 12, 22, 32, 42, 52, 62];
               const durations = [4, 5, 6, 4.5, 5.5, 4.2, 5.2, 6.2, 4.8, 5.8, 4.3, 5.3, 6.3, 4.7, 5.7];
               const delays = [0, 0.5, 1, 1.5, 2, 0.3, 0.8, 1.3, 1.8, 0.2, 0.7, 1.2, 1.7, 0.4, 0.9];
-              
+
               return (
                 <div
                   key={`float-${i}`}
@@ -172,8 +171,8 @@ export default function TeamPage({params: _params}: {params: Promise<Params>}) {
         <div className="relative z-10 min-h-screen flex items-center">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
             <div className="text-center">
-              <ContentReviewNotice kind="people" />
-              
+
+
               {/* Badge */}
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
@@ -199,7 +198,7 @@ export default function TeamPage({params: _params}: {params: Promise<Params>}) {
                     {t('hero.title').split(' ').slice(2).join(' ')}
                   </span>
                 </motion.h1>
-                
+
                 <motion.p 
                   className="text-xl text-blue-100 max-w-3xl mx-auto leading-relaxed"
                   initial={false}
@@ -209,27 +208,6 @@ export default function TeamPage({params: _params}: {params: Promise<Params>}) {
                   {t('hero.description')}
                 </motion.p>
               </div>
-
-              {/* Stats */}
-              <motion.div 
-                className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-4xl mx-auto"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-              >
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.stats.members')}</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-purple-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.stats.countries')}</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-pink-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.stats.timezones')}</div>
-                </div>
-              </motion.div>
             </div>
           </div>
         </div>
@@ -276,7 +254,6 @@ export default function TeamPage({params: _params}: {params: Promise<Params>}) {
                     </div>
                   </div>
                   <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
-                  <p className="text-blue-400 font-medium mb-2">{member.role}</p>
                   {/* <div className="flex items-center justify-center text-gray-400 text-sm mb-4">
                     <MapPin className="w-4 h-4 mr-1" />
                     {member.location}
@@ -287,19 +264,7 @@ export default function TeamPage({params: _params}: {params: Promise<Params>}) {
                   {member.bio}
                 </p>
 
-                <div className="mb-4">
-                  <h4 className="text-white font-medium mb-2 text-sm">{t('leadership.expertise')}</h4>
-                  <div className="flex flex-wrap gap-1">
-                    {member.expertise.map((skill, skillIndex) => (
-                      <span
-                        key={skillIndex}
-                        className="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+
 
                 {/* <div className="flex justify-center gap-3">
                   {member.social.linkedin && (
@@ -378,10 +343,7 @@ export default function TeamPage({params: _params}: {params: Promise<Params>}) {
                 </div>
                 <h3 className="text-xl font-bold text-white mb-2">{dept.name}</h3>
                 <p className="text-gray-300 mb-4">{dept.description}</p>
-                <div className="flex items-center justify-between">
-                  <span className="text-gray-400 text-sm">{t('join.openPositions')}</span>
-                  <span className="text-blue-400 font-semibold">{review("pending")}</span>
-                </div>
+
               </motion.div>
             ))}
           </div>

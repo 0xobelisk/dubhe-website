@@ -21,24 +21,24 @@ const customStyles = `
     0%, 100% { transform: scale(1); opacity: 0.8; }
     50% { transform: scale(1.05); opacity: 1; }
   }
-  
+
   @keyframes connect-line {
     0% { stroke-dashoffset: 100; }
     100% { stroke-dashoffset: 0; }
   }
-  
+
   @keyframes tech-orbit {
     0% { transform: rotate(0deg) translateX(60px) rotate(0deg); }
     100% { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
   }
-  
+
   .labs-gradient {
     background: linear-gradient(135deg, 
       #06b6d4 0%, 
       #3b82f6 50%, 
       #8b5cf6 100%);
   }
-  
+
   .lab-card {
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -145,15 +145,15 @@ export default function LabsPage() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: customStyles }} />
-      
-      
+
+
       {/* Hero Section */}
       <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-cyan-900 to-blue-900 overflow-hidden pt-16">
         {/* Background Effects */}
         <div className="absolute inset-0">
           <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-cyan-500/30 to-blue-500/40 rounded-full blur-3xl"></div>
           <div className="absolute bottom-1/4 left-1/3 w-80 h-80 bg-gradient-to-br from-blue-600/30 to-purple-600/40 rounded-full blur-3xl"></div>
-          
+
           {/* Tech orbiting elements */}
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
@@ -161,7 +161,7 @@ export default function LabsPage() {
                 // Use deterministic values based on index to avoid hydration mismatch
                 const durations = [12, 15, 18, 21, 24, 27, 30, 33];
                 const delays = [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5];
-                
+
                 return (
                   <div
                     key={`tech-${i}`}
@@ -174,7 +174,7 @@ export default function LabsPage() {
                 );
               })}
             </div>
-            
+
             {/* Floating lab icons */}
             {isClient && Array.from({ length: 12 }).map((_, i) => {
               // Use deterministic values based on index to avoid hydration mismatch
@@ -182,7 +182,7 @@ export default function LabsPage() {
               const leftPositions = [12, 28, 44, 60, 76, 92, 8, 24, 52, 68, 84, 36];
               const durations = [3, 4, 5, 3.5, 4.5, 3.2, 4.2, 5.2, 3.8, 4.8, 3.3, 4.3];
               const delays = [0, 0.5, 1, 1.5, 2, 0.2, 0.7, 1.2, 1.7, 0.3, 0.8, 1.3];
-              
+
               return (
                 <div
                   key={`lab-${i}`}
@@ -204,7 +204,7 @@ export default function LabsPage() {
         <div className="relative z-10 min-h-screen flex items-center">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
             <div className="text-center">
-              
+
               {/* Badge */}
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
@@ -230,7 +230,7 @@ export default function LabsPage() {
                     {t('hero.title2')}
                   </span>
                 </motion.h1>
-                
+
                 <motion.p 
                   className="text-xl text-cyan-100 max-w-3xl mx-auto leading-relaxed"
                   initial={{ opacity: 0, y: 20 }}
@@ -243,19 +243,11 @@ export default function LabsPage() {
 
               {/* Ecosystem Stats */}
               <motion.div 
-                className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-4xl mx-auto"
+                className="grid grid-cols-1 gap-8 mt-12 max-w-4xl mx-auto"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
               >
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-cyan-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.stats.activeLabs')}</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-400 mb-2">—</div>
-                  <div className="text-gray-300">{t('hero.stats.coreEngineers')}</div>
-                </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold text-purple-400 mb-2">Unified</div>
                   <div className="text-gray-300">{t('hero.stats.unifiedVision')}</div>
@@ -273,7 +265,7 @@ export default function LabsPage() {
                   {t('hero.cta1')}
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Link>
-                
+
                 <Link href="/contact" className="border-2 border-cyan-400/50 hover:border-cyan-300 bg-cyan-900/20 backdrop-blur-sm text-cyan-100 hover:text-white hover:bg-cyan-800/30 px-8 py-3 text-lg font-semibold rounded-lg transition-all duration-200 inline-flex items-center justify-center">
                   {t('hero.cta2')}
                 </Link>
@@ -474,12 +466,12 @@ export default function LabsPage() {
                 {index < collaboration.length - 1 && (
                   <div className="hidden lg:block absolute top-8 left-full w-full h-0.5 bg-gradient-to-r from-cyan-500 to-transparent"></div>
                 )}
-                
+
                 {/* Phase number */}
                 <div className="w-16 h-16 mx-auto mb-6 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
                   {index + 1}
                 </div>
-                
+
                 <h3 className="text-xl font-bold text-white mb-4">{phase.phase}</h3>
                 <p className="text-gray-300 leading-relaxed">{phase.description}</p>
               </motion.div>

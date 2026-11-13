@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { m as motion } from "framer-motion"
-import { Rocket, Zap, Globe, Code, DollarSign, Users, ArrowRight, TrendingUp } from "lucide-react"
+import { Rocket, Zap, Globe, Code, DollarSign, Users, TrendingUp } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 import Section from "../ui/Section"
 import Card from "../ui/Card"
@@ -28,7 +28,6 @@ const productSuite = [
     description: "A toolkit that generates Move infrastructure code from schemas so developers can focus on application logic",
     keyBenefits: [
       "Reduce dev time from months to weeks",
-      "Infrastructure cost comparisons await verification",
       "Compatible with Unity, Unreal, Godot",
       "One command deploys to all Move chains"
     ],
@@ -84,7 +83,6 @@ const marketPosition = {
   subtitle: "Move development tooling and infrastructure",
   competitive: [
     { aspect: "Code Generation", dubhe: "Schema-based generation", others: "Manual coding" },
-    { aspect: "UX Performance", dubhe: "Configuration dependent", others: "Comparative benchmark pending" },
     { aspect: "Cross-Chain", dubhe: "Native support", others: "Custom bridges" },
     { aspect: "Developer Tools", dubhe: "All-in-one", others: "Fragmented" }
   ]
@@ -123,7 +121,7 @@ export default function ProductSuite() {
       className="relative"
     >
       <div className={`transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-        
+
         {/* 产品导航 */}
         <motion.div
           className="mb-16"
@@ -167,8 +165,8 @@ export default function ProductSuite() {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            
+          <div className="grid grid-cols-1 gap-12 items-center">
+
             {/* 左侧：产品信息 */}
             <div className="space-y-8">
               <div>
@@ -232,34 +230,6 @@ export default function ProductSuite() {
               </div>
             </div>
 
-            {/* 右侧：演示或可视化 */}
-            <div>
-              <Card variant="glass" padding="lg" className="text-center h-full">
-                <div className="mb-8">
-                  <div className={`inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-gradient-to-r ${currentProduct.color} text-white mb-6`}>
-                    {currentProduct.icon}
-                  </div>
-                  <h3 className="text-2xl font-bold text-white mb-4">
-                    {currentProduct.demo}
-                  </h3>
-                  <div className="bg-gray-900/50 rounded-xl p-8 border border-gray-700 min-h-[200px] flex items-center justify-center">
-                    <div className="text-gray-400">
-                      <div className="w-16 h-16 border-4 border-gray-600 border-t-blue-500 rounded-full animate-spin mx-auto mb-4" />
-                      <p className="text-sm">Interactive Demo</p>
-                      <p className="text-xs">Coming Soon</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <Button
-                  size="lg"
-                  className={`bg-gradient-to-r ${currentProduct.color} hover:opacity-90 text-white border-0 px-6 py-3 font-semibold`}
-                >
-                  Try Live Demo
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </Card>
-            </div>
           </div>
         </motion.div>
 
@@ -346,7 +316,7 @@ export default function ProductSuite() {
               <strong className="text-white"> defensible ecosystem</strong> where each product reinforces the others. 
               Developers who start with one Dubhe product naturally adopt the entire stack.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href={investmentLinks.scheduleMeeting}

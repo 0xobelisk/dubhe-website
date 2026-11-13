@@ -20,7 +20,7 @@ type Project = {
 export default function Ecosystem() {
   const t = useTranslations('home.ecosystem')
   const review = useTranslations('contentReview')
-  
+
   const categories = [
     {
       title: t('categories.defi.title'),
@@ -143,7 +143,7 @@ export default function Ecosystem() {
                       <p className="text-gray-500">{project.history}</p>
                     </div>
                   )}
-                  <div className="inline-flex max-w-full flex-col items-center break-words">
+                  {(project.tvl || project.downloads || project.volume) && <div className="inline-flex max-w-full flex-col items-center break-words">
                     <div className="text-lg font-bold text-purple-600">
                       {project.tvl || project.downloads || project.volume || ''}
                     </div>
@@ -152,7 +152,7 @@ export default function Ecosystem() {
                        project.downloads ? t('metrics.downloads') :
                        project.volume ? t('metrics.volume') : ''}
                     </div>
-                  </div>
+                  </div>}
                 </motion.a>
               ))}
             </motion.div>

@@ -6,10 +6,7 @@ import {
   Search, 
   ChevronDown,
   Calendar,
-  Plus,
-  Users,
-  Building,
-  Globe
+  Plus
 } from "lucide-react"
 import { useTranslations } from 'next-intl'
 
@@ -60,7 +57,7 @@ export default function EventsPage() {
     'workshop': t('filters.categories.workshop'),
     'meetup': t('filters.categories.meetup')
   }
-  
+
   const categories = Object.keys(categoryMap)
 
   const filteredEvents = events.filter(event => {
@@ -72,14 +69,14 @@ export default function EventsPage() {
 
   return (
     <>
-      
+
       {/* Hero Section */}
       <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-blue-900 overflow-hidden pt-16">
         {/* Background Effects */}
         <div className="absolute inset-0">
           <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-purple-500/30 to-blue-500/40 rounded-full blur-3xl"></div>
           <div className="absolute bottom-1/4 left-1/3 w-80 h-80 bg-gradient-to-br from-blue-600/30 to-purple-600/40 rounded-full blur-3xl"></div>
-          
+
           {/* Star field */}
           <div className="absolute inset-0">
             {Array.from({ length: 50 }).map((_, i) => {
@@ -88,7 +85,7 @@ export default function EventsPage() {
               const leftPositions = Array.from({length: 50}, (_, idx) => (idx * 11.7) % 100);
               const delays = Array.from({length: 50}, (_, idx) => (idx * 0.06) % 3);
               const durations = Array.from({length: 50}, (_, idx) => 2 + (idx * 0.04) % 2);
-              
+
               return (
                 <div
                   key={`star-${i}`}
@@ -110,7 +107,7 @@ export default function EventsPage() {
           <div className="flex-1 flex items-center">
             <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
               <div className="text-center">
-                
+
                 {/* Badge */}
                 <motion.div
                   initial={{ opacity: 0, y: -20 }}
@@ -131,7 +128,7 @@ export default function EventsPage() {
                   >
                     {t('hero.title')}
                   </motion.h1>
-                  
+
                   <motion.p 
                     className="text-xl text-blue-100 max-w-3xl mx-auto leading-relaxed"
                     initial={{ opacity: 0, y: 20 }}
@@ -262,67 +259,6 @@ export default function EventsPage() {
         </div>
       </div>
 
-      {/* Community Stats Section */}
-      <div className="py-24 px-6 lg:px-8 bg-slate-900">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6">{t('community.title')}</h2>
-            <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-              {t('community.description')}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="bg-slate-800/50 rounded-2xl p-8 border border-slate-700"
-            >
-              <Calendar className="w-12 h-12 text-blue-400 mx-auto mb-4" />
-              <div className="text-3xl lg:text-4xl font-bold text-white mb-2">—</div>
-              <div className="text-gray-400">{t('community.stats.eventsThisYear')}</div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-slate-800/50 rounded-2xl p-8 border border-slate-700"
-            >
-              <Users className="w-12 h-12 text-purple-400 mx-auto mb-4" />
-              <div className="text-3xl lg:text-4xl font-bold text-white mb-2">—</div>
-              <div className="text-gray-400">{t('community.stats.attendees')}</div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-slate-800/50 rounded-2xl p-8 border border-slate-700"
-            >
-              <Globe className="w-12 h-12 text-green-400 mx-auto mb-4" />
-              <div className="text-3xl lg:text-4xl font-bold text-white mb-2">—</div>
-              <div className="text-gray-400">{t('community.stats.countries')}</div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="bg-slate-800/50 rounded-2xl p-8 border border-slate-700"
-            >
-              <Building className="w-12 h-12 text-orange-400 mx-auto mb-4" />
-              <div className="text-3xl lg:text-4xl font-bold text-white mb-2">—</div>
-              <div className="text-gray-400">{t('community.stats.speakers')}</div>
-            </motion.div>
-          </div>
-        </div>
-      </div>
 
     </>
   )

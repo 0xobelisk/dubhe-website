@@ -4,7 +4,7 @@ import Footer from '@/components/footer'
 
 export const metadata: Metadata = {
   title: 'DUBHE Token - Governance & Utility Token',
-  description: 'Historical DUBHE and STARS token design. Supply, allocation, rewards and current availability await confirmation.',
+  description: 'DUBHE and STARS information and links to Dubhe documentation.',
   keywords: [
     'DUBHE token',
     'governance token',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'DUBHE Token - Governance & Utility Token',
-    description: 'Historical DUBHE and STARS token design. Supply, allocation, rewards and current availability await confirmation.',
+    description: 'DUBHE and STARS information and links to Dubhe documentation.',
     url: '/token',
     type: 'website',
     images: [
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: 'DUBHE Token - Governance & Utility Token',
-    description: 'Historical DUBHE and STARS token design. Supply, allocation, rewards and current availability await confirmation.',
+    description: 'DUBHE and STARS information and links to Dubhe documentation.',
     images: ['/mediakit/dubhe/png/a.png'],
   },
   alternates: {
@@ -46,42 +46,6 @@ export default function TokenLayout({
 }) {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FinancialProduct",
-            "name": "DUBHE Token",
-            "description": "Historical DUBHE and STARS token design. Supply, allocation, rewards and current availability await confirmation.",
-            "url": "https://dubhe.obelisk.build/token",
-            "provider": {
-              "@type": "Organization",
-              "name": "Dubhe Foundation"
-            },
-            "category": "Cryptocurrency",
-            "featureList": [
-              "Governance voting",
-              "Staking rewards",
-              "Transaction fees",
-              "Cross-chain bridging",
-              "Ecosystem participation"
-            ],
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Token Type",
-                "value": "Utility & Governance"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Blockchain",
-                "value": "Dubhe Network"
-              }
-            ]
-          })
-        }}
-      />
       <Navigation />
       <main className="pt-16">
         {children}
