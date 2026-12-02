@@ -3,10 +3,6 @@ import { Resend } from 'resend'
 import { z } from 'zod'
 import { validateAndSanitizeContactForm, checkForMaliciousPatterns } from '@/lib/security'
 
-// Initialize Resend with the API key
-const apiKey = process.env.RESEND_API_KEY
-const resend = new Resend(apiKey || 'placeholder')
-
 const contactSchema = z.object({
   name: z.string().min(1, 'Name is required').max(100, 'Name too long'),
   email: z.string().email('Invalid email address'),
@@ -20,14 +16,12 @@ export async function POST(req: NextRequest) {
     
     // Check if API key is available at runtime
     const isDevMode = process.env.NODE_ENV === 'development'
-    const hasValidApiKey = process.env.RESEND_API_KEY && 
-                           process.env.RESEND_API_KEY !== 'placeholder' &&
-                           process.env.RESEND_API_KEY.startsWith('re_')
+    const apiKey = process.env.RESEND_API_KEY
     
     // Log API key status for debugging in production
     console.log('Production email config:', {
       isDevMode,
-      hasValidApiKey,
+      hasValidApiKey: apiKey?.startsWith('re_') ?? false,
       hasResendApiKey: !!process.env.RESEND_API_KEY,
       fromEmail: process.env.RESEND_FROM_EMAIL,
       toEmail: process.env.RESEND_TO_EMAIL
@@ -76,7 +70,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Handle missing API key
-    if (!hasValidApiKey) {
+    if (!apiKey?.startsWith('re_')) {
       // In production, log error and provide helpful message
       if (!isDevMode) {
         console.error('CRITICAL: Resend API key not configured in production!', {
@@ -124,6 +118,7 @@ export async function POST(req: NextRequest) {
       subject: `Contact Form: ${subject}`
     })
     
+    const resend = new Resend(apiKey)
     const { data, error } = await resend.emails.send({
       from: fromEmail,
       to: [toEmail],

@@ -1,8 +1,10 @@
 import { bindings, defineConfig, defineWorker } from "cf/config";
 
+const production = process.env.CLOUDFLARE_SITE_STAGE === "production";
+
 export default defineConfig({
   worker: defineWorker({
-    name: "dubhe-website-preview",
+    name: production ? "dubhe-website-production" : "dubhe-website-preview",
     entrypoint: "./worker/index.ts",
     compatibilityDate: "2026-12-02",
     assets: {
@@ -12,7 +14,7 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
-      SITE_DEPLOYMENT: bindings.text("preview"),
+      SITE_DEPLOYMENT: bindings.text(production ? "production" : "preview"),
     },
   }),
 });
