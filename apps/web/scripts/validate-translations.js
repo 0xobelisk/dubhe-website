@@ -7,13 +7,10 @@
  */
 
 import { readFileSync, readdirSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { join } from 'path';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
-const MESSAGES_DIR = join(__dirname, '../messages');
+const MESSAGES_DIR = join(import.meta.dirname, '../messages');
 const TEMPLATE_FILE = 'en.json';
 
 function getAllKeys(obj, prefix = '') {

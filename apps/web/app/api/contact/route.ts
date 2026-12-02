@@ -29,7 +29,6 @@ export async function POST(req: NextRequest) {
       isDevMode,
       hasValidApiKey,
       hasResendApiKey: !!process.env.RESEND_API_KEY,
-      apiKeyPrefix: process.env.RESEND_API_KEY?.substring(0, 5) + '...',
       fromEmail: process.env.RESEND_FROM_EMAIL,
       toEmail: process.env.RESEND_TO_EMAIL
     })
@@ -82,7 +81,6 @@ export async function POST(req: NextRequest) {
       if (!isDevMode) {
         console.error('CRITICAL: Resend API key not configured in production!', {
           hasKey: !!process.env.RESEND_API_KEY,
-          keyValue: process.env.RESEND_API_KEY?.substring(0, 10),
           NODE_ENV: process.env.NODE_ENV
         })
         

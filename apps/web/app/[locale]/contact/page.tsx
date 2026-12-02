@@ -1,10 +1,17 @@
 "use client"
 
+import { z } from 'zod'
 import { useEffect, useState } from "react"
 import { m as motion } from "framer-motion"
 import { Mail, MessageSquare, Send, MapPin, Clock } from "lucide-react"
 import Link from "next/link"
 import { useTranslations } from 'next-intl'
+
+const contactReply = z.object({
+  success: z.boolean().optional(),
+  error: z.string().optional(),
+  details: z.array(z.union([z.string(), z.object({ message: z.string() })])).optional(),
+}).catch({})
 
 export default function ContactPage() {
   const t = useTranslations('contact')
@@ -60,7 +67,7 @@ export default function ContactPage() {
         body: JSON.stringify(formData),
       })
 
-      const data = await response.json()
+      const data = contactReply.parse(await response.json())
       console.log('Response status:', response.status, 'Response data:', data)
 
       if (response.ok && data.success) {
@@ -78,7 +85,7 @@ export default function ContactPage() {
         let errorMsg = ''
         if (data.details && Array.isArray(data.details)) {
           // 显示验证错误详情
-          const errorMessages = data.details.map((err: { message: string }) => err.message).join(', ')
+          const errorMessages = data.details.map((err) => typeof err === 'string' ? err : err.message).join(', ')
           errorMsg = `${t('form.validationError')}: ${errorMessages}`
         } else {
           errorMsg = data.error || t('form.sendError')
