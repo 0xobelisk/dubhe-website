@@ -47,7 +47,7 @@ export default function Ecosystem() {
           development: t('projects.numeron.development'),
           validation: t('projects.numeron.validation'),
           history: t('projects.numeron.history'),
-          url: "https://numeron.obelisk.build"
+          url: "https://numeron.world"
         },
       ] as Project[]
     },

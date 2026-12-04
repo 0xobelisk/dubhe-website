@@ -131,17 +131,13 @@ describe('public product routes', () => {
     expect(screen.getAllByRole('heading', { level: 2 }).length).toBeGreaterThan(1)
   })
 
-  it('Wallet explains permission, execution and recovery capabilities with real product destinations', async () => {
+  it('Wallet explains how to connect and recover an existing account', async () => {
     render(await WalletPage({ params }))
-    expect(screen.getByRole('heading', { level: 1, name: 'A production wallet for Move apps and high-value execution' })).toBeVisible()
-    for (const title of ['Control Surface', 'Execution Surface', 'Operations Surface']) {
-      expect(screen.getByRole('heading', { name: title })).toBeVisible()
-    }
-    for (const link of screen.getAllByRole('link', { name: /Get started/ })) {
-      expectExternalLink(link, 'https://wallet.dubhe.obelisk.build')
-    }
-    expectExternalLink(screen.getByRole('link', { name: 'Follow product progress' }), 'https://github.com/0xobelisk')
-    expect(screen.getByText('Hardware / OWS signing paths')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Use Dubhe Wallet with Sui apps' })).toBeVisible()
+    expectExternalLink(screen.getByRole('link', { name: 'Open Dubhe Wallet' }), 'https://wallet.dubhe.obelisk.build')
+    expect(screen.getByRole('link', { name: 'Recover access to a wallet' })).toHaveAttribute('href', '#wallet-recovery')
+    expect(screen.getByRole('heading', { name: 'Check the account and network' })).toBeVisible()
+    expectExternalLink(screen.getByRole('link', { name: 'Open NUMERON Messages' }), 'https://numeron.world/messages')
   })
 
   it('Labs identifies the independent labs and links to each published project', () => {
@@ -292,7 +288,14 @@ describe('real home and investor sections', () => {
     expect(await screen.findByRole('heading', { level: 1, name: /We make the Dubhe\.\s*You make it Move\./ })).toBeVisible()
     expect(screen.getByRole('link', { name: 'Get Dubhe Stack' })).toHaveAttribute('href', 'https://github.com/0xobelisk/dubhe')
     expect(await screen.findByText('External players invited to playtest')).toBeVisible()
-    expect(await screen.findByRole('heading', { name: 'The Complete Move Development Stack' })).toBeVisible()
+    const example = screen.getByRole('region', { name: 'Magic Brothers' })
+    expect(within(example).getByText('dubhe-ip-test-20261202-v1')).toBeVisible()
+    expect(within(example).getByRole('heading', { name: 'Test settlement receipts' })).toBeVisible()
+    expectExternalLink(within(example).getByRole('link', { name: 'Ad settlement' }),
+      'https://dubhe-scan.obelisk.build/commonware/tx/e4be296265c84d0b4ee23e467a2c8577ef7ed256281949b65ea16558046ef6f6')
+    expectExternalLink(within(example).getByRole('link', { name: 'In-game purchase' }),
+      'https://dubhe-scan.obelisk.build/commonware/tx/10f7f418d05472ccd5648706a69593be64779c6ba2e243a8424f4eb6e664de58')
+    expect(screen.getByRole('heading', { name: 'Build and verify on Sui' })).toBeVisible()
   })
 
   it('Ecosystem preserves Numeron development and external-playtest context without presenting internal recharge tests as revenue', () => {
@@ -300,7 +303,7 @@ describe('real home and investor sections', () => {
     const title = screen.getByRole('heading', { name: 'Numeron' })
     const card = title.closest('a')
     expect(card).not.toBeNull()
-    expect(card).toHaveAttribute('href', 'https://numeron.obelisk.build')
+    expect(card).toHaveAttribute('href', 'https://numeron.world')
     expect(within(card as HTMLElement).getByText('External players invited to playtest')).toBeVisible()
     expect(within(card as HTMLElement).getByText('Development began in May 2026.')).toBeVisible()
     expect(within(card as HTMLElement).getByText(/internal recharge tests do not represent revenue/)).toBeVisible()

@@ -1,75 +1,47 @@
-import type { Metadata } from 'next'
-import { getTranslations } from 'next-intl/server'
-import Navigation from '@/components/navigation'
-import Footer from '@/components/footer'
+import type { Metadata } from "next"
+import Navigation from "@/components/navigation"
+import Footer from "@/components/footer"
+import { getProductOverviewCopy } from "@/lib/product-overview-copy"
 
 type Props = {
   children: React.ReactNode
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: Pick<Props, "params">): Promise<Metadata> {
   const { locale } = await params
-  const t = await getTranslations({ locale, namespace: 'wallet.meta' })
-
+  const { wallet: t } = getProductOverviewCopy(locale)
+  const title = "Dubhe Wallet"
+  const url = "/wallet"
   return {
-    title: t('title'),
-    description: t('description'),
-    keywords: [
-      'Dubhe Wallet',
-      'Move wallet',
-      'Sui wallet',
-      'production wallet',
-      'wallet security',
-      'permission management',
-      'high-value execution'
-    ],
-    openGraph: {
-      title: t('title'),
-      description: t('description'),
-      url: '/wallet',
-      type: 'website'
-    },
-    twitter: {
-      title: t('title'),
-      description: t('description')
-    },
-    alternates: {
-      canonical: '/wallet'
-    }
+    title,
+    description: t.metaDescription,
+    keywords: ["Dubhe Wallet", "Move wallet", "Sui wallet", "passkey", "wallet recovery"],
+    openGraph: { title, description: t.metaDescription, url, type: "website" },
+    twitter: { title, description: t.metaDescription },
+    alternates: { canonical: url },
   }
 }
 
-export default async function WalletLayout({
-  children,
-  params,
-}: Props) {
+export default async function WalletLayout({ children, params }: Props) {
   const { locale } = await params
-  const t = await getTranslations({ locale, namespace: 'wallet.meta' })
-
+  const { wallet: t } = getProductOverviewCopy(locale)
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'SoftwareApplication',
-            name: t('name'),
-            description: t('description'),
-            url: 'https://dubhe.obelisk.build/wallet',
-            applicationCategory: 'FinanceApplication',
-            operatingSystem: 'Web',
-            provider: {
-              '@type': 'Organization',
-              name: 'Dubhe Foundation'
-            },
-            featureList: [0, 1, 2, 3].map((index) => t(`featureList.${index}`))
-          })
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: "Dubhe Wallet",
+            description: t.metaDescription,
+            url: "https://dubhe.obelisk.build/wallet",
+            applicationCategory: "FinanceApplication",
+            operatingSystem: "Web",
+            provider: { "@type": "Organization", name: "Dubhe Foundation" },
+            featureList: t.features,
+          }),
         }}
       />
       <Navigation />
