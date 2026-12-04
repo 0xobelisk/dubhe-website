@@ -1,4 +1,65 @@
 {
+  "productOverview": {
+    "home": {
+      "caseLabel": "NUMERON case study",
+      "caseTitle": "Magic Brothers",
+      "caseDescription": "Follow a game version from its Sui asset license to its revenue split. Both example records point to the same version and license.",
+      "game": "View the game on NUMERON",
+      "version": "Game version",
+      "license": "View the asset license on Sui Testnet",
+      "split": "Split rule",
+      "developer": "Developer",
+      "ipOwner": "IP owner",
+      "platform": "Platform",
+      "receipts": "Test settlement receipts",
+      "testNote": "The ad and purchase examples use simulated amounts on the test ledger.",
+      "ad": "Ad settlement",
+      "purchase": "In-game purchase",
+      "toolsTitle": "Build and verify on Sui",
+      "toolsDescription": "Generate Move code from a schema, connect wallets, and inspect application data.",
+      "quickStart": "Sui quick start",
+      "engine": "Generate Move modules and call your contracts with the TypeScript SDK.",
+      "wallet": "Connect a wallet and approve a sign-in or transaction.",
+      "scan": "Explore Sui Testnet records and verify Obelisk receipts.",
+      "indexer": "Preview project-level indexing and query indexed Sui Testnet data."
+    },
+    "wallet": {
+      "title": "Use Dubhe Wallet with Sui apps",
+      "description": "Open the web wallet, check your Sui address and network, then review each connection or signature request.",
+      "open": "Open Dubhe Wallet",
+      "workflow": "Connect to an app",
+      "steps": [
+        [
+          "Open your existing wallet",
+          "Unlock it with your usual method. If your device lists several passkeys named Dubhe, try the one you used before and verify the address after unlocking."
+        ],
+        [
+          "Check the account and network",
+          "Compare the full Sui address with a previous receipt or a device where you still have access. To use another address, open that wallet, then restart the app’s connection request."
+        ],
+        [
+          "Review the request",
+          "For a QR sign-in, scan the code or paste the authorization link into Dubhe Wallet. Check the website and selected wallet before approving."
+        ]
+      ],
+      "recoverTitle": "Recover access to a wallet",
+      "recoverDescription": "If you still have a device that can open the wallet, use it to check your address first. Keep your browser data and saved passkeys while you check.",
+      "recoverItems": [
+        "If you use a passkey, start from the device or passkey provider where you saved it.",
+        "If you have a recovery phrase or private-key backup for that account, use Import Existing Wallet. Enter it only in the official wallet and verify the restored address before using it."
+      ],
+      "tryTitle": "Try a wallet sign-in on NUMERON",
+      "tryDescription": "Open Messages, choose Connect wallet, and follow the Dubhe Wallet prompt. The sign-in uses Sui Testnet.",
+      "tryLink": "Open NUMERON Messages",
+      "metaDescription": "Open the Dubhe web wallet, connect it to Sui apps, verify your account and network, and recover an existing wallet.",
+      "features": [
+        "Dubhe web wallet",
+        "Sui wallet connection",
+        "Sign-in and signature review",
+        "Existing wallet import"
+      ]
+    }
+  },
   "navigation": {
     "learn": "Learn",
     "build": "Build",

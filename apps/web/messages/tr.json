@@ -1,4 +1,65 @@
 {
+  "productOverview": {
+    "home": {
+      "caseLabel": "NUMERON örnek uygulaması",
+      "caseTitle": "Büyücü Kardeşler",
+      "caseDescription": "Bir oyun sürümünü Sui varlık lisansından gelir paylaşımına kadar izleyin. İki örnek kayıt da aynı sürüme ve lisansa aittir.",
+      "game": "Oyunu NUMERON’da görüntüle",
+      "version": "Oyun sürümü",
+      "license": "Varlık lisansını Sui test ağında görüntüle",
+      "split": "Paylaşım kuralı",
+      "developer": "Geliştirici",
+      "ipOwner": "Fikrî hak sahibi",
+      "platform": "Platform",
+      "receipts": "Test mutabakat makbuzları",
+      "testNote": "Reklam ve satın alma örneklerinde test defterindeki simüle edilmiş tutarlar kullanılır.",
+      "ad": "Reklam mutabakatı",
+      "purchase": "Oyun içi satın alma",
+      "toolsTitle": "Sui üzerinde geliştirin ve doğrulayın",
+      "toolsDescription": "Bir şemadan Move kodu oluşturun, cüzdanları bağlayın ve uygulama verilerini inceleyin.",
+      "quickStart": "Sui hızlı başlangıç kılavuzu",
+      "engine": "Move modülleri oluşturun ve TypeScript SDK ile sözleşmelerinizi çağırın.",
+      "wallet": "Bir cüzdan bağlayın ve oturum açma veya işlem isteğini onaylayın.",
+      "scan": "Sui test ağı kayıtlarını inceleyin ve Obelisk makbuzlarını doğrulayın.",
+      "indexer": "Proje bazında dizine eklemeyi deneyin ve Sui test ağında dizine eklenen verileri sorgulayın."
+    },
+    "wallet": {
+      "title": "Sui uygulamalarında Dubhe Wallet kullanın",
+      "description": "Web cüzdanını açın, Sui adresinizi ve ağı doğrulayın, ardından her bağlantı veya imza isteğini inceleyin.",
+      "open": "Dubhe Wallet’ı aç",
+      "workflow": "Bir uygulamaya bağlanın",
+      "steps": [
+        [
+          "Mevcut cüzdanınızı açın",
+          "Her zamanki yönteminizle kilidini açın. Cihazınız Dubhe adında birden fazla geçiş anahtarı gösteriyorsa daha önce kullandığınız anahtarı deneyin ve kilidi açtıktan sonra adresi kontrol edin."
+        ],
+        [
+          "Hesabı ve ağı kontrol edin",
+          "Sui adresinin tamamını önceki bir makbuzla veya hâlâ erişebildiğiniz bir cihazla karşılaştırın. Başka bir adres kullanmak için ilgili cüzdanı açın ve uygulamadaki bağlantı isteğini yeniden başlatın."
+        ],
+        [
+          "İsteği inceleyin",
+          "QR ile oturum açmak için kodu taratın veya yetkilendirme bağlantısını Dubhe Wallet’a yapıştırın. Onaylamadan önce web sitesini ve seçili cüzdanı kontrol edin."
+        ]
+      ],
+      "recoverTitle": "Cüzdana erişimi geri kazanın",
+      "recoverDescription": "Cüzdanı açabilen bir cihazınız varsa önce adresi o cihazda kontrol edin. Kontrolü tamamlayana kadar tarayıcı verilerini ve kayıtlı geçiş anahtarlarını saklayın.",
+      "recoverItems": [
+        "Geçiş anahtarı kullanıyorsanız anahtarı kaydettiğiniz cihazdan veya geçiş anahtarı sağlayıcısından başlayın.",
+        "Hesaba ait kurtarma ifadesi veya özel anahtar yedeğiniz varsa mevcut cüzdanı içe aktarmayı seçin. Bu bilgileri yalnızca resmî cüzdana girin ve geri yüklenen adresi kullanmadan önce doğrulayın."
+      ],
+      "tryTitle": "NUMERON’da cüzdanla oturum açmayı deneyin",
+      "tryDescription": "Mesajlar’ı açın, cüzdanı bağlama seçeneğini seçin ve Dubhe Wallet’ın talimatlarını izleyin. Oturum açmak için Sui test ağı kullanılır.",
+      "tryLink": "NUMERON mesajlarını aç",
+      "metaDescription": "Dubhe web cüzdanını açın, Sui uygulamalarına bağlayın, hesabınızı ve ağı doğrulayın ve mevcut bir cüzdanı kurtarın.",
+      "features": [
+        "Dubhe web cüzdanı",
+        "Sui cüzdanı bağlantısı",
+        "Oturum açma ve imza incelemesi",
+        "Mevcut cüzdanı içe aktarma"
+      ]
+    }
+  },
   "navigation": {
     "learn": "Öğren",
     "build": "Geliştir",

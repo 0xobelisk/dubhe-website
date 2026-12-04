@@ -1,4 +1,65 @@
 {
+  "productOverview": {
+    "home": {
+      "caseLabel": "NUMERON 實作案例",
+      "caseTitle": "《魔法兄弟》",
+      "caseDescription": "從 Sui 素材授權一路查到遊戲版本與收益分成。下面兩筆回執對應同一個版本和同一份授權。",
+      "game": "在 NUMERON 查看遊戲",
+      "version": "遊戲版本",
+      "license": "在 Sui 測試網查看素材授權",
+      "split": "分成規則",
+      "developer": "開發者",
+      "ipOwner": "IP 方",
+      "platform": "平台",
+      "receipts": "測試結算回執",
+      "testNote": "廣告與遊戲內購皆為模擬測試，使用測試帳本金額。",
+      "ad": "廣告結算",
+      "purchase": "遊戲內購",
+      "toolsTitle": "在 Sui 上開發與驗證",
+      "toolsDescription": "從資料結構產生 Move 程式碼、串接錢包，並查詢應用資料。",
+      "quickStart": "Sui 快速開始",
+      "engine": "產生 Move 模組，透過 TypeScript SDK 呼叫合約。",
+      "wallet": "連接錢包，審閱並批准登入或交易。",
+      "scan": "瀏覽 Sui 測試網資料，查驗 Obelisk 回執。",
+      "indexer": "預覽專案索引，查詢已索引的 Sui 測試網資料。"
+    },
+    "wallet": {
+      "title": "用 Dubhe Wallet 連接 Sui 應用",
+      "description": "開啟網頁錢包，核對 Sui 地址與網路，再審閱並批准連線或簽名請求。",
+      "open": "開啟 Dubhe Wallet",
+      "workflow": "連接應用",
+      "steps": [
+        [
+          "開啟已有的錢包",
+          "用平常的方式解鎖。如果裝置列出多把同名 Dubhe 通行密鑰，先選以前使用的密鑰，解鎖後再核對地址。"
+        ],
+        [
+          "核對帳戶與網路",
+          "用過去的交易紀錄，或仍能開啟錢包的裝置，比對完整 Sui 地址。要更換地址時，先開啟要使用的錢包，再重新發起連線。"
+        ],
+        [
+          "審閱請求",
+          "遇到掃碼登入時，可用 Dubhe Wallet 掃碼或貼上授權連結。批准前先確認網站與使用的錢包。"
+        ]
+      ],
+      "recoverTitle": "恢復錢包的存取權",
+      "recoverDescription": "如果還有裝置能開啟舊錢包，先在那台裝置核對地址。確認前請保留瀏覽器資料和已儲存的通行密鑰。",
+      "recoverItems": [
+        "如果使用通行密鑰，請從當初儲存密鑰的裝置或通行密鑰提供者開始。",
+        "若你有該帳戶的助記詞或私鑰備份，可使用「匯入已有錢包」。僅在官方錢包輸入，並在使用前核對恢復出的地址。"
+      ],
+      "tryTitle": "在 NUMERON 試一次錢包登入",
+      "tryDescription": "打開「訊息」，選擇連接錢包，按照 Dubhe Wallet 的提示操作。這個登入流程使用 Sui 測試網。",
+      "tryLink": "開啟 NUMERON 訊息",
+      "metaDescription": "開啟 Dubhe 網頁錢包，連接 Sui 應用，核對帳戶和網路，並恢復已有錢包。",
+      "features": [
+        "Dubhe 網頁錢包",
+        "連接 Sui 錢包",
+        "登入及簽名審閱",
+        "匯入已有錢包"
+      ]
+    }
+  },
   "navigation": {
     "learn": "學習",
     "build": "開發",

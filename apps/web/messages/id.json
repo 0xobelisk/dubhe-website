@@ -1,4 +1,65 @@
 {
+  "productOverview": {
+    "home": {
+      "caseLabel": "Studi kasus NUMERON",
+      "caseTitle": "Kakak Beradik Penyihir",
+      "caseDescription": "Telusuri versi gim dari lisensi asetnya di Sui hingga pembagian pendapatan. Kedua catatan contoh merujuk pada versi dan lisensi yang sama.",
+      "game": "Lihat gim di NUMERON",
+      "version": "Versi gim",
+      "license": "Lihat lisensi aset di Sui Testnet",
+      "split": "Aturan pembagian",
+      "developer": "Pengembang",
+      "ipOwner": "Pemilik hak kekayaan intelektual",
+      "platform": "Platform",
+      "receipts": "Bukti penyelesaian pembayaran uji coba",
+      "testNote": "Contoh iklan dan pembelian menggunakan nominal simulasi pada buku besar pengujian.",
+      "ad": "Pembagian pendapatan iklan",
+      "purchase": "Pembelian dalam gim",
+      "toolsTitle": "Kembangkan dan verifikasi di Sui",
+      "toolsDescription": "Hasilkan kode Move dari skema, hubungkan dompet, dan periksa data aplikasi.",
+      "quickStart": "Panduan cepat Sui",
+      "engine": "Hasilkan modul Move dan panggil kontrak melalui SDK TypeScript.",
+      "wallet": "Hubungkan dompet dan setujui proses masuk atau transaksi.",
+      "scan": "Jelajahi catatan Sui Testnet dan verifikasi bukti Obelisk.",
+      "indexer": "Coba pratinjau pengindeksan per proyek dan kueri data Sui Testnet yang telah diindeks."
+    },
+    "wallet": {
+      "title": "Gunakan Dubhe Wallet dengan aplikasi Sui",
+      "description": "Buka dompet web, periksa alamat Sui dan jaringan, lalu tinjau setiap permintaan koneksi atau tanda tangan.",
+      "open": "Buka Dubhe Wallet",
+      "workflow": "Hubungkan ke aplikasi",
+      "steps": [
+        [
+          "Buka dompet yang sudah Anda miliki",
+          "Buka kunci seperti biasa. Jika perangkat menampilkan beberapa passkey bernama Dubhe, coba passkey yang pernah Anda gunakan dan periksa alamat setelah membuka kunci."
+        ],
+        [
+          "Periksa akun dan jaringan",
+          "Bandingkan alamat Sui lengkap dengan bukti transaksi lama atau perangkat yang masih bisa Anda akses. Untuk memakai alamat lain, buka dompet tersebut dan mulai ulang permintaan koneksi dari aplikasi."
+        ],
+        [
+          "Tinjau permintaan",
+          "Untuk masuk dengan kode QR, pindai kode atau tempel tautan otorisasi ke Dubhe Wallet. Periksa situs dan dompet yang dipilih sebelum menyetujui."
+        ]
+      ],
+      "recoverTitle": "Pulihkan akses ke dompet",
+      "recoverDescription": "Jika masih ada perangkat yang bisa membuka dompet, gunakan perangkat itu untuk memeriksa alamat terlebih dahulu. Simpan data browser dan passkey yang ada selama pemeriksaan.",
+      "recoverItems": [
+        "Jika Anda memakai passkey, mulailah dari perangkat atau penyedia passkey tempat Anda menyimpannya.",
+        "Jika Anda memiliki frasa pemulihan atau cadangan kunci privat untuk akun tersebut, pilih impor dompet yang sudah ada. Masukkan hanya ke dompet resmi dan periksa alamat yang dipulihkan sebelum menggunakannya."
+      ],
+      "tryTitle": "Coba masuk ke NUMERON dengan dompet",
+      "tryDescription": "Buka Pesan, pilih Hubungkan dompet, lalu ikuti petunjuk Dubhe Wallet. Proses masuk ini menggunakan Sui Testnet.",
+      "tryLink": "Buka Pesan NUMERON",
+      "metaDescription": "Buka dompet web Dubhe, hubungkan ke aplikasi Sui, periksa akun dan jaringan, serta pulihkan dompet yang sudah ada.",
+      "features": [
+        "Dompet web Dubhe",
+        "Koneksi dompet Sui",
+        "Pemeriksaan proses masuk dan tanda tangan",
+        "Impor dompet yang sudah ada"
+      ]
+    }
+  },
   "navigation": {
     "learn": "Pelajari",
     "build": "Bangun",

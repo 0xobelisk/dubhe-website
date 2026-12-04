@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Navigation from "@/components/navigation"
 import Footer from "@/components/footer"
-import { getProductOverviewCopy } from "@/lib/product-overview-copy"
+import { getTranslations } from "next-intl/server"
 
 type Props = {
   children: React.ReactNode
@@ -10,22 +10,22 @@ type Props = {
 
 export async function generateMetadata({ params }: Pick<Props, "params">): Promise<Metadata> {
   const { locale } = await params
-  const { wallet: t } = getProductOverviewCopy(locale)
+  const t = await getTranslations({ locale, namespace: "productOverview.wallet" })
   const title = "Dubhe Wallet"
   const url = "/wallet"
   return {
     title,
-    description: t.metaDescription,
-    keywords: ["Dubhe Wallet", "Move wallet", "Sui wallet", "passkey", "wallet recovery"],
-    openGraph: { title, description: t.metaDescription, url, type: "website" },
-    twitter: { title, description: t.metaDescription },
+    description: t("metaDescription"),
+    keywords: [title, t("features.1"), t("recoverTitle")],
+    openGraph: { title, description: t("metaDescription"), url, type: "website" },
+    twitter: { title, description: t("metaDescription") },
     alternates: { canonical: url },
   }
 }
 
 export default async function WalletLayout({ children, params }: Props) {
   const { locale } = await params
-  const { wallet: t } = getProductOverviewCopy(locale)
+  const t = await getTranslations({ locale, namespace: "productOverview.wallet" })
   return (
     <>
       <script
@@ -35,12 +35,12 @@ export default async function WalletLayout({ children, params }: Props) {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             name: "Dubhe Wallet",
-            description: t.metaDescription,
+            description: t("metaDescription"),
             url: "https://dubhe.obelisk.build/wallet",
             applicationCategory: "FinanceApplication",
             operatingSystem: "Web",
             provider: { "@type": "Organization", name: "Dubhe Foundation" },
-            featureList: t.features,
+            featureList: [0, 1, 2, 3].map((index) => t(`features.${index}`)),
           }),
         }}
       />

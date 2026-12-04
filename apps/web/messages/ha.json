@@ -1,4 +1,65 @@
 {
+  "productOverview": {
+    "home": {
+      "caseLabel": "Misalin amfani a NUMERON",
+      "caseTitle": "’Yan’uwan Masu Sihiri",
+      "caseDescription": "Bi sigar wasan daga lasisin kayan wasan a Sui zuwa rabon kuɗin shiga. Bayanan misalan biyu suna nuni ga siga da lasisi ɗaya.",
+      "game": "Duba wasan a NUMERON",
+      "version": "Sigar wasa",
+      "license": "Duba lasisin kayan wasan a cibiyar gwaji ta Sui",
+      "split": "Ka’idar rabon kuɗi",
+      "developer": "Mai haɓakawa",
+      "ipOwner": "Mai haƙƙin mallakar fasaha",
+      "platform": "Dandali",
+      "receipts": "Rasitocin lissafin gwaji",
+      "testNote": "Misalan talla da saye sun yi amfani da kuɗaɗen kwaikwayo a kundin lissafin gwaji.",
+      "ad": "Lissafin kuɗin talla",
+      "purchase": "Saye a cikin wasa",
+      "toolsTitle": "Haɓaka manhaja da tantance bayanai a Sui",
+      "toolsDescription": "Ƙirƙiri lambar Move daga tsarin bayanai, haɗa walat, sannan duba bayanan manhaja.",
+      "quickStart": "Jagorar fara amfani da Sui",
+      "engine": "Ƙirƙiri sassan Move kuma yi amfani da SDK na TypeScript wajen kiran kwangilolinka.",
+      "wallet": "Haɗa walat sannan ka amince da buƙatar shiga ko mu’amala.",
+      "scan": "Bincika bayanan cibiyar gwaji ta Sui ka tantance rasitocin Obelisk.",
+      "indexer": "Gwada tsara bayanai don bincike a kowane aiki sannan ka nemi bayanan da aka tsara a cibiyar gwaji ta Sui."
+    },
+    "wallet": {
+      "title": "Yi amfani da Dubhe Wallet tare da manhajojin Sui",
+      "description": "Buɗe walat ɗin yanar gizo, duba adireshinka na Sui da cibiyar sadarwa, sannan ka duba kowace buƙatar haɗawa ko sa hannu.",
+      "open": "Buɗe Dubhe Wallet",
+      "workflow": "Haɗa da manhaja",
+      "steps": [
+        [
+          "Buɗe walat ɗin da kake da shi",
+          "Buɗe walat ta hanyar da ka saba. Idan na’urarka ta nuna maɓallan shiga da yawa da sunan Dubhe, gwada wanda ka saba amfani da shi ka duba adireshin bayan buɗewa."
+        ],
+        [
+          "Duba asusu da cibiyar sadarwa",
+          "Kwatanta cikakken adireshin Sui da rasit ɗin da ka samu a baya ko na’urar da har yanzu kake iya shiga. Idan kana son wani adireshi, buɗe walat ɗinsa, sannan ka sake fara buƙatar haɗawa daga manhajar."
+        ],
+        [
+          "Duba buƙatar",
+          "Don shiga ta lambar QR, ɗauki hoton lambar da na’urarka ko manna hanyar haɗin izini a cikin Dubhe Wallet. Duba shafin da walat ɗin da aka zaɓa kafin ka amince."
+        ]
+      ],
+      "recoverTitle": "Maido da damar shiga walat",
+      "recoverDescription": "Idan kana da na’urar da har yanzu ke iya buɗe walat ɗin, fara duba adireshin a kanta. Ka adana bayanan burauza da maɓallan shiga yayin da kake dubawa.",
+      "recoverItems": [
+        "Idan kana amfani da maɓallin shiga, fara da na’ura ko sabis ɗin da ka adana shi a ciki.",
+        "Idan kana da kalmomin dawo da asusu ko kwafin maɓallin sirri, zaɓi shigo da walat da kake da shi. Shigar da bayanan a walat na hukuma kaɗai, sannan ka tabbatar da adireshin da aka maido kafin amfani."
+      ],
+      "tryTitle": "Gwada shiga NUMERON da walat",
+      "tryDescription": "Buɗe Saƙonni, zaɓi haɗa walat sannan ka bi umarnin Dubhe Wallet. Ana amfani da cibiyar gwaji ta Sui wajen shiga.",
+      "tryLink": "Buɗe Saƙonnin NUMERON",
+      "metaDescription": "Buɗe walat ɗin yanar gizo na Dubhe, haɗa shi da manhajojin Sui, duba asusu da cibiyar sadarwa, sannan ka dawo da walat ɗin da kake da shi.",
+      "features": [
+        "Walat ɗin yanar gizo na Dubhe",
+        "Haɗa walat na Sui",
+        "Duba buƙatun shiga da sa hannu",
+        "Shigo da walat da kake da shi"
+      ]
+    }
+  },
   "navigation": {
     "learn": "Koyo",
     "build": "Gina",

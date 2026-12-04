@@ -1,4 +1,65 @@
 {
+  "productOverview": {
+    "home": {
+      "caseLabel": "Tình huống thực tế trên NUMERON",
+      "caseTitle": "Anh em pháp sư",
+      "caseDescription": "Theo dõi một phiên bản trò chơi từ giấy phép tài sản trên Sui đến cách chia doanh thu. Cả hai bản ghi mẫu đều dẫn đến cùng một phiên bản và giấy phép.",
+      "game": "Xem trò chơi trên NUMERON",
+      "version": "Phiên bản trò chơi",
+      "license": "Xem giấy phép tài sản trên mạng thử nghiệm Sui",
+      "split": "Quy tắc chia doanh thu",
+      "developer": "Nhà phát triển",
+      "ipOwner": "Chủ sở hữu quyền sở hữu trí tuệ",
+      "platform": "Nền tảng",
+      "receipts": "Biên nhận quyết toán thử nghiệm",
+      "testNote": "Các ví dụ quảng cáo và mua hàng sử dụng số tiền mô phỏng trên sổ cái thử nghiệm.",
+      "ad": "Quyết toán quảng cáo",
+      "purchase": "Mua hàng trong trò chơi",
+      "toolsTitle": "Phát triển và xác minh trên Sui",
+      "toolsDescription": "Tạo mã Move từ lược đồ, kết nối ví và kiểm tra dữ liệu ứng dụng.",
+      "quickStart": "Bắt đầu nhanh với Sui",
+      "engine": "Tạo mô-đun Move và gọi hợp đồng bằng SDK TypeScript.",
+      "wallet": "Kết nối ví và phê duyệt yêu cầu đăng nhập hoặc giao dịch.",
+      "scan": "Xem bản ghi trên mạng thử nghiệm Sui và xác minh biên nhận Obelisk.",
+      "indexer": "Dùng thử tính năng lập chỉ mục theo dự án và truy vấn dữ liệu đã lập chỉ mục trên mạng thử nghiệm Sui."
+    },
+    "wallet": {
+      "title": "Dùng Dubhe Wallet với ứng dụng Sui",
+      "description": "Mở ví web, kiểm tra địa chỉ Sui và mạng, rồi xem lại từng yêu cầu kết nối hoặc ký.",
+      "open": "Mở Dubhe Wallet",
+      "workflow": "Kết nối với ứng dụng",
+      "steps": [
+        [
+          "Mở ví hiện có",
+          "Mở khóa theo cách bạn thường dùng. Nếu thiết bị hiển thị nhiều khóa truy cập cùng tên Dubhe, hãy thử khóa đã dùng trước đây và kiểm tra địa chỉ sau khi mở khóa."
+        ],
+        [
+          "Kiểm tra tài khoản và mạng",
+          "Đối chiếu địa chỉ Sui đầy đủ với biên nhận cũ hoặc thiết bị bạn vẫn truy cập được. Để dùng địa chỉ khác, hãy mở ví tương ứng rồi khởi tạo lại yêu cầu kết nối từ ứng dụng."
+        ],
+        [
+          "Xem lại yêu cầu",
+          "Để đăng nhập bằng mã QR, hãy quét mã hoặc dán liên kết cấp quyền vào Dubhe Wallet. Kiểm tra trang web và ví đã chọn trước khi chấp thuận."
+        ]
+      ],
+      "recoverTitle": "Khôi phục quyền truy cập ví",
+      "recoverDescription": "Nếu còn thiết bị mở được ví, hãy dùng thiết bị đó để kiểm tra địa chỉ trước. Giữ lại dữ liệu trình duyệt và các khóa truy cập đã lưu trong lúc kiểm tra.",
+      "recoverItems": [
+        "Nếu dùng khóa truy cập, hãy bắt đầu từ thiết bị hoặc nhà cung cấp nơi bạn đã lưu khóa.",
+        "Nếu có cụm từ khôi phục hoặc bản sao khóa riêng của tài khoản, hãy chọn nhập ví hiện có. Chỉ nhập thông tin này vào ví chính thức và kiểm tra địa chỉ đã khôi phục trước khi sử dụng."
+      ],
+      "tryTitle": "Thử đăng nhập NUMERON bằng ví",
+      "tryDescription": "Mở Tin nhắn, chọn Kết nối ví và làm theo hướng dẫn của Dubhe Wallet. Quy trình đăng nhập dùng mạng thử nghiệm Sui.",
+      "tryLink": "Mở Tin nhắn NUMERON",
+      "metaDescription": "Mở ví web Dubhe, kết nối với ứng dụng Sui, kiểm tra tài khoản và mạng rồi khôi phục ví hiện có.",
+      "features": [
+        "Ví web Dubhe",
+        "Kết nối ví Sui",
+        "Xem lại yêu cầu đăng nhập và ký",
+        "Nhập ví hiện có"
+      ]
+    }
+  },
   "navigation": {
     "learn": "Học tập",
     "build": "Xây dựng",

@@ -1,4 +1,65 @@
 {
+  "productOverview": {
+    "home": {
+      "caseLabel": "Étude de cas NUMERON",
+      "caseTitle": "Les Frères magiciens",
+      "caseDescription": "Suivez une version du jeu depuis sa licence d’assets sur Sui jusqu’au partage des recettes. Les deux exemples renvoient à la même version et à la même licence.",
+      "game": "Voir le jeu sur NUMERON",
+      "version": "Version du jeu",
+      "license": "Voir la licence des assets sur le réseau de test Sui",
+      "split": "Règle de répartition",
+      "developer": "Développeur",
+      "ipOwner": "Titulaire des droits de propriété intellectuelle",
+      "platform": "Plateforme",
+      "receipts": "Reçus de règlement de test",
+      "testNote": "Les exemples de publicité et d’achat utilisent des montants simulés dans le registre de test.",
+      "ad": "Règlement publicitaire",
+      "purchase": "Achat dans le jeu",
+      "toolsTitle": "Développer et vérifier sur Sui",
+      "toolsDescription": "Générez du code Move à partir d’un schéma, connectez des portefeuilles et examinez les données de vos applications.",
+      "quickStart": "Démarrage rapide sur Sui",
+      "engine": "Générez des modules Move et appelez vos contrats avec le SDK TypeScript.",
+      "wallet": "Connectez un portefeuille et approuvez une connexion ou une transaction.",
+      "scan": "Explorez les enregistrements du réseau de test Sui et vérifiez les reçus Obelisk.",
+      "indexer": "Essayez l’indexation par projet en préversion et interrogez les données indexées du réseau de test Sui."
+    },
+    "wallet": {
+      "title": "Utiliser Dubhe Wallet avec les applications Sui",
+      "description": "Ouvrez le portefeuille web, vérifiez votre adresse Sui et le réseau, puis examinez chaque demande de connexion ou de signature.",
+      "open": "Ouvrir Dubhe Wallet",
+      "workflow": "Se connecter à une application",
+      "steps": [
+        [
+          "Ouvrir votre portefeuille existant",
+          "Déverrouillez-le comme d’habitude. Si votre appareil affiche plusieurs clés d’accès nommées Dubhe, essayez celle que vous utilisiez auparavant et vérifiez l’adresse après le déverrouillage."
+        ],
+        [
+          "Vérifier le compte et le réseau",
+          "Comparez l’adresse Sui complète avec un ancien reçu ou un appareil auquel vous avez encore accès. Pour utiliser une autre adresse, ouvrez le portefeuille correspondant puis relancez la demande de connexion dans l’application."
+        ],
+        [
+          "Examiner la demande",
+          "Pour vous connecter par QR code, scannez le code ou collez le lien d’autorisation dans Dubhe Wallet. Vérifiez le site et le portefeuille sélectionné avant d’approuver."
+        ]
+      ],
+      "recoverTitle": "Récupérer l’accès à un portefeuille",
+      "recoverDescription": "Si vous disposez encore d’un appareil sur lequel le portefeuille s’ouvre, vérifiez d’abord l’adresse sur cet appareil. Conservez les données du navigateur et vos clés d’accès pendant la vérification.",
+      "recoverItems": [
+        "Si vous utilisez une clé d’accès, commencez sur l’appareil ou auprès du fournisseur où vous l’avez enregistrée.",
+        "Si vous disposez d’une phrase de récupération ou d’une sauvegarde de la clé privée du compte, choisissez l’importation d’un portefeuille existant. Saisissez ces données uniquement dans le portefeuille officiel et vérifiez l’adresse restaurée avant de l’utiliser."
+      ],
+      "tryTitle": "Essayer la connexion par portefeuille sur NUMERON",
+      "tryDescription": "Ouvrez Messages, choisissez de connecter votre portefeuille et suivez les instructions de Dubhe Wallet. Cette connexion utilise le réseau de test Sui.",
+      "tryLink": "Ouvrir les messages NUMERON",
+      "metaDescription": "Ouvrez le portefeuille web Dubhe, connectez-le aux applications Sui, vérifiez votre compte et le réseau, et récupérez un portefeuille existant.",
+      "features": [
+        "Portefeuille web Dubhe",
+        "Connexion d’un portefeuille Sui",
+        "Vérification des demandes de connexion et de signature",
+        "Importation d’un portefeuille existant"
+      ]
+    }
+  },
   "navigation": {
     "learn": "Apprendre",
     "build": "Construire",

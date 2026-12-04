@@ -1,4 +1,65 @@
 {
+  "productOverview": {
+    "home": {
+      "caseLabel": "Caso de uso na NUMERON",
+      "caseTitle": "Irmãos Magos",
+      "caseDescription": "Acompanhe uma versão do jogo desde a licença de recursos na Sui até a divisão da receita. Os dois registros de exemplo se referem à mesma versão e à mesma licença.",
+      "game": "Ver o jogo na NUMERON",
+      "version": "Versão do jogo",
+      "license": "Ver a licença de recursos na rede de testes da Sui",
+      "split": "Regra de divisão",
+      "developer": "Desenvolvedor",
+      "ipOwner": "Titular da propriedade intelectual",
+      "platform": "Plataforma",
+      "receipts": "Comprovantes de liquidação de teste",
+      "testNote": "Os exemplos de anúncio e compra usam valores simulados no registro de testes.",
+      "ad": "Liquidação de publicidade",
+      "purchase": "Compra dentro do jogo",
+      "toolsTitle": "Desenvolva e verifique na Sui",
+      "toolsDescription": "Gere código Move a partir de um esquema, conecte carteiras e inspecione os dados do aplicativo.",
+      "quickStart": "Início rápido com Sui",
+      "engine": "Gere módulos Move e chame seus contratos usando o SDK de TypeScript.",
+      "wallet": "Conecte uma carteira e aprove um acesso ou uma transação.",
+      "scan": "Consulte registros na rede de testes da Sui e verifique os comprovantes da Obelisk.",
+      "indexer": "Experimente a indexação por projeto em prévia e consulte dados indexados na rede de testes da Sui."
+    },
+    "wallet": {
+      "title": "Use a Dubhe Wallet com aplicativos na Sui",
+      "description": "Abra a carteira web, confira seu endereço Sui e a rede e revise cada pedido de conexão ou assinatura.",
+      "open": "Abrir a Dubhe Wallet",
+      "workflow": "Conectar a um aplicativo",
+      "steps": [
+        [
+          "Abra a carteira que você já usa",
+          "Desbloqueie a carteira como de costume. Se o dispositivo listar várias chaves de acesso com o nome Dubhe, tente a que você já usava e confira o endereço após desbloquear."
+        ],
+        [
+          "Confira a conta e a rede",
+          "Compare o endereço Sui completo com um comprovante anterior ou um dispositivo ao qual você ainda tem acesso. Para usar outro endereço, abra a carteira correspondente e refaça o pedido de conexão no aplicativo."
+        ],
+        [
+          "Revise o pedido",
+          "Para entrar por QR, escaneie o código ou cole o link de autorização na Dubhe Wallet. Confira o site e a carteira selecionada antes de aprovar."
+        ]
+      ],
+      "recoverTitle": "Recupere o acesso a uma carteira",
+      "recoverDescription": "Se ainda tiver um dispositivo que abre a carteira, confira o endereço nele primeiro. Mantenha os dados do navegador e as chaves de acesso salvas enquanto faz a verificação.",
+      "recoverItems": [
+        "Se você usa uma chave de acesso, comece pelo dispositivo ou provedor em que a salvou.",
+        "Se tiver uma frase de recuperação ou uma cópia de segurança da chave privada dessa conta, escolha importar uma carteira existente. Insira essas informações apenas na carteira oficial e confira o endereço recuperado antes de usá-lo."
+      ],
+      "tryTitle": "Experimente entrar na NUMERON com a carteira",
+      "tryDescription": "Abra Mensagens, selecione a opção de conectar a carteira e siga as instruções da Dubhe Wallet. O acesso usa a rede de testes da Sui.",
+      "tryLink": "Abrir mensagens da NUMERON",
+      "metaDescription": "Abra a carteira web Dubhe, conecte-a aos aplicativos da Sui, confira a conta e a rede e recupere uma carteira existente.",
+      "features": [
+        "Carteira web Dubhe",
+        "Conexão de carteira Sui",
+        "Revisão de pedidos de acesso e assinatura",
+        "Importação de carteira existente"
+      ]
+    }
+  },
   "navigation": {
     "learn": "Aprender",
     "build": "Construir",
