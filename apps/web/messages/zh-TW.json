@@ -376,8 +376,7 @@
           "features": [
             "<50毫秒延遲",
             "即時同步",
-            "P2P通信",
-            "移動支持"
+            "P2P通信"
           ]
         },
         "dubheOS": {
@@ -761,7 +760,9 @@
     }
   },
   "LocaleSwitcher": {
-    "label": "語言"
+    "label": "語言",
+    "filterCount": "語言（{count} 種）",
+    "filterPlaceholder": "搜尋語言"
   },
   "labs": {
     "hero": {
@@ -847,7 +848,8 @@
           "title": "協議開發",
           "description": "核心區塊鏈協議、共識機制和 Move 語言增強",
           "teams": [
-            "Obelisk 實驗室"
+            "Obelisk 實驗室",
+            "雙重"
           ]
         },
         "infrastructure": {
@@ -862,14 +864,16 @@
           "title": "跨鏈技術",
           "description": "互操作性協議、通用橋接和多鏈治理",
           "teams": [
-            "Dubhe 橋接實驗室"
+            "Dubhe 橋接實驗室",
+            "西弗里奧實驗室"
           ]
         },
         "privacy": {
           "title": "隱私與安全",
           "description": "零知識證明、隱私保護協議和密碼學研究",
           "teams": [
-            "Cyferio 實驗室"
+            "Cyferio 實驗室",
+            "Numeron OS - 歷史入口;身份等待確認"
           ]
         }
       },

@@ -938,7 +938,9 @@
     }
   },
   "LocaleSwitcher": {
-    "label": "Harsuna"
+    "label": "Harsuna",
+    "filterCount": "Harsuna ({count})",
+    "filterPlaceholder": "Nemo harshe"
   },
   "labs": {
     "hero": {
@@ -1024,7 +1026,8 @@
           "title": "Ci Gaban Ƙa'ida",
           "description": "Ƙa'idodin blockchain na asali, hanyoyin yarda da inganta harshen Move",
           "teams": [
-            "Obelisk Labs"
+            "Obelisk Labs",
+            "Tsarin"
           ]
         },
         "infrastructure": {
@@ -1039,14 +1042,16 @@
           "title": "Fasahar Ketare-Sarkar",
           "description": "Ƙa'idodin haɗin kai, gada na duniya da mulkin sarƙoƙi-da-yawa",
           "teams": [
-            "Dubhe Bridge Labs"
+            "Dubhe Bridge Labs",
+            "Tsarin Labs"
           ]
         },
         "privacy": {
           "title": "Keɓaɓɓu da Tsaro",
           "description": "Shaidun ilimi-sifiri, ƙa'idodin kula da keɓaɓɓu da binciken cryptographic",
           "teams": [
-            "Cyferio Labs"
+            "Cyferio Labs",
+            "Numeron OS — A cikin lokaci; ID ya ce da ƙarfin"
           ]
         }
       },

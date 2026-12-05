@@ -1,0 +1,2307 @@
+{
+  "productOverview": {
+    "home": {
+      "caseLabel": "Kajian Kes NUMERON",
+      "caseTitle": "Saudara sihir",
+      "caseDescription": "Ikuti versi permainan daripada lesen aset Sui kepada pembahagian pendapatan. kedua-dua contoh rekod menunjuk kepada versi dan lesen yang sama.",
+      "game": "Lihat permainan di NUMERON",
+      "version": "Versi permainan",
+      "license": "Lihat lesen aset di Sui Testnet",
+      "split": "Peraturan yang dibahagikan",
+      "developer": "Pembangun",
+      "ipOwner": "IP pemilik",
+      "platform": "Platform",
+      "receipts": "Pengesahan Ujian Penyelesaian",
+      "testNote": "Contoh iklan dan pembelian menggunakan jumlah simulasi pada ledger ujian.",
+      "ad": "Ad Penyelesaian",
+      "purchase": "Pembelian dalam permainan",
+      "toolsTitle": "Membina dan mengesahkan pada Sui",
+      "toolsDescription": "Mencipta Move kod daripada skema, sambungkan dompet, dan memeriksa data aplikasi.",
+      "quickStart": "Sui cepat bermula",
+      "engine": "Mencipta modul Move dan memanggil kontrak anda dengan SDK TypeScript.",
+      "wallet": "Sambungkan dompet dan meluluskan pendaftaran atau transaksi.",
+      "scan": "Menjelajahi rekod Sui Testnet dan mengesahkan rekod Obelisk.",
+      "indexer": "Prospek indeks tahap projek dan pertanyaan indeks data Sui Testnet."
+    },
+    "wallet": {
+      "title": "Gunakan Dubhe Wallet dengan aplikasi Sui",
+      "description": "Buka dompet web dan semak alamat serta rangkaian Sui anda. Semak setiap permintaan sambungan atau tandatangan sebelum meluluskannya.",
+      "open": "Buka Dubhe Wallet",
+      "workflow": "Sambung ke aplikasi",
+      "steps": [
+        [
+          "Buka dompet sedia ada",
+          "Jika peranti anda menyenaraikan beberapa passkeys yang dipanggil Dubhe, cuba yang anda gunakan sebelum ini dan semak alamat selepas membuka kunci."
+        ],
+        [
+          "Semak akaun dan rangkaian",
+          "Bandingkan alamat Sui penuh dengan penerimaan terdahulu atau peranti di mana anda masih mempunyai akses. Untuk menggunakan alamat lain, buka dompet itu, kemudian mulakan semula permintaan sambungan aplikasi."
+        ],
+        [
+          "Semak permintaan",
+          "Untuk QR sign-in, scan kod atau masukkan pautan kebenaran ke dalam Dompet. semak laman web dan dompet yang dipilih sebelum kelulusan."
+        ]
+      ],
+      "recoverTitle": "Pulihkan akses kepada dompet",
+      "recoverDescription": "Jika anda masih mempunyai peranti yang boleh membuka dompet, gunakan ia untuk memeriksa alamat anda terlebih dahulu. simpan data pelayar anda dan simpan passkeys semasa anda memeriksa.",
+      "recoverItems": [
+        "Jika anda menggunakan passkey, mula dari peranti atau pembekal passkey di mana anda menyimpannya.",
+        "Jika anda mempunyai frasa pemulihan atau sandaran kunci peribadi untuk akaun itu, gunakan Import Wallet yang sedia ada. masukkan hanya dalam dompet rasmi dan semak alamat yang dipulihkan sebelum menggunakannya."
+      ],
+      "tryTitle": "Cuba daftar masuk ke NUMERON dengan dompet",
+      "tryDescription": "Buka Pesan, pilih Portfolio Sambungkan, dan ikuti Dubhe Portfolio prompt.",
+      "tryLink": "Buka Mesej di NUMERON",
+      "metaDescription": "Buka dompet web Dubhe, sambungkannya ke aplikasi Sui, semak akaun dan rangkaian, atau pulihkan dompet sedia ada.",
+      "features": [
+        "Tag: dompet web",
+        "Sui Pinjaman Pinjaman",
+        "Pendaftaran dan penandatanganan",
+        "Import dompet yang sedia ada"
+      ]
+    }
+  },
+  "navigation": {
+    "learn": "Belajar",
+    "build": "Membina",
+    "ecosystem": "Ecosistem",
+    "media": "Media",
+    "community": "Komuniti",
+    "documentation": "Dokumen",
+    "papers": "kertas",
+    "engine": "Enjin",
+    "channel": "Saluran",
+    "os": "Kami",
+    "wallet": "dompet",
+    "foundation": "Yayasan",
+    "labs": "Labs",
+    "grants": "Bantuan",
+    "incubation": "Inkubasi",
+    "proposal": "Rancangan",
+    "ambassador": "Kedutaan Besar",
+    "moderators": "Pengurus Moderat",
+    "events": "Peristiwa",
+    "contact": "Hubungi",
+    "mediaKit": "Kumpulan Media",
+    "openMenu": "Menu Terbuka",
+    "closeMenu": "Menu yang dekat"
+  },
+  "home": {
+    "hero": {
+      "title1": "Kami buat dubh.",
+      "title2": "Anda buat bergerak.",
+      "subtitle": "Sebuah rak aplikasi Move sumber terbuka yang menyediakan kit alat yang komprehensif untuk membina aplikasi terdesentralisasi (DApps) yang boleh disahkan dan sepenuhnya dalam rantaian.",
+      "cta1": "Dapatkan Stack",
+      "cta2": "Belajar tentang lesen"
+    },
+    "features": {
+      "title": "ciri-ciri",
+      "mainTitle": "Pergerakan pembangunan penuh",
+      "moveCompatible": {
+        "title": "Pergerakan yang kompatibel",
+        "description": "Gunakan ekosistem Move yang sedia ada untuk keuntungan anda."
+      },
+      "zeroGas": {
+        "title": "Sponsor gas pilihan",
+        "description": "Kos gas bergantung kepada rantaian dan transaksi. permohonan boleh menyokong yuran yang layak; yuran sifar universal tidak dijamin."
+      },
+      "realTime": {
+        "title": "Sinkronisasi masa nyata"
+      },
+      "unlimited": {
+        "title": "Kapasiti",
+        "subtitle": "Konfigurasi bergantung",
+        "description": "Perbandingan berbeza-beza mengikut konfigurasi dan beban kerja. perbandingan awam yang disahkan belum tersedia."
+      },
+      "syncFinality": {
+        "title": "Perbincangan:Dubai Channel"
+      }
+    },
+    "community": {
+      "title": "Komuniti",
+      "mainTitle": "Bergabunglah dengan komuniti global di belakang Dubhe",
+      "description": "Dengan komuniti pemaju yang berkembang maju di seluruh dunia, Dubhe disokong oleh penyokong yang bersemangat yang memimpin masa depan teknologi Move blockchain. Sambungkan, bekerjasama, dan berkembang dengan kami kerana kami membentuk generasi seterusnya penyelesaian terdesentralisasi.",
+      "cta": "Bergabunglah dengan komuniti Dubai hari ini.",
+      "events": {
+        "conference": {
+          "title": "Persidangan Pembangun",
+          "subtitle": "Membina masa depan bersama"
+        },
+        "workshop": {
+          "title": "bengkel pengembang",
+          "subtitle": "Sesi pembelajaran tangan"
+        },
+        "hackathon": {
+          "title": "Penghujung Hackathon",
+          "subtitle": "Inovasi & Persaingan"
+        },
+        "meetup": {
+          "title": "Perhimpunan Komuniti",
+          "subtitle": "Aktiviti & Peristiwa Online"
+        },
+        "techtalk": {
+          "title": "Perbincangan Teknologi Series",
+          "subtitle": "Pengetahuan berkongsi"
+        },
+        "summit": {
+          "title": "Perhimpunan Komuniti",
+          "subtitle": "Perhimpunan tahunan"
+        }
+      },
+      "stats": {
+        "members": {
+          "value": "",
+          "label": "Ahli-ahli Komuniti",
+          "description": "Pembangun aktif dan peminat di seluruh dunia"
+        },
+        "events": {
+          "value": "",
+          "label": "Peristiwa Global",
+          "description": "Persidangan, mesyuarat dan bengkel setiap tahun"
+        },
+        "countries": {
+          "value": "",
+          "label": "Negara-negara",
+          "description": "Kedudukan komuniti di seluruh benua"
+        }
+      }
+    },
+    "ecosystem": {
+      "badge": "Ecosistem",
+      "title": {
+        "line1": "Meningkatkan ekosistem",
+        "line2": "Aplikasi Inovatif"
+      },
+      "description": "Temukan pelbagai aplikasi, protokol dan alat yang dibina di Dubhe, dari DeFi dan permainan kepada infrastruktur dan NFT.",
+      "categories": {
+        "defi": {
+          "title": "Perhimpunan Defi",
+          "description": "Protokol Kewangan Terdesentralisasi"
+        },
+        "gaming": {
+          "title": "Permainan",
+          "description": "Permainan dalam talian dan metaverse"
+        },
+        "infrastructure": {
+          "title": "Infrastruktur",
+          "description": "Alat dan infrastruktur pemaju"
+        },
+        "nfts": {
+          "title": "NFTs",
+          "description": "Pengumpulan Digital dan aset"
+        }
+      },
+      "projects": {
+        "merak": {
+          "name": "Merak",
+          "description": "Pembuat Pasaran Automatik",
+          "tvl": ""
+        },
+        "numeron": {
+          "name": "Nombor",
+          "description": "",
+          "players": "",
+          "status": "Pemain luar dijemput untuk bermain",
+          "development": "Perkembangan bermula pada Mei 2026.",
+          "validation": "Permainan dalaman dan aliran pengecasan telah diuji; ujian pengecasan dalaman tidak mewakili pendapatan.",
+          "history": "Ia hanya berkongsi IP Numeron dengan permainan hackathon 2025 yang berbeza."
+        },
+        "cyferio": {
+          "name": "Perbezaan SDK",
+          "description": "KIT Pembangunan",
+          "downloads": ""
+        },
+        "objectsdao": {
+          "name": "objek",
+          "description": "Penyewaan NFT",
+          "volume": ""
+        }
+      },
+      "metrics": {
+        "tvl": "TVL",
+        "players": "Pemain",
+        "downloads": "Download",
+        "volume": "Jumlah"
+      }
+    },
+    "howItWorks": {
+      "title": "Bagaimana ia berfungsi",
+      "steps": {
+        "schemaDefinition": {
+          "title": "Definisi skema",
+          "description": "Menetapkan logik permainan atau dApp anda menggunakan sistem skema intuitif Dubhe. menggambarkan entiti, komponen, dan sistem dalam fail konfigurasi mudah.",
+          "items": [
+            "entiti",
+            "Komponen",
+            "Sistem",
+            "Kesilapan",
+            "Peristiwa"
+          ]
+        },
+        "codeGeneration": {
+          "title": "Kod Generasi",
+          "description": "Menetapkan logik permainan atau dApp anda menggunakan sistem skema intuitif Dubhe. menggambarkan entiti, komponen, dan sistem dalam fail konfigurasi mudah."
+        },
+        "deploymentChannel": {
+          "title": "Pengurusan & Channel",
+          "description": "lapisan interaksi P2P yang boleh diprogramkan dalam masa nyata yang membuat blockchain berasa seperti Web2"
+        },
+        "multiChainExecution": {
+          "title": "Pelaksanaan Multi-Chain",
+          "description": "Aplikasi anda berjalan tanpa henti di seluruh rantaian Move yang disokong dengan interoperabiliti rantaian silang asli melalui Dubhe OS."
+        }
+      },
+      "labels": {
+        "dubheEngine": "Mesin Kembar",
+        "you": "awak",
+        "blockchain": "Blockchain yang",
+        "multiChainReady": "Multi-Chain Siap"
+      }
+    },
+    "competitiveAdvantage": {
+      "title": "Kelebihan Kompetitif",
+      "subtitle": "Penyelesaian pertama dan satu-satunya yang komprehensif untuk pembangunan ekosistem bergerak",
+      "table": {
+        "feature": "ciri",
+        "dubhe": "Duba",
+        "others": "yang lain"
+      },
+      "features": {
+        "codeGeneration": {
+          "title": "Kod Generasi",
+          "dubhe": "",
+          "others": "Pengenalan manual"
+        },
+        "uxPerformance": {
+          "title": "UX prestasi",
+          "dubhe": "",
+          "others": ""
+        },
+        "multiChainSupport": {
+          "title": "Sokongan pelbagai rantaian",
+          "dubhe": "sokongan asli",
+          "others": "Jambatan Kompleks"
+        },
+        "developerExperience": {
+          "title": "Pengalaman Pembangun",
+          "dubhe": "1 klik pengenalan",
+          "others": "Kompleks setup"
+        },
+        "realTimeFeatures": {
+          "title": "Ciri-ciri masa nyata",
+          "dubhe": "Terbina dalam saluran",
+          "others": "Penyelesaian Luar"
+        }
+      }
+    },
+    "productSuite": {
+      "badge": "Produk Seluar",
+      "title": "Pergerakan pembangunan penuh",
+      "description": "Tiga produk bersepadu yang menyelesaikan setiap titik friction utama dalam pembangunan bergerak",
+      "products": {
+        "engine": {
+          "title": "Mesin Kembar",
+          "subtitle": "Definisi skema",
+          "description": "Menetapkan logik permainan atau dApp anda menggunakan sistem skema intuitif Dubhe. menggambarkan entiti, komponen, dan sistem dalam fail konfigurasi mudah.",
+          "features": [
+            "Mengurangkan masa dev daripada bulan kepada minggu",
+            "Satu perintah meletakkan ke semua rantaian bergerak"
+          ],
+          "highlight": "Kod Generasi"
+        },
+        "channel": {
+          "title": "Perbincangan:Dubai Channel",
+          "subtitle": "Web2 Level Pengalaman Masa nyata",
+          "description": "lapisan interaksi P2P yang boleh diprogramkan dalam masa nyata yang membuat blockchain berasa seperti Web2",
+          "features": [
+            "Rendering Frontend yang segera",
+            "Kelajuan Eksekutif Ultra-Fast",
+            "Menyokong pelbagai pelanggan, desktop dan web"
+          ],
+          "highlight": "Perbincangan:Dubai Channel"
+        },
+        "os": {
+          "title": "Dubain kepada",
+          "subtitle": "Sistem Operasi Interoperabiliti Cross-Chain",
+          "description": "Sistem operasi Blockchain dengan sokongan cross-chain asli dan mekanisme insentif pemaju",
+          "features": [
+            "Kod tunggal, semua rantaian bergerak",
+            "Pembinaan dalam pembangun ganjaran",
+            "Jambatan kepada ekosistem pelbagai cabang"
+          ],
+          "highlight": "Pelbagai rantaian"
+        }
+      }
+    },
+    "networkArchitecture": {
+      "badge": "Rangkaian Arkitektur",
+      "title": "Pergerakan pembangunan penuh",
+      "description": "Dari alat pembangunan kepada saluran interaksi masa nyata dan infrastruktur terdesentralisasi - Dubhe menyediakan segala-galanya yang diperlukan untuk membina generasi seterusnya aplikasi sepenuhnya dalam rantaian.",
+      "keyMetricsTitle": "Metrik utama",
+      "keyMetrics": [
+        "Pengalaman Pengguna Web2",
+        "Kompatibel dengan Sui, Aptos, Rooch, Pergerakan, Initia"
+      ],
+      "moveEcosystemTitle": "Pergerakan ekosistem",
+      "moveEcosystemFeatures": [
+        "Potensi pertumbuhan yang besar"
+      ],
+      "pipelining": "Pengangkutan",
+      "architectureLayers": {
+        "moveApplications": {
+          "title": "Pergerakan Aplikasi",
+          "subtitle": "DApps & Permainan",
+          "description": "Membina aplikasi terdesentralisasi yang kompleks dengan keselamatan dan fleksibiliti Move",
+          "features": [
+            "Protokol Defi",
+            "Permainan Apps",
+            "Platform NFT",
+            "DAPP sosial"
+          ]
+        },
+        "dubheEngine": {
+          "title": "Mesin Kembar",
+          "subtitle": "Perkembangan Toolkit",
+          "description": "Menetapkan logik permainan atau dApp anda menggunakan sistem skema intuitif Dubhe. menggambarkan entiti, komponen, dan sistem dalam fail konfigurasi mudah.",
+          "features": [
+            "Kod Generasi",
+            "Pembangunan berasaskan skema",
+            "Pelaksanaan Multi-Chain",
+            "Perkembangan alam sekitar"
+          ]
+        },
+        "dubheChannel": {
+          "title": "Perbincangan:Dubai Channel",
+          "subtitle": "Lapisan masa nyata",
+          "description": "Lapisan interaksi P2P untuk pengalaman pengguna masa nyata Web2",
+          "features": [
+            "Sinkron dalam masa nyata",
+            "P2P Komunikasi",
+            "Sokongan Mobile"
+          ]
+        },
+        "dubheOS": {
+          "title": "Dubain kepada",
+          "subtitle": "Infrastruktur rantaian silang",
+          "description": "Sistem operasi terdesentralisasi dengan interoperabiliti multi-kedai asli",
+          "features": [
+            "Jambatan rantaian silang",
+            "Negara Bersatu",
+            "Insentif Pembangunan",
+            "Pengurusan"
+          ]
+        }
+      },
+      "completeStackSolution": {
+        "title": "Penyelesaian Stack Lengkap",
+        "description": "Dubhe merupakan platform pertama dan satu-satunya yang menyediakan penyelesaian lengkap dan bersepadu untuk pembangunan ekosistem Move - dari pengeluaran kod kepada pengalaman pengguna masa nyata."
+      },
+      "technicalFeatures": {
+        "securityFirst": {
+          "title": "Keselamatan Pertama",
+          "description": "Pengesahan rasmi Move memastikan kontrak pintar tanpa bug"
+        },
+        "highPerformance": {
+          "title": "prestasi tinggi",
+          "description": "Pelaksanaan serentak dan masa kerja yang dioptimumkan untuk maksimum"
+        },
+        "composable": {
+          "title": "Komposisi",
+          "description": "Arsitektur modular membolehkan integrasi dan penyesuaian yang mudah"
+        },
+        "unifiedState": {
+          "title": "Negara Bersatu",
+          "description": "Sumber Kebenaran Bersama Di Semua Rantai Dan Aplikasi"
+        }
+      }
+    },
+    "networkStats": {
+      "title": "Statistik rangkaian",
+      "description": "Gambar-gambar yang ditahan menunggu sumber yang boleh disahkan.",
+      "transactions": {
+        "label": "Transaksi yang diproses",
+        "change": ""
+      },
+      "operations": {
+        "label": "Operasi yang dijalankan",
+        "change": ""
+      },
+      "users": {
+        "label": "Pengguna aktif",
+        "change": ""
+      },
+      "income": {
+        "label": "Pendapatan protokol",
+        "change": ""
+      }
+    }
+  },
+  "foundation": {
+    "hero": {
+      "title": "Meningkatkan pertumbuhan ekosistem Dubhe",
+      "subtitle": "Melalui sokongan pemaju, inisiatif ekosistem, dan usaha untuk memecah belah, Yayasan Dubhe membantu menggalakkan pertumbuhan dan penerimaan ekosistem Protokol Dubhe.",
+      "cta": "menyertai pasukan"
+    },
+    "mission": {
+      "title": "Misi kami",
+      "subtitle": "Meningkatkan inovasi untuk semua orang",
+      "developerSupport": {
+        "title": "Sokongan Pembangun",
+        "description": "Menyediakan subsidi, sumber, dan mentoring kepada pemaju yang membina ekosistem Dubhe. Dari hackathons ke pembiayaan projek jangka panjang.",
+        "features": [
+          "Program pembiayaan untuk projek-projek inovatif",
+          "Mentor Teknikal dan Panduan",
+          "Seminar Pendidikan dan Hackathons"
+        ]
+      },
+      "ecosystemGrowth": {
+        "title": "Pertumbuhan ekosistem",
+        "description": "Rakan kongsi strategik dan inisiatif untuk memperluaskan ekosistem Dubhe. membina jambatan antara rantaian dan protokol Move yang berbeza.",
+        "features": [
+          "Inisiatif Kerjasama Cross-Chain",
+          "Perkongsian Strategik dengan Rantaian Move",
+          "sokongan pembangunan infrastruktur"
+        ]
+      },
+      "decentralization": {
+        "title": "Keputusan decentralisasi",
+        "description": "Menjamin ekosistem Dubhe kekal benar-benar terdesentralisasi melalui pengurusan, penglibatan masyarakat, dan proses membuat keputusan yang diedarkan.",
+        "features": [
+          "Pembangunan Rangka Kerja Pengurusan",
+          "Pengambilan keputusan berorientasikan masyarakat",
+          "Pembangunan Protokol Sumber Terbuka"
+        ]
+      }
+    }
+  },
+  "footer": {
+    "description": "Obelisk Labs membangunkan infrastruktur termasuk Dubhe. Dubhe Wallet menyokong aliran kerja dompet dan identiti. Numeron adalah permainan yang berasingan dalam pembangunan.",
+    "sections": {
+      "learn": "Belajar",
+      "build": "Membina",
+      "ecosystem": "Ecosistem",
+      "media": "Media",
+      "community": "Komuniti"
+    },
+    "links": {
+      "documentation": "Dokumen",
+      "papers": "kertas",
+      "engine": "Enjin",
+      "channel": "Saluran",
+      "os": "Kami",
+      "foundation": "Yayasan",
+      "labs": "Labs",
+      "grants": "Bantuan",
+      "incubation": "Inkubasi",
+      "proposal": "Rancangan",
+      "ambassador": "Kedutaan Besar",
+      "moderators": "Pengurus Moderat",
+      "events": "Peristiwa",
+      "contact": "Hubungi",
+      "mediaKit": "Kumpulan Media",
+      "about": "Mengenai",
+      "terms": "Syarat Perkhidmatan",
+      "privacy": "Kebijakan Privasi"
+    },
+    "copyright": "© 2019 Perancis. semua hak dilindungi."
+  },
+  "team": {
+    "hero": {
+      "badge": "Pasukan kami",
+      "title": "Perjumpaan dengan pasukan Yayasan Dubhe",
+      "description": "Pasukan pelbagai, global kami jurutera, penyelidik, dan pembina komuniti didedikasikan untuk memajukan ekosistem Move dan membolehkan pemaju di seluruh dunia.",
+      "stats": {
+        "members": "Ahli pasukan",
+        "countries": "Negara-negara",
+        "timezones": "Zon Masa"
+      }
+    },
+    "leadership": {
+      "title": "Pasukan Kepimpinan",
+      "description": "Bertemu penglihatan dan pakar-pakar yang memimpin misi Dubhe untuk memulakan pembangunan bergerak",
+      "expertise": "Pengetahuan"
+    },
+    "members": {
+      "jason": {
+        "name": "Jason",
+        "role": "Menunggu pengesahan",
+        "location": "",
+        "bio": "",
+        "expertise": []
+      },
+      "joan": {
+        "name": "JOHAN",
+        "role": "Menunggu pengesahan",
+        "location": "",
+        "bio": "",
+        "expertise": []
+      },
+      "david": {
+        "name": "David dalam",
+        "role": "Menunggu pengesahan",
+        "location": "",
+        "bio": "",
+        "expertise": []
+      },
+      "bonnie": {
+        "name": "Bonnie yang",
+        "role": "Menunggu pengesahan",
+        "location": "",
+        "bio": "",
+        "expertise": []
+      },
+      "liam": {
+        "name": "Pengarah : Liam McKenzie",
+        "role": "Menunggu pengesahan",
+        "location": "",
+        "bio": "",
+        "expertise": []
+      },
+      "emily": {
+        "name": "Perbincangan:Emily Smith",
+        "role": "Menunggu pengesahan",
+        "location": "",
+        "bio": "",
+        "expertise": []
+      }
+    },
+    "join": {
+      "title": "Bergabunglah dengan pasukan kami",
+      "description": "Kami sentiasa mencari individu berbakat yang bersemangat untuk memajukan teknologi blockchain",
+      "openPositions": "Posisi Terbuka",
+      "cta": "menyertai pasukan",
+      "ctaDescription": "Hubungi kami mengenai kedudukan dan peluang yang tersedia",
+      "departments": {
+        "engineering": {
+          "title": "Kejuruteraan",
+          "description": "Membina masa depan Move alat pembangunan dan infrastruktur"
+        },
+        "research": {
+          "title": "Penyelidikan",
+          "description": "Menjelajahi teknologi dan protokol blockchain canggih"
+        },
+        "community": {
+          "title": "Komuniti",
+          "description": "Menumbuhkan dan menyokong komuniti pemaju global kami"
+        },
+        "partnerships": {
+          "title": "Perkongsian",
+          "description": "Membina hubungan strategik di seluruh ekosistem blockchain"
+        }
+      }
+    }
+  },
+  "grants": {
+    "hero": {
+      "badge": "Bantuan Yayasan Dubhe",
+      "title": "Menggalakkan inovasi anda",
+      "description": "Peraturan halaman bersejarah; kelayakan semasa menunggu pengesahan. ini tidak disahkan tawaran pembiayaan atau rekod pembayaran.",
+      "stats": {
+        "totalFunded": "Jumlah keseluruhan dana",
+        "projectsFunded": "Projek yang dibiayai",
+        "successRate": "Kadar kejayaan",
+        "comingSoon": "datang segera"
+      },
+      "cta1": "Permohonan untuk Grant",
+      "cta2": "Lihat panduan"
+    },
+    "categories": {
+      "title": "Pilih trek anda",
+      "badge": "Kategori Bantuan",
+      "infrastructure": {
+        "title": "Bantuan Infrastruktur",
+        "amount": "Menunggu pengesahan",
+        "description": "Membina infrastruktur teras, alat pemaju, dan utiliti ekosistem"
+      },
+      "dapp": {
+        "title": "Pembangunan DAP",
+        "amount": "Menunggu pengesahan",
+        "description": "Mencipta aplikasi terdesentralisasi inovatif di ekosistem Dubhe"
+      },
+      "research": {
+        "title": "Bantuan Penyelidikan",
+        "amount": "Menunggu pengesahan",
+        "description": "Penyelidikan akademik, peningkatan protokol, dan sumbangan teori"
+      },
+      "community": {
+        "title": "Projek Komuniti",
+        "amount": "Menunggu pengesahan",
+        "description": "Pendidikan, dokumentasi, alat komuniti, dan program outreach"
+      }
+    },
+    "process": {
+      "title": "Proses Permohonan",
+      "description": "Proses 5 langkah mudah untuk mendapatkan dana projek anda",
+      "steps": {
+        "proposal": {
+          "title": "Tawaran Penghantaran",
+          "description": "Mengemukakan cadangan yang komprehensif dengan langkah-langkah terperinci dan komitmen sumber terbuka",
+          "duration": "Menunggu pengesahan"
+        },
+        "review": {
+          "title": "Penilaian Yayasan",
+          "description": "Jawatankuasa Teknikal Yayasan Dubhe menilai kebolehcapaian dan kesan ekosistem",
+          "duration": "Menunggu pengesahan"
+        },
+        "interview": {
+          "title": "Wawancara pasukan",
+          "description": "Menunjukkan peta laluan projek anda dan menunjukkan keupayaan teknikal",
+          "duration": "Menunggu pengesahan"
+        },
+        "approval": {
+          "title": "Grant kelulusan",
+          "description": "Lembaga Yayasan meluluskan subsidi yang tidak boleh dibayar dengan keperluan langkah",
+          "duration": "Menunggu pengesahan"
+        },
+        "delivery": {
+          "title": "Penghantaran Milestone",
+          "description": "Menyelesaikan semua langkah dengan penghantaran fungsional dan menerima bayaran penuh",
+          "duration": "Menunggu pengesahan"
+        }
+      },
+      "requirements": {
+        "title": "Keperluan Permohonan",
+        "items": [
+          "Komplet komitmen sumber terbuka (Lisensi MIT/Apache 2.0 diperlukan)",
+          "Rancangan pembangunan berasaskan milestone",
+          "Pasukan berpengalaman dengan rekod perkembangan yang terbukti",
+          "Kuasa penghantaran yang berfungsi sepenuhnya - tiada prototipe atau demo",
+          "Dokumen dan panduan pelancaran yang komprehensif",
+          "Keserasian yang kuat dengan matlamat pertumbuhan ekosistem Dubhe"
+        ]
+      }
+    },
+    "successStories": {
+      "title": "Ecosistem",
+      "description": "Gambar-gambar yang ditahan menunggu sumber yang boleh disahkan."
+    },
+    "terms": {
+      "title": "Syarat dan syarat pemberian",
+      "nonRepayable": {
+        "title": "Bantuan yang tidak boleh dibayar",
+        "description": "Semua subsidi adalah sumbangan tanpa syarat daripada Yayasan Dubhe. tiada bayaran balik diperlukan selepas selesai dengan berjaya."
+      },
+      "openSource": {
+        "title": "sumber terbuka diperlukan",
+        "description": "Semua projek yang dibiayai mesti dikeluarkan di bawah lesen MIT atau Apache 2.0."
+      },
+      "completion": {
+        "title": "Penuh Milestone Penuh",
+        "description": "Projek-projek perlu menyediakan perisian yang berfungsi sepenuhnya, bersedia untuk pengeluaran. semua langkah mesti disiapkan untuk menerima pembiayaan penuh."
+      }
+    },
+    "finalCta": {
+      "title": "Siap untuk membina sumber terbuka?",
+      "description": "Permohonan untuk subsidi Yayasan dan menyumbang kepada ekosistem sumber terbuka Dubhe",
+      "cta1": "Mengemukakan cadangan",
+      "cta2": "Hubungi Yayasan"
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Halaman yang tidak ditemui",
+      "description": "Halaman yang anda cari tidak wujud atau telah dipindahkan.",
+      "suggestion": "Jangan risau, mari kita bawa awak kembali ke jalan.",
+      "suggestions": {
+        "title": "Halaman popular"
+      },
+      "actions": {
+        "home": "Pergi ke Homepage",
+        "back": "Kembali ke",
+        "report": "Laporan link yang rosak"
+      }
+    },
+    "serverError": {
+      "title": "Kesilapan pelayan",
+      "description": "Ada yang salah pada akhir kita.",
+      "suggestion": "Pasukan kami telah dimaklumkan dan sedang bekerja untuk pembetulan."
+    },
+    "unauthorized": {
+      "title": "Pengesahan diperlukan",
+      "description": "Anda perlu mendaftar untuk mengakses halaman ini.",
+      "suggestion": "Sila log masuk dengan pengesahan anda."
+    },
+    "forbidden": {
+      "title": "Akses dilarang",
+      "description": "Anda tidak mempunyai keizinan untuk mengakses sumber ini.",
+      "suggestion": "Sila semak pengesahan anda atau hubungi pentadbir."
+    },
+    "rateLimited": {
+      "title": "Permintaan yang banyak",
+      "description": "Anda membuat permintaan terlalu cepat.Sila perlahan-lahan.",
+      "suggestion": "Tunggu beberapa saat sebelum cuba lagi."
+    },
+    "serviceUnavailable": {
+      "title": "Perkhidmatan Tidak tersedia",
+      "description": "Kami sementara turun untuk penyelenggaraan.",
+      "suggestion": "Kami akan kembali dalam talian dalam masa terdekat. terima kasih kerana kesabaran anda!"
+    },
+    "badGateway": {
+      "title": "Jalan yang buruk",
+      "description": "Terdapat masalah dengan sambungan pelayan kami.",
+      "suggestion": "Ini biasanya sementara. sila cuba lagi dalam beberapa saat."
+    },
+    "common": {
+      "tryAgain": "cuba lagi",
+      "goHome": "Pergi ke Homepage",
+      "contactSupport": "Hubungi sokongan"
+    },
+    "status": {
+      "400": "Permintaan yang buruk",
+      "401": "Tidak dibenarkan",
+      "403": "dilarang",
+      "404": "Tidak ditemui",
+      "405": "Kaedah yang tidak dibenarkan",
+      "429": "Permintaan yang banyak",
+      "500": "Kesilapan pelayan dalaman",
+      "502": "Jalan yang buruk",
+      "503": "Perkhidmatan Tidak tersedia",
+      "504": "Penerbangan Gateway Timeout",
+      "default": "Kesilapan"
+    }
+  },
+  "incubation": {
+    "hero": {
+      "badge": "Pengurusan Inkubasi Yayasan Dubhe",
+      "title": "Membina Unicorn Startup yang seterusnya",
+      "subtitle": "Peraturan halaman bersejarah; kelayakan semasa menunggu pengesahan. ini tidak disahkan tawaran pembiayaan atau rekod pembayaran.",
+      "stats": {
+        "funding": {
+          "value": "datang segera",
+          "label": "Pembiayaan keseluruhan"
+        },
+        "startups": {
+          "value": "datang segera",
+          "label": "Startup yang dimasukkan"
+        },
+        "unicorns": {
+          "value": "datang segera",
+          "label": "Unicorn yang dibuat"
+        },
+        "success": {
+          "value": "datang segera",
+          "label": "Kadar kejayaan"
+        }
+      },
+      "cta": {
+        "apply": "Permohonan sekarang",
+        "learn": "Belajar lebih"
+      }
+    },
+    "programs": {
+      "accelerator": {
+        "title": "Penguatkuasaan Accelerator",
+        "duration": "Menunggu pengesahan",
+        "funding": "Menunggu pengesahan",
+        "description": "Peraturan halaman bersejarah; kelayakan semasa menunggu pengesahan. ini tidak disahkan tawaran pembiayaan atau rekod pembayaran.",
+        "benefits": [
+          "Move sokongan pembangunan"
+        ]
+      },
+      "studio": {
+        "title": "Studio Kerjasama",
+        "duration": "Menunggu pengesahan",
+        "funding": "Menunggu pengesahan",
+        "description": "Peraturan halaman bersejarah; kelayakan semasa menunggu pengesahan. ini tidak disahkan tawaran pembiayaan atau rekod pembayaran.",
+        "benefits": [
+          "Kerjasama Projek Cross"
+        ]
+      },
+      "scale": {
+        "title": "Skala ekosistem",
+        "duration": "Menunggu pengesahan",
+        "funding": "Menunggu pengesahan",
+        "description": "Peraturan halaman bersejarah; kelayakan semasa menunggu pengesahan. ini tidak disahkan tawaran pembiayaan atau rekod pembayaran.",
+        "benefits": [
+          "Akses Pasaran Global"
+        ]
+      }
+    },
+    "resources": {
+      "coIncubation": {
+        "title": "Multi-Partner Penyertaan",
+        "description": "Menunggu pengesahan"
+      },
+      "infrastructure": {
+        "title": "Infrastruktur yang dikongsi",
+        "description": "Menunggu pengesahan"
+      },
+      "integration": {
+        "title": "Integrasi ekosistem",
+        "description": "Menunggu pengesahan"
+      },
+      "development": {
+        "title": "Pembangunan Kerjasama",
+        "description": "Menunggu pengesahan"
+      },
+      "demoDays": {
+        "title": "Hari-hari Demo",
+        "description": "Menunggu pengesahan"
+      },
+      "network": {
+        "title": "Rangkaian ekosistem",
+        "description": "Menunggu pengesahan"
+      }
+    }
+  },
+  "ambassador": {
+    "hero": {
+      "badge": "Program Kedutaan",
+      "title1": "Menjadi A",
+      "title2": "Kedutaan Besar Dubai",
+      "subtitle": "Bergabunglah dengan komuniti global penyokong yang bersemangat dan membantu membentuk masa depan pembangunan Move blockchain. memimpin komuniti tempatan, mewujudkan kandungan, dan berkembang ekosistem di seluruh dunia.",
+      "stats": {
+        "activeAmbassadors": "Pegawai-pegawai yang aktif",
+        "countries": "Negara-negara",
+        "communityReach": "Komuniti Reach"
+      },
+      "cta1": "Permohonan sekarang",
+      "cta2": "Belajar lebih"
+    },
+    "benefitsSection": {
+      "badge": "Kelebihan Program",
+      "title": "Mengapa anda menyertai program Ambassador kami?"
+    },
+    "benefits": {
+      "exclusiveAccess": {
+        "title": "Akses eksklusif",
+        "description": "Dapatkan akses awal kepada ciri-ciri baru, produk, dan pengumuman sebelum penerbitan awam"
+      },
+      "directCommunication": {
+        "title": "Komunikasi langsung",
+        "description": "Komunikasi yang kerap dengan Yayasan Dubhe dan pengaruh pada keputusan peta laluan produk"
+      },
+      "recognition": {
+        "title": "Pengiktirafan & Anugerah",
+        "description": "Pengiktirafan khas dalam komuniti, komoditi eksklusif, dan ganjaran token untuk sumbangan"
+      },
+      "globalNetwork": {
+        "title": "Rangkaian Global",
+        "description": "Hubungi orang yang mempunyai pemikiran sama dan membina hubungan dalam komuniti Dubhe global"
+      }
+    },
+    "ambassadorsSection": {
+      "title": "Bertemu Duta Besar Global",
+      "description": "Nama dan peranan semasa sedang disemak.",
+      "timezone": "Tempoh",
+      "location": "Lokasi",
+      "expertise": "Pengetahuan",
+      "projectsLed": "Projek yang dikendalikan"
+    },
+    "requirementsSection": {
+      "title": "Keperluan"
+    },
+    "requirements": [
+      "Ahli aktif dalam komuniti Dubhe selama sekurang-kurangnya 3 bulan",
+      "Memahami teknologi Move Blockchain",
+      "Pengalaman dalam pembinaan komuniti atau penciptaan kandungan",
+      "komitmen untuk mempromosikan ekosistem Dubhe secara positif",
+      "Terdapat sekurang-kurangnya 10 jam seminggu",
+      "Bahasa Inggeris dan sekurang-kurangnya satu bahasa lain"
+    ],
+    "responsibilitiesSection": {
+      "title": "Tanggungjawab"
+    },
+    "responsibilities": {
+      "communityEngagement": {
+        "title": "komitmen komuniti",
+        "tasks": [
+          "Meningkatkan perbincangan masyarakat dan mengekalkan persekitaran yang positif",
+          "Menjawab soalan teknikal dan membantu pemula",
+          "Menganjurkan mesyuarat tempatan dan acara dalam talian",
+          "Mencipta kandungan yang menarik (tutorial, artikel, video)"
+        ]
+      },
+      "ecosystemGrowth": {
+        "title": "Pertumbuhan ekosistem",
+        "tasks": [
+          "Mengidentifikasi dan meletakkan pemaju baru di Dubhe",
+          "Kerjasama dengan duta besar lain dalam inisiatif global",
+          "Menyediakan maklum balas mengenai produk dan dokumentasi",
+          "Perwakilan Dubhe di persidangan dan acara blockchain"
+        ]
+      },
+      "contentCreation": {
+        "title": "Penciptaan kandungan",
+        "tasks": [
+          "Menulis tutorial teknikal dan panduan",
+          "Mencipta kandungan video yang menjelaskan ciri-ciri Dubhe",
+          "Tukar dokumen kepada bahasa tempatan",
+          "Berkongsi kemas kini ekosistem di media sosial"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Siap untuk memimpin komuniti anda?",
+      "description": "Bergabunglah dengan program duta besar kami dan menjadi pemimpin dalam ekosistem bergerak",
+      "apply": "Permohonan sekarang",
+      "contact": "Hubungi kami"
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Bahasa Melayu",
+    "filterCount": "Bahasa ({count})",
+    "filterPlaceholder": "Cari bahasa"
+  },
+  "labs": {
+    "hero": {
+      "badge": "Perniagaan Dubhe Development Labs",
+      "title1": "Kerjasama",
+      "title2": "Makmal Inovasi",
+      "subtitle": "Berbilang pasukan pembangunan khusus bekerja bersama di bawah Yayasan Dubhe untuk membina masa depan infrastruktur blockchain berasaskan Move, sama seperti Polkadot JAM.",
+      "stats": {
+        "activeLabs": "Aktiviti Lab",
+        "coreEngineers": "Kejuruteraan Utama",
+        "unifiedVision": "Pengenalan kepada Unified Protocol Vision"
+      },
+      "cta1": "Menjelajahi Labs",
+      "cta2": "Menyertai Lab"
+    },
+    "overview": {
+      "badge": "Pasukan Pembangunan",
+      "title": "Makmal Pengalaman Kesatuan",
+      "description": "Setiap makmal membawa kepakaran yang unik sambil bekerja ke arah matlamat bersama untuk memajukan ekosistem Dubhe",
+      "visitLab": "Perkhidmatan Lab",
+      "keyContributions": "sumbangan utama"
+    },
+    "labsList": {
+      "dubheos": {
+        "name": "Perbezaan",
+        "focus": "Perkhidmatan & Toolchain",
+        "description": "Komuniti terdesentralisasi global Dubhe menyumbang kepada rantaian alat ekosistem dan infrastruktur. membina alat pemaju, perpustakaan, dan utiliti yang didorong oleh komuniti untuk memungkinkan keseluruhan ekosistem.",
+        "contributions": [
+          "Rangka Kerja Pengurusan Komuniti",
+          "Pembangunan ekosistem toolchain",
+          "Penyelarasan Sumber Pembangunan",
+          "Peraturan Protokol Cross-Chain",
+          "Inovasi berorientasikan masyarakat"
+        ],
+        "status": "Aktiviti",
+        "team": "Komuniti Global"
+      },
+      "obelisk": {
+        "name": "Makmal Obelisk",
+        "focus": "Pembangunan Protokol Utama",
+        "description": "Mengetuai pembangunan komponen teras Dubhe termasuk Enjin, Saluran dan protokol OS. Bertanggungjawab untuk struktur asas dan reka bentuk protokol ekosistem Dubhe.",
+        "contributions": [
+          "Pembangunan Enjin Dubhe",
+          "Pelaksanaan protokol saluran",
+          "Protokol Arsitektur",
+          "Sistem Infrastruktur Utama",
+          "Pengoptimuman Protokol"
+        ],
+        "status": "Aktiviti",
+        "team": "Menunggu pengesahan"
+      },
+      "cyferio": {
+        "name": "Makmal Perniagaan Cyferio",
+        "focus": "Pengenalan kepada Cryptography & Rollups",
+        "description": "Mengkhususkan diri dalam penyelidikan kriptografi dan komponen teknologi rollup. membina penyelesaian kriptografi canggih dan infrastruktur skalabiliti untuk ekosistem Dubhe.",
+        "contributions": [
+          "Sistem bukti pengetahuan sifar",
+          "Rangkaian komponen teknologi rollup",
+          "Reka bentuk protokol cryptographic",
+          "Penyelesaian Privasi",
+          "Optimisasi Skala"
+        ],
+        "status": "Aktiviti",
+        "team": "Menunggu pengesahan"
+      },
+      "numeron": {
+        "name": "Nombor",
+        "focus": "Permainan",
+        "description": "Permainan dalaman dan aliran pengecasan telah diuji; ujian pengecasan dalaman tidak mewakili pendapatan.",
+        "contributions": [
+          "Perkembangan bermula pada Mei 2026.",
+          "Ia hanya berkongsi IP Numeron dengan permainan hackathon 2025 yang berbeza."
+        ],
+        "status": "Pemain luar dijemput untuk bermain",
+        "team": ""
+      }
+    },
+    "research": {
+      "badge": "Fokus Penyelidikan",
+      "title": "Kawasan Penyelidikan Kerjasama",
+      "areas": {
+        "protocol": {
+          "title": "Protokol Pembangunan",
+          "description": "Protokol blockchain teras, mekanisme konsensus, dan peningkatan bahasa bergerak",
+          "teams": [
+            "Makmal Obelisk",
+            "Perbezaan"
+          ]
+        },
+        "infrastructure": {
+          "title": "Infrastruktur & Scaling",
+          "description": "Rangkaian berprestasi tinggi, komunikasi masa nyata dan penyelesaian skala",
+          "teams": [
+            "Makmal Obelisk",
+            "Makmal Perniagaan Cyferio"
+          ]
+        },
+        "crossChain": {
+          "title": "Teknologi rantaian silang",
+          "description": "Protokol interoperabiliti, jambatan universal, dan pengurusan pelbagai rantaian",
+          "teams": [
+            "Perbezaan",
+            "Makmal Perniagaan Cyferio"
+          ]
+        },
+        "privacy": {
+          "title": "Privasi & Keselamatan",
+          "description": "Zero-pengetahuan bukti, protokol perlindungan privasi, dan penyelidikan kriptografi",
+          "teams": [
+            "Makmal Perniagaan Cyferio",
+            "NUMERON OS - Kemasukan bersejarah; identiti menunggu pengesahan"
+          ]
+        }
+      },
+      "contributingLabs": "Maklumat mengenai Labs:"
+    },
+    "collaboration": {
+      "title": "Proses pembangunan kerjasama",
+      "description": "Bagaimana pelbagai makmal menyelaras untuk menyampaikan pelaksanaan protokol bersatu",
+      "phases": {
+        "research": {
+          "title": "Penyelidikan",
+          "description": "Penyelidikan dan reka bentuk protokol yang berkolaborasi di seluruh pasukan"
+        },
+        "development": {
+          "title": "Pembangunan",
+          "description": "Pelaksanaan serentak dengan standard dan antara muka yang dikongsi"
+        },
+        "testing": {
+          "title": "Ujian",
+          "description": "Pengujian dan pengesahan integrasi pasukan"
+        },
+        "deployment": {
+          "title": "Pengenalan",
+          "description": "Rangkaian dan integrasi ekosistem"
+        }
+      }
+    },
+    "cta": {
+      "title": "Bergabunglah dengan Inovasi",
+      "description": "Menjadi sebahagian daripada pembinaan masa depan infrastruktur blockchain berasaskan Move",
+      "apply": "Permohonan kepada Labs",
+      "positions": "Lihat kedudukan terbuka"
+    }
+  },
+  "contact": {
+    "hero": {
+      "badge": "Hubungi kami",
+      "title1": "masuk ke dalam",
+      "title2": "Teka-teki",
+      "subtitle": "Adakah anda mempunyai soalan mengenai Dubhe? mahu berkongsi dengan kami? kami akan suka mendengar daripada anda."
+    },
+    "form": {
+      "title": "Hantar mesej kepada kami",
+      "validationError": "Kesilapan Validasi",
+      "sendError": "Saya tidak dapat menghantar mesej.Sila cuba lagi.",
+      "networkError": "Kesilapan rangkaian. sila semak sambungan anda dan cuba lagi.",
+      "sending": "Hantar...",
+      "submit": "Hantar mesej",
+      "success": {
+        "title": "Pesan yang dihantar!",
+        "message": "Kami akan kembali kepada anda dalam masa 24-48 jam.",
+        "sendAnother": "Hantar mesej lain"
+      },
+      "fields": {
+        "name": {
+          "label": "Nama",
+          "placeholder": "Nama anda"
+        },
+        "email": {
+          "label": "e-mel",
+          "placeholder": "anda@email.com"
+        },
+        "subject": {
+          "label": "Subjek",
+          "placeholder": "Pilih subjek",
+          "options": {
+            "general": "Penyiasatan Umum",
+            "partnership": "Perkongsian",
+            "investment": "Penyelidikan Pelaburan",
+            "grants": "Permohonan Grant",
+            "foundationJobs": "Pekerjaan Yayasan",
+            "technical": "Sokongan Teknikal",
+            "media": "Media & Akhbar"
+          }
+        },
+        "message": {
+          "label": "Mesej",
+          "placeholder": "Beritahu kami tentang projek anda, kaji selidik, atau bagaimana kita boleh membantu ..."
+        }
+      }
+    },
+    "info": {
+      "title": "Maklumat kenalan",
+      "description": "Sama ada anda seorang pemaju, pelabur, atau hanya penasaran tentang Dubhe, kami di sini untuk membantu.",
+      "email": {
+        "title": "e-mel"
+      },
+      "business": {
+        "title": "Perniagaan Inquiry"
+      },
+      "location": {
+        "title": "Lokasi",
+        "content": "Global dan terdesentralisasi"
+      },
+      "responseTime": {
+        "title": "Masa Jawapan",
+        "content": "24 - 48 jam"
+      }
+    },
+    "quickLinks": {
+      "title": "Pautan Cepat",
+      "grant": "Permohonan untuk Grant",
+      "incubation": "Menyertai program inkubasi",
+      "ambassador": "Menjadi Duta Besar",
+      "documentation": "Membaca dokumentasi"
+    }
+  },
+  "events": {
+    "hero": {
+      "badge": "Jadual Peristiwa",
+      "title": "Peristiwa yang akan datang",
+      "subtitle": "Berpartisipasi dalam acara yang dianjurkan oleh Dubai, persidangan industri, mesyuarat komuniti, bengkel pemaju, dan banyak lagi."
+    },
+    "filters": {
+      "search": {
+        "placeholder": "Pencarian"
+      },
+      "categories": {
+        "all": "Semua",
+        "ama": "ADA",
+        "workshop": "bengkel",
+        "meetup": "Perjumpaan"
+      },
+      "sort": {
+        "date": "Kategori : Tarikh",
+        "name": "Jenis : Nama",
+        "location": "Kategori : Lokasi"
+      }
+    },
+    "table": {
+      "headers": {
+        "date": "Tarikh",
+        "name": "Nama",
+        "location": "Lokasi",
+        "category": "Kategori"
+      },
+      "noEvents": "Tiada peristiwa yang ditemui memenuhi kriteria anda."
+    },
+    "eventsList": {
+      "engineWorkshop": {
+        "name": "Kegiatan Pembangunan Mesin Dubhe",
+        "location": "Online",
+        "category": "bengkel",
+        "description": "Mendalam ke dalam seni bina dan pembangunan Dubhe Engine amalan terbaik"
+      },
+      "moveAma": {
+        "name": "Move Ecosystem AMA dengan Yayasan Dubhe",
+        "location": "Online",
+        "category": "ADA",
+        "description": "Tanya apa-apa tentang protokol Dubhe, peta laluan, dan pembangunan ekosistem"
+      },
+      "sfMeetup": {
+        "name": "Perhimpunan Komuniti Dubhe - San Francisco",
+        "location": "Perbincangan:San Francisco, CA",
+        "category": "Perjumpaan",
+        "description": "Rangkaian dengan pemaju Dubhe dan ahli komuniti di kawasan Bay"
+      },
+      "zkWorkshop": {
+        "name": "Zero-Knowledge Privacy Solutions Workshop",
+        "location": "Online",
+        "category": "bengkel",
+        "description": "Ketahui tentang bukti ZK dan protokol perlindungan privasi dalam ekosistem Dubhe"
+      }
+    },
+    "community": {
+      "title": "Bergabunglah dengan Komuniti Global",
+      "description": "Hubungi pemaju, penggemar, dan inovator dari seluruh dunia di acara kami",
+      "stats": {
+        "eventsThisYear": "Peristiwa Tahun Ini",
+        "attendees": "Menunggu",
+        "countries": "Negara-negara",
+        "speakers": "Pembicara"
+      }
+    }
+  },
+  "moderators": {
+    "hero": {
+      "badge": "Program Moderator",
+      "title1": "Komuniti",
+      "title2": "Pengurus Moderat",
+      "subtitle": "Membantu mengekalkan persekitaran yang selamat, mesra dan produktif untuk komuniti global kami. menyertai pasukan moderator berdedikasi kami yang memastikan perbincangan yang berkualiti dan menyokong semua ahli.",
+      "stats": {
+        "coverage": "Penutup",
+        "activeModerators": "Pengurus aktif",
+        "membersProtected": "Ahli yang dilindungi"
+      },
+      "cta1": "Permohonan untuk Moderate",
+      "cta2": "Panduan"
+    },
+    "responsibilitiesSection": {
+      "badge": "Tanggungjawab Utama",
+      "title": "Apa yang dilakukan oleh moderator"
+    },
+    "responsibilities": {
+      "communityModeration": {
+        "title": "Komuniti Moderasi",
+        "description": "Mengekalkan perbincangan yang sihat, mematuhi garis panduan masyarakat, dan memastikan persekitaran yang dialu-alukan untuk semua ahli"
+      },
+      "securitySafety": {
+        "title": "Keselamatan & Keselamatan",
+        "description": "Mengidentifikasi dan mencegah spam, penipuan, dan aktiviti berbahaya untuk melindungi ahli komuniti"
+      },
+      "memberSupport": {
+        "title": "sokongan ahli",
+        "description": "Membantu pemula untuk memulakan, menjawab soalan, dan membimbing pengguna ke sumber yang sesuai"
+      },
+      "contentCuration": {
+        "title": "Penyembuhan kandungan",
+        "description": "Menonjolkan kandungan yang berkualiti, menganjurkan maklumat, dan mengekalkan kualiti perbincangan komuniti"
+      }
+    },
+    "moderatorsSection": {
+      "title": "Bertemu dengan moderator kami",
+      "description": "Nama dan peranan semasa sedang disemak.",
+      "timezone": "Tempoh",
+      "platforms": "Platform yang",
+      "languages": "Bahasa Melayu"
+    },
+    "toolsSection": {
+      "title": "Alat Moderasi"
+    },
+    "tools": {
+      "discord": {
+        "features": [
+          "Pengurusan Mesej",
+          "Pengguna / Pengguna / Pengguna",
+          "Pengawasan saluran",
+          "Integrasi Bot"
+        ]
+      },
+      "telegram": {
+        "features": [
+          "Kumpulan Moderat",
+          "Filter Spam",
+          "Pengesahan Pengguna",
+          "Jawapan automatik"
+        ]
+      },
+      "forum": {
+        "features": [
+          "Pengurusan Thread",
+          "Pengukuran kandungan",
+          "Pengguna Ranking",
+          "Laporan Pengurusan"
+        ]
+      }
+    },
+    "requirementsSection": {
+      "title": "Keperluan",
+      "guidelinesTitle": "Panduan Moderasi"
+    },
+    "requirements": [
+      "Ahli komuniti aktif selama sekurang-kurangnya 3 bulan",
+      "Pengetahuan mendalam tentang ekosistem Dubhe dan teknologi Move",
+      "Kemahiran komunikasi dan penyelesaian konflik yang cemerlang",
+      "Terdapat untuk tugas-tugas pengukuran di seluruh zon masa yang berbeza",
+      "Pengalaman moderasi terdahulu yang disukai",
+      "komitmen untuk membuat keputusan yang adil dan tidak sah"
+    ],
+    "guidelines": {
+      "communication": {
+        "category": "Komunikasi",
+        "rules": [
+          "Berlakon kepada semua ahli komuniti dengan hormat dan kejujuran",
+          "Menggunakan bahasa yang jelas dan profesional dalam semua interaksi",
+          "Meningkatkan konflik dan mempromosikan dialog yang konstruktif",
+          "Berhati-hatilah dengan pemula dan berikan panduan yang berguna"
+        ]
+      },
+      "enforcement": {
+        "category": "Penguatkuasaan",
+        "rules": [
+          "Menguatkuasakan peraturan masyarakat secara konsisten dan adil",
+          "Dokumen semua tindakan pengukuran dengan alasan yang jelas",
+          "Meningkatkan masalah kompleks kepada moderator senior atau pentadbir",
+          "Proses penilaian dan rayuan hendaklah transparan"
+        ]
+      },
+      "privacySecurity": {
+        "category": "Privasi & Keselamatan",
+        "rules": [
+          "Melindungi privasi pengguna dan maklumat peribadi",
+          "Jangan pernah berkongsi alat atau pengesahan",
+          "Laporan kecederaan keselamatan segera",
+          "Mengekalkan kerahsiaan perbincangan dalaman"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Siap untuk membantu masyarakat kita?",
+      "description": "Bergabunglah dengan pasukan moderat kami dan membantu mewujudkan persekitaran yang selamat dan mesra untuk semua orang.",
+      "apply": "Permohonan sekarang",
+      "guidelines": "Lihat panduan"
+    }
+  },
+  "engine": {
+    "hero": {
+      "badge": "Mesin Kembar",
+      "title1": "Duba",
+      "title2": "Generasi diri",
+      "subtitle": "Platform pembangunan berasaskan skema yang menghasilkan kontrak pintar, APIs, dan komponen UI secara automatik. fokus pada apa yang penting - logik perniagaan unik anda.",
+      "stats": {
+        "codeAutoGenerated": "Kod yang dihasilkan secara automatik",
+        "fasterDevelopment": "Pembangunan yang lebih cepat",
+        "moveEcosystem": "Pergerakan ekosistem"
+      },
+      "cta1": "Permulaan bangunan",
+      "cta2": "Lihat dokumentasi"
+    },
+    "featuresSection": {
+      "badge": "Ciri-ciri utama",
+      "title": "Perahu yang lebih cepat, kapal yang lebih cepat",
+      "description": "Dubhe Engine mengendalikan pengangkutan berat supaya anda boleh memberi tumpuan kepada inovasi"
+    },
+    "features": {
+      "codeGeneration": {
+        "title": "Menghasilkan kod",
+        "description": "Secara drastik mengurangkan masa pembangunan dengan generasi kod pintar yang mengendalikan papan pengikat, struktur data, dan corak biasa secara automatik.",
+        "details": [
+          "Pengeluaran Kod Berorientasikan Skema",
+          "Pembuatan titik akhir API",
+          "Perjanjian Smart Sketch",
+          "UI komponen generasi"
+        ]
+      },
+      "schemaBased": {
+        "title": "Pembangunan berasaskan skema",
+        "description": "Tetapkan struktur data anda sekali dan biarkan Dubhe Engine menghasilkan segala-galanya. perubahan secara automatik merebak di seluruh aplikasi anda.",
+        "details": [
+          "Sumber Kebenaran tunggal",
+          "Jenis keselamatan automatik",
+          "Validasi masa nyata",
+          "Kompatibiliti platform"
+        ]
+      },
+      "realTimeToolchain": {
+        "title": "Perkhidmatan real-time DApp Toolchain",
+        "description": "Membina sepenuhnya aplikasi dalam rantaian dengan keupayaan masa nyata. Dari keadaan permainan kepada aplikasi kewangan, segala-galanya berlaku dengan serta-merta.",
+        "details": [
+          "Sub-perjanjian akhir transaksi",
+          "Sinkronisasi status masa nyata",
+          "Arsitektur yang didorong oleh acara",
+          "Optimisasi UI Update"
+        ]
+      },
+      "multiChain": {
+        "title": "Sokongan pelbagai rantaian",
+        "description": "Menghantar melalui pelbagai rantaian berasaskan Move tanpa mengubah kod anda.Tulis sekali, menghantar di mana-mana.",
+        "details": [
+          "Integrasi rangkaian Sui",
+          "Keserasian Aptos",
+          "Rangkaian sokongan pergerakan",
+          "Pengurusan Negara Cross-Chain"
+        ]
+      }
+    },
+    "workflowSection": {
+      "badge": "Perkembangan aliran kerja",
+      "title": "Dari Idea kepada Produksi dalam 4 Langkah Mudah"
+    },
+    "workflow": {
+      "defineSchema": {
+        "title": "Menentukan skema",
+        "description": "Mencipta model data dan logik perniagaan anda menggunakan bahasa definisi skema intuitif kami"
+      },
+      "generateCode": {
+        "title": "Menghasilkan kod",
+        "description": "Platform pembangunan berasaskan skema yang menghasilkan kontrak pintar, APIs, dan komponen UI secara automatik. fokus pada apa yang penting - logik perniagaan unik anda."
+      },
+      "customizeLogic": {
+        "title": "Menggunakan logik",
+        "description": "Menetapkan logik permainan atau dApp anda menggunakan sistem skema intuitif Dubhe. menggambarkan entiti, komponen, dan sistem dalam fail konfigurasi mudah."
+      },
+      "deployInstantly": {
+        "title": "Menggunakan segera",
+        "description": "Pelaksanaan satu klik ke pelbagai rantaian bergerak dengan pengoptimuman automatik dan pemantauan"
+      }
+    },
+    "cta": {
+      "title": "Siap untuk 10x kelajuan pembangunan anda?",
+      "description": "Bergabunglah dengan pemaju membina masa depan aplikasi sepenuhnya dalam rantaian",
+      "getStarted": "Bermula secara percuma",
+      "scheduleDemo": "Jadual Demo"
+    }
+  },
+  "channel": {
+    "badge": "Perbincangan:Dubai Channel",
+    "hero": {
+      "title": "P2P dalam masa nyata",
+      "titleHighlight": "Interaksi Lapisan",
+      "subtitle": "Pendekatan pelbagai lapisan untuk prestasi dan skala yang optimum",
+      "metrics": {
+        "latency": "Lanjutan",
+        "users": "Pengguna Konkursus",
+        "uptime": "Uptime"
+      },
+      "cta1": "Menyertai rangkaian",
+      "cta2": "Dokumen Teknikal"
+    },
+    "features": {
+      "badge": "Ciri-ciri utama",
+      "title": "Infrastruktur Masa nyata",
+      "subtitle": "untuk DApps moden",
+      "description": "Dibina untuk aplikasi yang memerlukan respons instan dan pengalaman pengguna tanpa henti",
+      "items": {
+        "latency": {
+          "title": "P2P dalam masa nyata",
+          "description": "Interaksi P2P masa nyata dengan responsive Web2 level. dibina untuk permainan, perdagangan, dan aplikasi sosial yang memerlukan maklum balas segera.",
+          "details": [
+            "Komunikasi berasaskan WebRTC",
+            "Optimisasi algoritma routing",
+            "Pengedaran Edge Node",
+            "Sinkronisasi keadaan prediktif"
+          ]
+        },
+        "network": {
+          "title": "Rangkaian P2P yang boleh dilipat",
+          "description": "Pendekatan pelbagai lapisan untuk prestasi dan skala yang optimum",
+          "details": [
+            "Penemuan Dinamik",
+            "Protokol Keseimbangan",
+            "Topologi rangkaian",
+            "Infrastruktur Auto-Scaling"
+          ]
+        },
+        "security": {
+          "title": "Keselamatan secara lalai",
+          "description": "Penyulitan akhir-ke-akhir dan pengesahan kriptografi memastikan data dan interaksi anda kekal peribadi dan tamper-pengesahan.",
+          "details": [
+            "E2E protokol penyulitan",
+            "0 Pengetahuan bukti",
+            "Penandatanganan Cryptographic",
+            "Pemeriksaan terdesentralisasi"
+          ]
+        },
+        "experience": {
+          "title": "Web2 UX dan Web3 Backend",
+          "description": "Pengalaman pengguna yang dikenali didorong oleh infrastruktur terdesentralisasi.Pengguna mendapat yang terbaik daripada kedua-dua dunia tanpa kompromi.",
+          "details": [
+            "Integrasi Dompet Tanpa Rujukan",
+            "Transaksi Tanpa Gas",
+            "Sokongan Web App Progressive",
+            "Reka bentuk pertama"
+          ]
+        }
+      }
+    },
+    "useCases": {
+      "badge": "Penggunaan Kasus",
+      "title": "Dibina untuk aplikasi masa nyata",
+      "items": {
+        "gaming": {
+          "title": "Permainan dalam masa nyata",
+          "description": "Permainan multiplayer dengan masa tindak balas segera",
+          "metrics": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "social": {
+          "title": "Platform sosial",
+          "description": "Rangkaian sosial terdesentralisasi dengan mesej masa nyata",
+          "metrics": [
+            "Mesej segera",
+            "Video panggilan langsung",
+            "Kumpulan chat"
+          ]
+        },
+        "trading": {
+          "title": "Perdagangan Aplikasi",
+          "description": "Perdagangan frekuensi tinggi dengan harga real-time",
+          "metrics": [
+            "Data masa nyata",
+            "Pembaruan buku update",
+            "Penemuan harga"
+          ]
+        }
+      }
+    },
+    "architecture": {
+      "title": "Rangkaian Arsitektur",
+      "description": "Pendekatan pelbagai lapisan untuk prestasi dan skala yang optimum",
+      "layers": {
+        "application": {
+          "title": "Lapisan Permohonan",
+          "description": "DApp anda menyambung melalui APIs mudah"
+        },
+        "channel": {
+          "title": "Lapisan saluran",
+          "description": "P2P dalam masa nyata"
+        },
+        "network": {
+          "title": "Rangkaian Layer",
+          "description": "Infrastruktur nod yang diedarkan"
+        },
+        "blockchain": {
+          "title": "Perbezaan Blockchain",
+          "description": "Penyelesaian berorientasikan bergerak dan pengesahan"
+        }
+      }
+    },
+    "network": {
+      "title": "Rangkaian P2P",
+      "description": "Dubhe rangkaian konstelasi menyambungkan nod di seluruh dunia untuk komunikasi latensi ultra rendah",
+      "status": {
+        "title": "Status Perniagaan",
+        "online": "Online",
+        "latency": ""
+      },
+      "nodes": {
+        "title": "Node aktif",
+        "connected": "7 / 7 yang disambungkan"
+      }
+    },
+    "cta": {
+      "title": "Siap untuk DApps dalam masa nyata?",
+      "subtitle": "Bergabunglah dengan rangkaian yang membolehkan generasi seterusnya aplikasi interaktif",
+      "primary": "Sambungan ke rangkaian",
+      "secondary": "Lihat API Docs"
+    }
+  },
+  "os": {
+    "badge": "Dubain kepada",
+    "hero": {
+      "title": "Rangkaian Cross-Chain",
+      "titleHighlight": "Pergerakan ekosistem",
+      "subtitle": "Ecosystem bersatu yang menghubungkan rantaian blok berasaskan Move dengan pengurusan rantaian lintas, jambatan universal, dan keselamatan bersama di seluruh rangkaian.",
+      "stats": {
+        "multiChain": {
+          "value": "pelbagai rantaian",
+          "label": "Pergerakan ekosistem"
+        },
+        "universal": {
+          "value": "Universal",
+          "label": "Ekonomi Token"
+        },
+        "unified": {
+          "value": "Kesatuan",
+          "label": "Pengurusan"
+        }
+      },
+      "cta": {
+        "primary": "menyertai ekosistem",
+        "secondary": "Belajar lebih"
+      }
+    },
+    "features": {
+      "badge": "Ciri-ciri ekosistem",
+      "title": "Satu Token, Rantaian Berbilang",
+      "subtitle": "Pengalaman Bersatu",
+      "description": "Berinteraksi tanpa henti di seluruh ekosistem Move dengan pengurusan bersama dan jambatan universal",
+      "items": {
+        "token": {
+          "title": "Ecosystem Token asli",
+          "description": "Ekonomi token bersatu menguatkan keseluruhan ekosistem dengan fungsi pengurusan, taruhan, dan utiliti di seluruh rantaian yang disambungkan.",
+          "details": [
+            "Pengurusan Rantaian Cross-chain",
+            "Menarik ganjaran dan hasil",
+            "Pembayaran Bayaran Transaksi",
+            "Program Insentif Pembangunan"
+          ]
+        },
+        "bridging": {
+          "title": "Perhimpunan Universal",
+          "description": "Aset tanpa wayar dipindahkan antara rantaian berasaskan Move dengan tarikh akhir serta bayaran minimum.",
+          "details": [
+            "Jambatan Aptos",
+            "Rangkaian sokongan pergerakan",
+            "Perubahan rantaian silang atom",
+            "Pengurusan Liquidity Pool"
+          ]
+        },
+        "governance": {
+          "title": "Pentadbiran yang terdesentralisasi",
+          "description": "Pengambilan keputusan berorientasikan komuniti untuk kemas kini protokol, pengurusan harta benda, dan pembangunan ekosistem.",
+          "details": [
+            "Sistem Pengenalan yang disyorkan",
+            "Mekanisme pengundian berat",
+            "Pembahagian dana harta",
+            "Perbezaan parameter protokol"
+          ]
+        },
+        "security": {
+          "title": "Model Keselamatan Bersatu",
+          "description": "Rangka kerja keselamatan yang dikongsi menyediakan perlindungan di seluruh rantaian dan aplikasi yang disambungkan.",
+          "details": [
+            "Pengesahan Cross-Chain",
+            "Mekanisme Slashing",
+            "Sistem bukti penipuan",
+            "Protokol tindak balas kecemasan"
+          ]
+        }
+      }
+    },
+    "chains": {
+      "badge": "Rangkaian yang disokong",
+      "title": "Multi-Chain Move ekosistem",
+      "items": {
+        "sui": {
+          "name": "Rangkaian Sui",
+          "status": "hidup",
+          "features": [
+            "Perbezaan tinggi",
+            "Model objek-pusat",
+            "Bahasa bergerak"
+          ]
+        },
+        "aptos": {
+          "name": "Aptos",
+          "status": "hidup",
+          "features": [
+            "Eksekusi paralel",
+            "Pergerakan VM",
+            "Perjanjian yang Pintar"
+          ]
+        },
+        "movement": {
+          "name": "Pergerakan",
+          "status": "Integrasi",
+          "features": [
+            "Keserasian EVM",
+            "Pergerakan runtime",
+            "Arsitektur Modular"
+          ]
+        },
+        "future": {
+          "name": "Rantaian Masa Depan",
+          "status": "Rancangan",
+          "features": [
+            "Komuniti yang dikendalikan",
+            "Berasaskan bergerak",
+            "Ecosystem Pengembangan"
+          ]
+        }
+      }
+    },
+    "cta": {
+      "title": "Menyertai ekosistem bergerak",
+      "subtitle": "Menjadi sebahagian daripada ekosistem bergerak rantaian silang bersatu",
+      "primary": "menyertai ekosistem",
+      "secondary": "Portal Pengurusan"
+    }
+  },
+  "proposal": {
+    "badge": "Perbincangan OpenGov",
+    "hero": {
+      "title": "Bentuk Masa Depan",
+      "titleHighlight": "Bersama-sama",
+      "subtitle": "Mengemukakan cadangan melalui DubheOS untuk meminta pembiayaan harta, menaik taraf masa kerja, atau mengambil bahagian dalam pengurusan menggunakan rangka kerja OpenGov Polkadot dengan pengundian.",
+      "cta": {
+        "primary": "Perbincangan Devnet",
+        "secondary": "Lihat semua referendum"
+      }
+    },
+    "types": {
+      "badge": "Kategori yang disyorkan",
+      "title": "Jenis-jenis cadangan pengurusan",
+      "exampleLabel": "Contoh cadangan",
+      "treasury": {
+        "title": "Pengeluaran harta",
+        "description": "Permohonan pembiayaan daripada Dubhe Treasury untuk projek dan inisiatif pembangunan",
+        "examples": [
+          "Bantuan Pembangunan",
+          "Pembiayaan Infrastruktur",
+          "Projek penyelidikan"
+        ]
+      },
+      "governance": {
+        "title": "Perubahan dalam pemerintahan",
+        "description": "Perubahan kepada mekanisme pengundian, pengurusan harta benda, dan parameter pemerintahan",
+        "examples": [
+          "Hingga batas pengundian",
+          "Parameter Perhimpunan",
+          "Konfigurasi Track"
+        ]
+      },
+      "runtime": {
+        "title": "Upgrade Runtime",
+        "description": "Perbaikan protokol dan perubahan masa kerja yang memerlukan kelulusan pengurusan",
+        "examples": [
+          "Pallet Upgrade",
+          "Optimisasi Runtime",
+          "ciri baru"
+        ]
+      },
+      "emergency": {
+        "title": "Tindakan Kecemasan",
+        "description": "Rancangan yang sensitif masa untuk isu-isu keselamatan dan penyelesaian protokol kritikal",
+        "examples": [
+          "Keselamatan patch",
+          "Kemas kini kecemasan",
+          "Tag: pembetulan bug"
+        ]
+      }
+    },
+    "active": {
+      "title": "Perhimpunan Aktif",
+      "subtitle": "Referendum semasa dalam pelbagai laluan pemerintahan dengan pengundian hukuman"
+    },
+    "process": {
+      "title": "Proses Pengurusan",
+      "subtitle": "Proses langkah demi langkah untuk mewujudkan dan mengundi mengenai cadangan pengurusan"
+    },
+    "requirements": {
+      "title": "Keperluan yang disyorkan"
+    },
+    "cta": {
+      "title": "Siap untuk mengambil bahagian?",
+      "subtitle": "Bergabunglah dengan proses pengurusan dan membantu membentuk masa depan Dubhe",
+      "primary": "Pengenalan kepada Dubheos",
+      "secondary": "Panduan OpenGov"
+    }
+  },
+  "privacy": {
+    "badge": "Kebijakan Privasi",
+    "hero": {
+      "title": "privasi anda",
+      "titleHighlight": "perkara",
+      "subtitle": "Ketahui bagaimana Dubhe Foundation melindungi privasi anda dan mengendalikan data anda dengan ketelusan dan keselamatan.",
+      "lastUpdated": "Terakhir dikemaskini: Januari 2025"
+    },
+    "introduction": {
+      "title": "Pengenalan",
+      "content": "Di Dubhe Foundation, kami komited untuk melindungi privasi anda dan memastikan keselamatan maklumat peribadi anda.Kebijakan Privasi ini menerangkan bagaimana kami mengumpul, menggunakan, mendedahkan, dan melindungi maklumat anda apabila anda menggunakan platform, perkhidmatan, dan aplikasi yang berkaitan dengan ekosistem blockchain Dubhe."
+    },
+    "sections": {
+      "collection": {
+        "title": "Maklumat yang kami kumpulkan",
+        "items": [
+          "Maklumat peribadi yang anda berikan semasa menggunakan perkhidmatan kami",
+          "Maklumat teknikal mengenai peranti dan sambungan rangkaian anda",
+          "Menggunakan data dan analisis untuk meningkatkan platform kami",
+          "Alamat dompet dan data transaksi blockchain"
+        ]
+      },
+      "usage": {
+        "title": "Bagaimana Kami Menggunakan Maklumat",
+        "items": [
+          "Untuk menyediakan dan meningkatkan platform pembangunan blockchain kami",
+          "Mengendalikan permohonan bantuan dan program inkubasi",
+          "Untuk berkomunikasi tentang kemas kini, acara, dan peluang",
+          "Menjamin keselamatan platform dan mencegah penipuan"
+        ]
+      },
+      "protection": {
+        "title": "Perlindungan Data",
+        "items": [
+          "Kami melaksanakan langkah-langkah keselamatan standard industri",
+          "Semua data sensitif disulitkan dalam transit dan di tempat istirahat",
+          "Kami tidak pernah menyimpan kunci peribadi atau maklumat dompet sensitif",
+          "Pemeriksaan keselamatan dan pemeriksaan pematuhan yang kerap"
+        ]
+      },
+      "sharing": {
+        "title": "Pengagihan Data",
+        "items": [
+          "Kami tidak menjual maklumat peribadi kepada pihak ketiga",
+          "Pembahagian terhad dengan pembekal perkhidmatan di bawah perjanjian yang ketat",
+          "Data Blockchain Awam Secara Inherent Transparan",
+          "Kami boleh berkongsi data untuk memenuhi keperluan undang-undang"
+        ]
+      }
+    },
+    "rights": {
+      "title": "Hak Privasi anda",
+      "access": {
+        "title": "Akses & Kawalan",
+        "items": [
+          "Meminta akses kepada data peribadi anda",
+          "Maklumat yang tidak tepat",
+          "Menghapuskan akaun dan data anda",
+          "Mengeksport data anda"
+        ]
+      },
+      "communication": {
+        "title": "Komunikasi",
+        "items": [
+          "Mengabaikan komunikasi pemasaran",
+          "Pilih keutamaan pemberitahuan",
+          "Pengaturan kawalan cookie",
+          "Permintaan Data Pemprosesan Terhad"
+        ]
+      }
+    },
+    "contact": {
+      "title": "Soalan mengenai privasi?",
+      "description": "Jika anda mempunyai sebarang pertanyaan mengenai Dasar Privasi ini atau amalan data kami, sila hubungi kami."
+    }
+  },
+  "terms": {
+    "badge": "Syarat Perkhidmatan",
+    "hero": {
+      "title": "Terma yang",
+      "titleHighlight": "Perkhidmatan",
+      "subtitle": "Terma ini mengawal penggunaan anda daripada perkhidmatan Dubhe, platform, dan infrastruktur blockchain.",
+      "lastUpdated": "Terakhir dikemaskini: Januari 2025"
+    },
+    "introduction": {
+      "title": "Perjanjian Penilaian",
+      "content1": "Terma Perkhidmatan ini (\"Terma\") membentuk perjanjian yang mengikat secara undang-undang antara anda dan Yayasan Dubhe (\"kami,\" \"kita,\" atau \"kami\") mengenai penggunaan platform blockchain kami, alat pembangunan, dan perkhidmatan yang berkaitan.",
+      "content2": "Dengan menggunakan perkhidmatan kami, anda mengakui bahawa anda telah membaca, memahami, dan bersetuju untuk terikat oleh Terma ini dan Dasar Privasi kami.Jika anda menggunakan perkhidmatan kami bagi pihak organisasi, anda mewakili bahawa anda mempunyai kuasa untuk mengikat organisasi itu kepada Terma ini."
+    },
+    "sections": {
+      "acceptance": {
+        "title": "Pengiktirafan Terma",
+        "items": [
+          "Dengan mengakses atau menggunakan Perkhidmatan Dubhe, anda bersetuju untuk terikat oleh Terma ini",
+          "Jika anda tidak bersetuju dengan mana-mana bahagian daripada Terma ini, anda mungkin tidak mempunyai akses kepada Perkhidmatan kami",
+          "Kami boleh mengemas kini terma ini dari semasa ke semasa tanpa notis terlebih dahulu.",
+          "Penggunaan berterusan anda mewakili penerimaan terma yang disemak semula"
+        ]
+      },
+      "usage": {
+        "title": "Penggunaan Perkhidmatan",
+        "items": [
+          "Anda mesti berusia sekurang-kurangnya 18 tahun untuk menggunakan perkhidmatan kami.",
+          "Anda bertanggungjawab untuk mengekalkan keselamatan akaun anda",
+          "Anda tidak boleh menggunakan perkhidmatan kami untuk tujuan yang haram atau tidak dibenarkan.",
+          "Kami berhak untuk membatalkan akaun yang melanggar Terma ini."
+        ]
+      },
+      "intellectual": {
+        "title": "harta intelek",
+        "items": [
+          "Dubhe Foundation mengekalkan semua hak kepada teknologi milik kami",
+          "Komponen sumber terbuka dikawal oleh lesen masing-masing",
+          "Anda mengekalkan pemilikan kandungan yang anda cipta menggunakan platform kami",
+          "Anda memberi kami lesen untuk menggunakan kandungan anda untuk menyediakan perkhidmatan kami"
+        ]
+      },
+      "disclaimers": {
+        "title": "Penyertaan & Pembatasan",
+        "items": [
+          "Perkhidmatan kami disediakan 'seperti' tanpa jaminan apa-apa jenis",
+          "Kami tidak bertanggungjawab untuk sebarang kerosakan yang tidak langsung, tidak sengaja atau berpunca daripada",
+          "Transaksi Blockchain tidak boleh dipulihkan dan kita tidak boleh membalikkan",
+          "Anda mengakui sifat eksperimen teknologi blockchain"
+        ]
+      }
+    },
+    "blockchain": {
+      "title": "Terma-terma tertentu Blockchain",
+      "participation": {
+        "title": "Penyertaan rangkaian",
+        "items": [
+          "Transaksi disenaraikan di rantaian blok awam",
+          "Bayaran rangkaian terpakai kepada operasi blockchain",
+          "Kontrak pintar tidak berubah apabila dilancarkan",
+          "Anda bertanggungjawab untuk ketepatan transaksi"
+        ]
+      },
+      "risks": {
+        "title": "Pengenalan Risiko",
+        "items": [
+          "Teknologi Blockchain merupakan eksperimen",
+          "Nilai Token boleh menjadi sangat volatile",
+          "Kontrak pintar boleh mengandungi bug",
+          "Pengecutan rangkaian boleh menjejaskan prestasi"
+        ]
+      }
+    },
+    "governance": {
+      "title": "Pengurusan Undang-undang dan Pertikaian",
+      "law": "Syarat-syarat ini hendaklah ditafsirkan dan dikawal selaras dengan undang-undang bidang kuasa di mana Yayasan Dubhe ditubuhkan, tanpa mengira peruntukan undang-undang yang bertentangan.",
+      "disputes": "Apa-apa pertikaian yang timbul daripada Terma ini atau penggunaan anda Perkhidmatan kami akan diselesaikan melalui arbitrase mengikat mengikut peraturan arbitrase antarabangsa.",
+      "modifications": "Kami berhak untuk mengubah Terma ini pada bila-bila masa.Penggunaan berterusan Perkhidmatan kami selepas perubahan mewakili penerimaan Terma yang diubah suai."
+    },
+    "contact": {
+      "title": "Soalan mengenai syarat?",
+      "description": "Jika anda mempunyai sebarang pertanyaan mengenai Terma Perkhidmatan ini, sila hubungi pasukan undang-undang kami."
+    }
+  },
+  "papers": {
+    "hero": {
+      "badge": "Dokumen Teknikal",
+      "title": "Dokumen Teknikal",
+      "subtitle": "Menjelajahi butiran seni bina dan pelaksanaan teknikal Dubhe melalui dokumentasi yang komprehensif kami."
+    },
+    "whitepaper": {
+      "title": "kertas putih",
+      "description": "Gambaran keseluruhan teknikal seni bina Dubhe, mekanisme konsensus, dan reka bentuk ekosistem.",
+      "downloadLabel": "Download kertas putih"
+    },
+    "lightpaper": {
+      "title": "Lampu kertas",
+      "description": "Gambaran keseluruhan ciri-ciri utama Dubhe, kes penggunaan, dan inovasi teknikal.",
+      "downloadLabel": "Download Gambar Lampu"
+    },
+    "onepager": {
+      "title": "Pendaftaran",
+      "description": "Ringkasan eksekutif yang menonjolkan cadangan nilai teras Dubhe dan faedah utama.",
+      "downloadLabel": "Download Pendaftaran OnePager"
+    },
+    "openInNewTab": "Membuka dalam tab baru"
+  },
+  "mediaKit": {
+    "hero": {
+      "badge": "Sumber Brand",
+      "title1": "Duba",
+      "title2": "Kumpulan Media",
+      "subtitle": "Muat turun aset jenama kami, garis panduan, dan sumber untuk perkongsian, penutup media, dan kandungan komuniti.",
+      "downloadPack": "Download Pakej Perniagaan"
+    },
+    "logo": {
+      "title": "Logo & aset jenama",
+      "subtitle": "Logo kami mewakili inovasi dan kebolehpercayaan platform blockchain Dubhe. gunakan aset ini untuk mengekalkan konsistensi jenama.",
+      "availableFormats": "Format yang tersedia",
+      "download": "Download",
+      "dos": {
+        "title": "Panduan Penggunaan Logo",
+        "item1": "Menggunakan fail logo asal tanpa pengubahsuaian",
+        "item2": "Menjaga ruang yang jelas di sekitar logo",
+        "item3": "Penggunaan pada latar belakang kontras yang tinggi",
+        "item4": "Menjamin skala dan proporsi yang betul"
+      },
+      "donts": {
+        "title": "Logotip Penggunaan Terhad",
+        "hide": "Menghalang sekatan",
+        "show": "Tunjukkan sekatan",
+        "item1": "Jangan melengkung, merosakkan atau mengubah logo",
+        "item2": "Jangan gunakan resolusi rendah atau versi piksel",
+        "item3": "Jangan meletakkan pada latar belakang sibuk atau kontras rendah",
+        "item4": "Jangan buat logo dengan font yang berbeza"
+      }
+    },
+    "clearspace": {
+      "title": "Panduan ruang yang jelas",
+      "subtitle": "Mengekalkan ruang yang betul di sekitar logo Dubhe untuk memastikan kesan visual dan pengiktirafan jenama.",
+      "minimum": "Minimum ruang yang jelas",
+      "description": "Logo Dubhe hendaklah sentiasa dikelilingi oleh ruang yang jelas untuk mengekalkan integriti visual dan kesan. ruang yang jelas ini berdasarkan ketinggian huruf 'D' dalam logo.",
+      "specifications": "Spesifikasi Teknikal",
+      "spec1": "Minimum ruang yang jelas: 1x ketinggian logo di semua sisi",
+      "spec2": "Untuk kegunaan digital: minimum 32px tinggi disyorkan",
+      "spec3": "Untuk kegunaan cetak: minimum 0.5 inci ketinggian disyorkan"
+    },
+    "symbol": {
+      "title": "Perbezaan & Mark",
+      "subtitle": "Simbol Dubhe boleh digunakan secara bebas apabila logo penuh tidak sesuai atau ruang terhad.",
+      "meaning": {
+        "title": "Makna simbol",
+        "description": "Simbol Dubhe mewakili bintang yang membimbing navigasi, melambangkan peranan kita dalam membimbing pemaju melalui ekosistem blockchain dengan alat yang boleh dipercayai dan inovatif."
+      },
+      "usage": {
+        "standalone": "Penggunaan Standalone",
+        "standaloneDesc": "Penggunaan apabila ruang terhad atau pengiktirafan jenama telah ditubuhkan",
+        "app": "Ikon Permohonan",
+        "appDesc": "Sempurna untuk aplikasi mudah alih, favicons, dan aplikasi format kecil"
+      }
+    },
+    "partnership": {
+      "title": "Panduan Perkongsian",
+      "subtitle": "Panduan untuk bahan-bahan co-branding dan perkongsian untuk memastikan persembahan jenama yang konsisten.",
+      "cobranding": "Contoh Co-Branding",
+      "partnerLogo": "Logo rakan kongsi",
+      "spacing": {
+        "title": "Tag: peraturan ruang",
+        "rule1": "Menjaga berat visual yang sama antara logo",
+        "rule2": "Gunakan garis pemisah atau ruang putih yang mencukupi",
+        "rule3": "Align logos pada garis dasar yang sama"
+      },
+      "approval": {
+        "title": "Persatuan persetujuan",
+        "description": "Semua perkongsian dan bahan-bahan co-branding memerlukan kelulusan daripada pasukan Dubhe sebelum penerbitan.",
+        "contact": "Hubungi untuk kelulusan"
+      }
+    },
+    "colors": {
+      "title": "Palet warna",
+      "subtitle": "Sistem warna kami mewujudkan pengalaman jenama yang konsisten dan boleh diakses di semua titik sentuhan.",
+      "base": {
+        "title": "warna asas"
+      },
+      "primary": {
+        "title": "Warna utama jenama"
+      }
+    },
+    "typography": {
+      "title": "Pengenalan Typografi",
+      "subtitle": "Sistem tipografi kami memastikan komunikasi yang konsisten dan boleh dibaca di seluruh bahan jenama.",
+      "primary": {
+        "title": "Jenis utama Typeface",
+        "description": "Geist Sans merupakan muka utama kami untuk semua komunikasi jenama"
+      },
+      "mono": {
+        "title": "Perbezaan antara Typeface",
+        "description": "Geist Mono digunakan untuk kod, dokumentasi teknikal, dan kandungan pemaju"
+      },
+      "scale": {
+        "title": "Skala Typografi"
+      }
+    },
+    "download": {
+      "title": "Download Sumber",
+      "subtitle": "Akses kepada semua aset jenama, arahan, dan sumber dalam satu pakej yang mudah.",
+      "pack": {
+        "title": "Paket Lengkap",
+        "description": "Ia termasuk logo, palet warna, garis panduan tipografi, dan contoh penggunaan dalam pelbagai format.",
+        "button": "Download Pakej Perniagaan"
+      },
+      "contact": {
+        "description": "Adakah anda memerlukan aset yang disesuaikan atau mempunyai soalan?",
+        "button": "Hubungi pasukan kami"
+      }
+    }
+  },
+  "organizations": {
+    "section": {
+      "badge": "Pertubuhan kami",
+      "title": "Membina masa depan bersama",
+      "subtitle": "Empat organisasi khusus yang bekerja dalam harmoni untuk memajukan ekosistem bergerak"
+    },
+    "dubheos": {
+      "name": "Perbezaan",
+      "tagline": "Komuniti Terdesentralisasi Global",
+      "description": "Menyumbang rantaian alat dan infrastruktur ekosistem untuk ekosistem Move blockchain",
+      "focus": "Komuniti & Pembangunan Ekosistem",
+      "contributions": [
+        "Rangka Kerja Pengurusan Komuniti",
+        "Pembangunan ekosistem toolchain",
+        "Penyelarasan Sumber Pembangunan",
+        "Peraturan Protokol Cross-Chain"
+      ]
+    },
+    "obelisk": {
+      "name": "Makmal Obelisk",
+      "tagline": "Pembangunan Protokol Utama",
+      "description": "Pembangunan terkemuka Enjin, Saluran dan Protokol OS untuk ekosistem Dubhe",
+      "focus": "Kejuruteraan Protokol",
+      "contributions": [
+        "Pembangunan Enjin Dubhe",
+        "Pelaksanaan protokol saluran",
+        "Protokol Arsitektur",
+        "Sistem Infrastruktur Utama"
+      ]
+    },
+    "cyferio": {
+      "name": "Makmal Perniagaan Cyferio",
+      "tagline": "Pengenalan kepada Cryptography & Rollups",
+      "description": "Mengkhususkan diri dalam penyelidikan kriptografi dan komponen teknologi rollup untuk keselamatan yang lebih baik",
+      "focus": "Crypto dan privasi",
+      "contributions": [
+        "Sistem bukti pengetahuan sifar",
+        "Rangkaian komponen teknologi rollup",
+        "Reka bentuk protokol cryptographic",
+        "Penyelesaian Privasi"
+      ]
+    },
+    "numeron": {
+      "name": "Nombor yang",
+      "tagline": "Permainan & Integrasi",
+      "description": "Membina aplikasi permainan dan menyediakan penyelesaian integrasi teknikal untuk hiburan",
+      "focus": "Aplikasi Permainan",
+      "contributions": [
+        "Integrasi Enjin Permainan",
+        "Pembangunan Platform Hiburan",
+        "Pengalaman Pengguna Optimisasi",
+        "Perkhidmatan Integrasi Teknikal"
+      ]
+    },
+    "status": {
+      "active": "Aktiviti",
+      "development": "dalam pembangunan",
+      "research": "fasa penyelidikan"
+    },
+    "labels": {
+      "focus": "Kawasan fokus",
+      "contributions": "sumbangan utama",
+      "status": "Status",
+      "website": "Perjumpaan laman web"
+    }
+  },
+  "wallet": {
+    "meta": {
+      "title": "Dubhe Wallet - Produksi Wallet untuk Move Apps",
+      "name": "Kadar dompet dube",
+      "description": "Dubhe Wallet dibina untuk aplikasi Move yang kompleks, aliran kerja sensitif kebenaran, dan pelaksanaan pada rantaian nilai tinggi.",
+      "featureList": [
+        "Pertimbangan dan pembatalan kebenaran",
+        "Pemeriksaan risiko transaksi bernilai tinggi",
+        "Sokongan aliran kerja penguatkuasaan",
+        "Pembersihan sesi dan kawalan operasi"
+      ]
+    },
+    "hero": {
+      "badge": "Pembinaan / Dubhe Dompet",
+      "title": "Dompet pengeluaran untuk Move apps dan pelaksanaan nilai tinggi",
+      "description": "Dubhe Wallet tidak dibentuk sebagai dompet pengguna yang luas. ia direka untuk aplikasi Move yang kompleks, aliran sensitif kebenaran, dan laluan pelaksanaan di mana risiko, pemulihan, dan kawalan operasi bahan.",
+      "primaryCta": "Bermula dengan",
+      "secondaryCta": "Mengikuti kemajuan produk",
+      "positioningEyebrow": "Posisi",
+      "positioningTitle": "Yang lain mengoptimumkan untuk perdagangan, perdagangan, atau pengedaran.",
+      "positioningDescription": "Dubhe Wallet mengoptimumkan pelaksanaan, kawalan dan kesediaan pengeluaran.",
+      "differentiators": [
+        {
+          "title": "Permohonan, bukan hanya surat",
+          "description": "Dubhe Wallet dibina di sekitar pemeriksaan kebenaran, pengendalian keupayaan berisiko, pembersihan sesi, dan pelaksanaan peringatan ancaman."
+        },
+        {
+          "title": "Sokongan pelbagai langkah onchain aliran kerja",
+          "description": "Penghantaran, pertukaran, jambatan, dan aliran pesanan diperlakukan sebagai laluan pelaksanaan yang boleh dipulihkan daripada prompt dompet satu-off."
+        },
+        {
+          "title": "Beroperasi di luar dompet peribadi",
+          "description": "Gas yang disokong, tandatangan yang disokong oleh perkakasan, dasar kelulusan institusi, dan latihan pemulihan mendorong produk ke arah pasukan dan kes penggunaan harta karun."
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "Mengapa dompet ini wujud",
+      "title": "Jarak sebenar bukan akses dompet. ia adalah pelaksanaan pengeluaran.",
+      "description": "Banyak dompet sudah menyelesaikan pengangkutan, paparan aset, dan sambungan dApp generik. Dompet dubhe bertujuan untuk apa yang berlaku selepas itu: aliran kerja pelbagai langkah, izin jangka panjang, sesi sensitif, dan keadaan pelaksanaan sebahagian yang memerlukan pemulihan daripada teka-teki."
+    },
+    "capabilities": {
+      "groups": [
+        {
+          "eyebrow": "Risiko dan Permohonan",
+          "title": "Kawalan permukaan",
+          "items": [
+            "Pusat Kelulusan untuk Ulasan dan Penarikan Kapasiti Berisiko",
+            "Penjaga risiko transaksi untuk nilai tinggi atau pelaksanaan yang mencurigakan",
+            "Kebijakan ancaman dan phishing memeriksa aliran kelulusan sensitif"
+          ]
+        },
+        {
+          "eyebrow": "Sokongan aliran yang kompleks",
+          "title": "permukaan eksekutif",
+          "items": [
+            "Status jambatan, pesanan lanjutan, dan penyelesaian aktiviti",
+            "Pemberitahuan pengesahan pelaksanaan dan ketersediaan masa berjalan",
+            "Keutamaan gas yang disokong dan pengendalian jatuh"
+          ]
+        },
+        {
+          "eyebrow": "Keselamatan dan pemulihan",
+          "title": "Operasi permukaan",
+          "items": [
+            "Perkakasan / OWS menandatangani laluan",
+            "Pengurus sesi untuk pembersihan dan kawalan masa kerja",
+            "Pengembalian latihan untuk passkey, mnemonic, dan pemulihan berasaskan kunci"
+          ]
+        }
+      ]
+    },
+    "audience": {
+      "eyebrow": "dibina untuk",
+      "title": "Bukan sebuah pasaran besar dompet pitch",
+      "description": "Penonton yang betul lebih sempit dan lebih berharga: aplikasi dan pengendali yang memerlukan kepercayaan pelaksanaan, kawalan yang lebih jelas, dan keselamatan operasi.",
+      "cards": [
+        {
+          "title": "Move aplikasi",
+          "description": "Permohonan dengan keadaan yang kompleks, kebenaran berterusan, dan laluan pelaksanaan yang memerlukan lebih daripada modal dompet asas."
+        },
+        {
+          "title": "Pengguna kuasa",
+          "description": "Pengendali yang peduli tentang kebolehpercayaan, ulasan transaksi bernilai tinggi, dan pelaksanaan yang boleh dipercayai melalui swap, jambatan, dan kebenaran."
+        },
+        {
+          "title": "Pasukan dan harta karun",
+          "description": "Kumpulan yang memerlukan dasar kelulusan, kawalan yang disokong oleh perkakasan, pelaksanaan yang disokong, dan keselamatan operasi yang lebih kuat."
+        }
+      ]
+    },
+    "security": {
+      "eyebrow": "Keselamatan dan kawalan",
+      "title": "Wallet UX hanya sebahagian daripada produk",
+      "description": "Dubhe Wallet akhirnya perlu memperkenalkan pelan kawalan yang lebih ketat untuk aliran sensitif: pemeriksaan kebenaran, penglihatan pelaksanaan, pembersihan sesi, tandatangan yang disokong oleh perkakasan, dan kesediaan pemulihan.",
+      "cards": [
+        {
+          "title": "Perkakasan dan pemulihan",
+          "description": "OWS / perkakasan tandatangan dan pemulihan penghalang harus kelihatan janji produk, bukan tetapan dikebumikan."
+        },
+        {
+          "title": "Negara Eksekutif",
+          "description": "Jambatan pengesanan, status pesanan, penyelesaian aktiviti, dan sejarah pelaksanaan adalah UX teras untuk aliran kerja bukan trivial."
+        },
+        {
+          "title": "Penglihatan Operasi",
+          "description": "Pemberitahuan dan masa berjalan mengawal perkara apabila dompet digunakan sebagai permukaan pelaksanaan, bukan hanya permukaan identiti."
+        },
+        {
+          "title": "Pengawal pasukan",
+          "description": "Dasar kelulusan institusi dan pelaksanaan yang disokong adalah bagaimana produk mula bergerak di masa lalu wilayah dompet pengguna murni."
+        }
+      ]
+    },
+    "platform": {
+      "eyebrow": "Status Platform",
+      "title": "Halaman produk sebenar perlu membuat status pelepasan jelas",
+      "description": "Ini adalah bahagian yang kemudian boleh menyerap app store badges, pautan lanjutan, dan meletakkan nota.Sekarang, ia harus memberitahu pelawat apa yang aktif dan apa yang masih sedang difasad dalam.",
+      "cards": [
+        {
+          "title": "Laman web Surface",
+          "status": "Aktiviti",
+          "detail": "Bahagian produk aktif semasa dan tempat yang betul untuk menjelaskan dompet hari ini."
+        },
+        {
+          "title": "Perkhidmatan / Extension",
+          "status": "Peringkat roll",
+          "detail": "Kawasan produk yang dirancang yang hendak diperkenalkan di sini sebagai status pelepasan menjadi awam."
+        },
+        {
+          "title": "Pengedaran",
+          "status": "Persiapan",
+          "detail": "Gunakan halaman ini sebagai halaman produk pra-pelancaran kanon sebelum kedai aplikasi dan CTA muat turun awam selesai."
+        }
+      ],
+      "callout": {
+        "title": "Bila untuk menambah App Store CTAs",
+        "description": "Tambah tanda muat turun langsung hanya apabila status pelepasan, sokongan permukaan, dan saluran sokongan cukup stabil untuk dimiliki secara awam. sehingga itu, halaman ini harus memberi tumpuan kepada menjelaskan produk dengan jelas."
+      }
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Menjaga sejarah produk crisp",
+      "description": "Ini adalah di mana halaman pendaratan perlu menyelesaikan kekeliruan antara Dubhe Wallet, Dubhe Engine, dan stack Dubhe yang lebih luas.",
+      "items": [
+        {
+          "question": "Adakah Dubhe Wallet merupakan dompet Sui yang digunakan secara umum?",
+          "answer": "No. Posisi lebih sempit dan lebih sengaja: dompet pengeluaran untuk aplikasi Move, aliran kerja sensitif kebenaran, dan pelaksanaan pada rantaian nilai tinggi."
+        },
+        {
+          "question": "Siapa yang boleh menilai terlebih dahulu?",
+          "answer": "Pasukan membina kompleks Move aplikasi, pengendali mengendalikan aliran pelaksanaan bukan trivial, dan persekitaran seperti harta karun di mana kawalan dan pemulihan bahan."
+        },
+        {
+          "question": "Apa yang membuatnya berbeza daripada dompet pertama di atas kapal?",
+          "answer": "Kebanyakan dompet pertama di atas kapal mengoptimumkan untuk pemasangan yang cepat dan penggunaan harian yang bersih. Dompet Dubhe dioptimumkan untuk kawalan, keyakinan pelaksanaan, dan kesediaan operasi."
+        },
+        {
+          "question": "Adakah halaman ini sudah termasuk pautan App Store?",
+          "answer": "Sebelum itu, ia harus menjelaskan produk, pengguna yang dimaksudkan, dan keupayaan berorientasikan pelaksanaan dengan jelas."
+        }
+      ]
+    },
+    "finalCta": {
+      "eyebrow": "Langkah seterusnya",
+      "title": "Gunakan ini sebagai halaman dompet khusus di dalam Build",
+      "description": "Iterasi seterusnya perlu menambah screenshots pelepasan, permukaan yang disokong, dan pautan pengedaran sebenar. Bahagian penting sudah di tempat: dompet kini mempunyai rumah cerita yang sesuai daripada dikebumikan di sebalik pautan laman generik.",
+      "primaryCta": "Mulakan dengan menggunakan dompet dubhe",
+      "secondaryCta": "Lihat GitHub"
+    }
+  },
+  "contentReview": {
+    "pending": "Menunggu pengesahan",
+    "people": "Nama dan peranan semasa sedang disemak.",
+    "rules": "Peraturan halaman bersejarah; kelayakan semasa menunggu pengesahan. ini tidak disahkan tawaran pembiayaan atau rekod pembayaran.",
+    "demo": "Contoh antara muka: bilangan, tarikh dan alamat adalah data sampel, bukan akaun yang disahkan atau rekod pembayaran.",
+    "metrics": "Gambar-gambar yang ditahan menunggu sumber yang boleh disahkan.",
+    "currentLabel": "Status semasa",
+    "startedLabel": "Perkembangan bermula"
+  }
+}

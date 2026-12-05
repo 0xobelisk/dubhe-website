@@ -1631,7 +1631,8 @@
           "title": "プロトコル開発",
           "description": "コアブロックチェーンプロトコル、コンセンサスメカニズム、Move言語拡張",
           "teams": [
-            "Obelisk Labs"
+            "Obelisk Labs",
+            "ダブル"
           ]
         },
         "infrastructure": {
@@ -1646,14 +1647,16 @@
           "title": "クロスチェーン技術",
           "description": "相互運用性プロトコル、ユニバーサルブリッジング、マルチチェーンガバナンス",
           "teams": [
-            "Dubhe Bridge Labs"
+            "Dubhe Bridge Labs",
+            "サイファリオラボ"
           ]
         },
         "privacy": {
           "title": "プライバシー＆セキュリティ",
           "description": "ゼロ知識証明、プライバシー保護プロトコル、暗号研究",
           "teams": [
-            "Cyferio Labs"
+            "Cyferio Labs",
+            "ナンバー OS - 歴史入力; 確認を待つアイデンティティ"
           ]
         }
       },
@@ -2007,7 +2010,9 @@
     }
   },
   "LocaleSwitcher": {
-    "label": "言語"
+    "label": "言語",
+    "filterCount": "言語一覧（{count} 件）",
+    "filterPlaceholder": "言語を検索"
   },
   "mediaKit": {
     "hero": {

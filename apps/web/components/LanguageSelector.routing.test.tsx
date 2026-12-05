@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import LanguageSelector from './LanguageSelector'
 import { routing } from '../i18n/routing'
+import englishMessages from '../messages/en.json'
 
 const navigation = vi.hoisted(() => ({
   pathname: '/',
@@ -21,7 +22,7 @@ function renderSelector(locale: string, pathname: string) {
     <NextIntlClientProvider
       locale={locale}
       timeZone="UTC"
-      messages={{ LocaleSwitcher: { label: 'Language' } }}
+      messages={{ LocaleSwitcher: englishMessages.LocaleSwitcher }}
     >
       <LanguageSelector />
     </NextIntlClientProvider>,
@@ -102,6 +103,6 @@ describe('LanguageSelector route changes through its actual controls', () => {
     expect(screen.queryByPlaceholderText('Type to filter')).not.toBeInTheDocument()
     await user.click(toggle)
     expect(screen.getByPlaceholderText('Type to filter')).toHaveValue('')
-    expect(screen.getByText('Filter list (16 languages)')).toBeVisible()
+    expect(screen.getByText('Filter list (22 languages)')).toBeVisible()
   })
 })

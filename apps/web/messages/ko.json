@@ -1631,7 +1631,8 @@
           "title": "프로토콜 개발",
           "description": "핵심 블록체인 프로토콜, 합의 메커니즘, Move 언어 개선",
           "teams": [
-            "Obelisk Labs"
+            "Obelisk Labs",
+            "두개인"
           ]
         },
         "infrastructure": {
@@ -1646,14 +1647,16 @@
           "title": "크로스체인 기술",
           "description": "상호운용성 프로토콜, 범용 브리징, 멀티체인 거버넌스",
           "teams": [
-            "Dubhe Bridge Labs"
+            "Dubhe Bridge Labs",
+            "사이버리오 실험실"
           ]
         },
         "privacy": {
           "title": "프라이버시 & 보안",
           "description": "영지식 증명, 프라이버시 보호 프로토콜, 암호화 연구",
           "teams": [
-            "Cyferio Labs"
+            "Cyferio Labs",
+            "Numeron OS - 역사적 입력; 확인을 기다리는 신원"
           ]
         }
       },
@@ -2117,7 +2120,9 @@
     }
   },
   "LocaleSwitcher": {
-    "label": "언어"
+    "label": "언어",
+    "filterCount": "언어 목록 ({count}개)",
+    "filterPlaceholder": "언어 검색"
   },
   "wallet": {
     "meta": {

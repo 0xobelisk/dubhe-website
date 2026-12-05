@@ -1631,7 +1631,8 @@
           "title": "Desenvolvimento de Protocolo",
           "description": "Protocolos blockchain principais, mecanismos de consenso e melhorias na linguagem Move",
           "teams": [
-            "Obelisk Labs"
+            "Obelisk Labs",
+            "Dubem"
           ]
         },
         "infrastructure": {
@@ -1646,14 +1647,16 @@
           "title": "Tecnologia Cross-Chain",
           "description": "Protocolos de interoperabilidade, bridging universal e governança multi-chain",
           "teams": [
-            "Dubhe Bridge Labs"
+            "Dubhe Bridge Labs",
+            "CIFERIO LABS"
           ]
         },
         "privacy": {
           "title": "Privacidade & Segurança",
           "description": "Provas de conhecimento zero, protocolos de preservação de privacidade e pesquisa criptográfica",
           "teams": [
-            "Cyferio Labs"
+            "Cyferio Labs",
+            "Numeron OS – Entrada histórica; identidade à espera de confirmação"
           ]
         }
       },
@@ -2117,7 +2120,9 @@
     }
   },
   "LocaleSwitcher": {
-    "label": "Idiomas"
+    "label": "Idiomas",
+    "filterCount": "Idiomas ({count})",
+    "filterPlaceholder": "Pesquisar idioma"
   },
   "wallet": {
     "meta": {

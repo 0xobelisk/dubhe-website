@@ -961,7 +961,9 @@
     "openInNewTab": "Ouvre dans un nouvel onglet"
   },
   "LocaleSwitcher": {
-    "label": "Langues"
+    "label": "Langues",
+    "filterCount": "Langues ({count})",
+    "filterPlaceholder": "Rechercher une langue"
   },
   "labs": {
     "hero": {
@@ -1047,7 +1049,8 @@
           "title": "Développement de Protocole",
           "description": "Protocoles blockchain principaux, mécanismes de consensus et améliorations du langage Move",
           "teams": [
-            "Obelisk Labs"
+            "Obelisk Labs",
+            "Doublé"
           ]
         },
         "infrastructure": {
@@ -1062,14 +1065,16 @@
           "title": "Technologie Cross-Chain",
           "description": "Protocoles d'interopérabilité, pontage universel et gouvernance multi-chaîne",
           "teams": [
-            "Dubhe Bridge Labs"
+            "Dubhe Bridge Labs",
+            "Les laboratoires Cyphérique"
           ]
         },
         "privacy": {
           "title": "Confidentialité et Sécurité",
           "description": "Preuves zero-knowledge, protocoles de préservation de la confidentialité et recherche cryptographique",
           "teams": [
-            "Cyferio Labs"
+            "Cyferio Labs",
+            "Numeron OS — Entrée historique; identité attendant confirmation"
           ]
         }
       },

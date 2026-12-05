@@ -938,7 +938,9 @@
     }
   },
   "LocaleSwitcher": {
-    "label": "भाषाएं"
+    "label": "भाषाएं",
+    "filterCount": "भाषाएँ ({count})",
+    "filterPlaceholder": "भाषा खोजें"
   },
   "labs": {
     "hero": {
@@ -1024,7 +1026,8 @@
           "title": "प्रोटोकॉल डेवलपमेंट",
           "description": "कोर ब्लॉकचेन प्रोटोकॉल, सहमति तंत्र और Move भाषा सुधार",
           "teams": [
-            "Obelisk Labs"
+            "Obelisk Labs",
+            "डबल"
           ]
         },
         "infrastructure": {
@@ -1039,14 +1042,16 @@
           "title": "क्रॉस-चेन टेक्नोलॉजी",
           "description": "इंटरऑपरेबिलिटी प्रोटोकॉल, यूनिवर्सल ब्रिजिंग और मल्टी-चेन गवर्नेंस",
           "teams": [
-            "Dubhe Bridge Labs"
+            "Dubhe Bridge Labs",
+            "साइफरीओ प्रयोगशाला"
           ]
         },
         "privacy": {
           "title": "प्राइवेसी और सिक्योरिटी",
           "description": "जीरो-नॉलेज प्रूफ, प्राइवेसी-संरक्षण प्रोटोकॉल और क्रिप्टोग्राफिक अनुसंधान",
           "teams": [
-            "Cyferio Labs"
+            "Cyferio Labs",
+            "Numeron OS — ऐतिहासिक प्रवेश; पहचान पुष्टि का इंतजार"
           ]
         }
       },

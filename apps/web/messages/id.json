@@ -961,7 +961,9 @@
     "openInNewTab": "Buka di tab baru"
   },
   "LocaleSwitcher": {
-    "label": "Bahasa"
+    "label": "Bahasa",
+    "filterCount": "Daftar bahasa ({count})",
+    "filterPlaceholder": "Cari bahasa"
   },
   "labs": {
     "hero": {
@@ -1047,7 +1049,8 @@
           "title": "Pengembangan Protokol",
           "description": "Protokol blockchain inti, mekanisme konsensus, dan peningkatan bahasa Move",
           "teams": [
-            "Obelisk Labs"
+            "Obelisk Labs",
+            "Dubain"
           ]
         },
         "infrastructure": {
@@ -1062,14 +1065,16 @@
           "title": "Teknologi Lintas-rantai",
           "description": "Protokol interoperabilitas, bridging universal, dan tata kelola multi-rantai",
           "teams": [
-            "Dubhe Bridge Labs"
+            "Dubhe Bridge Labs",
+            "Kegiatan Labs"
           ]
         },
         "privacy": {
           "title": "Privasi & Keamanan",
           "description": "Zero-knowledge proof, protokol pelestarian privasi, dan penelitian kriptografi",
           "teams": [
-            "Cyferio Labs"
+            "Cyferio Labs",
+            "Numeron OS — Pengenalan Sejarah; identitas menunggu konfirmasi"
           ]
         }
       },

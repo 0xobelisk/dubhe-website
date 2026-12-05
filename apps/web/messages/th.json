@@ -1631,7 +1631,8 @@
           "title": "การพัฒนาโปรโตคอล",
           "description": "โปรโตคอลบล็อกเชนหลัก กลไกฉันทามติ และการปรับปรุงภาษา Move",
           "teams": [
-            "Obelisk Labs"
+            "Obelisk Labs",
+            "คู่มือ"
           ]
         },
         "infrastructure": {
@@ -1646,14 +1647,16 @@
           "title": "เทคโนโลยีข้ามเชน",
           "description": "โปรโตคอลการทำงานร่วมกัน บริดจ์สากล และการกำกับดูแลหลายเชน",
           "teams": [
-            "Dubhe Bridge Labs"
+            "Dubhe Bridge Labs",
+            "การทดสอบ Cyferio"
           ]
         },
         "privacy": {
           "title": "ความเป็นส่วนตัวและความปลอดภัย",
           "description": "การพิสูจน์ Zero-Knowledge โปรโตคอลการรักษาความเป็นส่วนตัว และการวิจัยเข้ารหัส",
           "teams": [
-            "Cyferio Labs"
+            "Cyferio Labs",
+            "Numeron OS — การเข้าสู่ระบบประวัติศาสตร์; ความเป็นตัวตนรอการยืนยัน"
           ]
         }
       },
@@ -2094,7 +2097,9 @@
     }
   },
   "LocaleSwitcher": {
-    "label": "ภาษา"
+    "label": "ภาษา",
+    "filterCount": "ภาษา ({count})",
+    "filterPlaceholder": "ค้นหาภาษา"
   },
   "wallet": {
     "meta": {

@@ -14,7 +14,7 @@ export default async function WalletPage({ params }: WalletPageProps) {
   const t = await getTranslations({ locale, namespace: "productOverview.wallet" })
 
   return (
-    <div dir={locale === "ur" ? "rtl" : undefined} className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-slate-950 text-white">
       <section className="border-b border-slate-800 bg-[radial-gradient(ellipse_at_top_right,_#153a39,_transparent_55%),radial-gradient(ellipse_at_bottom_left,_#14214b,_transparent_70%)] px-6 py-16 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <p className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-200">

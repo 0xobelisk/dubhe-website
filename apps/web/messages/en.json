@@ -938,7 +938,9 @@
     }
   },
   "LocaleSwitcher": {
-    "label": "Language"
+    "label": "Language",
+    "filterCount": "Filter list ({count} languages)",
+    "filterPlaceholder": "Type to filter"
   },
   "labs": {
     "hero": {

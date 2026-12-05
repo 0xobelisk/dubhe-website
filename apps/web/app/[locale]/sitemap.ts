@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { routing } from '../../i18n/routing'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://dubhe.obelisk.build'
@@ -18,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/ambassador',
     '/moderators',
     '/events',
+    '/media-kit',
+    '/wallet',
     '/privacy',
     '/terms',
     '/contact'
@@ -25,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const sitemap: MetadataRoute.Sitemap = staticPages.map((route) => ({
     url: `${baseUrl}${route}`,
+    alternates: { languages: Object.fromEntries(routing.locales.map(locale => [locale, `${baseUrl}/${locale}${route}`])) },
     lastModified: new Date(),
     changeFrequency: route === '' ? 'daily' : 'weekly',
     priority: route === '' ? 1 : route.includes('/grants') || route.includes('/incubation') || route.includes('/proposal') ? 0.9 : 0.8,

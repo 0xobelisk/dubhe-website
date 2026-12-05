@@ -1631,7 +1631,8 @@
           "title": "پروٹوکال ڈیولپمنٹ",
           "description": "بنیادی بلاک چین پروٹوکالز، کنسنسس میکنزمز، اور Move لینگویج کی بہتری",
           "teams": [
-            "Obelisk Labs"
+            "Obelisk Labs",
+            "دوپہر"
           ]
         },
         "infrastructure": {
@@ -1646,14 +1647,16 @@
           "title": "کراس چین ٹیکنالجی",
           "description": "انٹرآپریبلٹی پروٹوکالز، یونیورسل برجنگ، اور ملٹی چین گورننس",
           "teams": [
-            "Dubhe Bridge Labs"
+            "Dubhe Bridge Labs",
+            "سائفریو لیبس"
           ]
         },
         "privacy": {
           "title": "پرائیویسی اور سیکیورٹی",
           "description": "زیرو نالج پروفس، پرائیویسی پریزرونگ پروٹوکالز، اور کرپٹوگرافک ریسرچ",
           "teams": [
-            "Cyferio Labs"
+            "Cyferio Labs",
+            "Numeron OS — تاریخی انٹرویو؛ شناخت کی تصدیق کا انتظار کر رہا ہے"
           ]
         }
       },
@@ -2094,7 +2097,9 @@
     }
   },
   "LocaleSwitcher": {
-    "label": "زبانیں"
+    "label": "زبانیں",
+    "filterCount": "زبانیں ({count})",
+    "filterPlaceholder": "زبان تلاش کریں"
   },
   "wallet": {
     "meta": {

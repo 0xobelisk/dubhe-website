@@ -1631,7 +1631,8 @@
           "title": "Phát triển Giao thức",
           "description": "Giao thức blockchain cốt lõi, cơ chế đồng thuận và cải tiến ngôn ngữ Move",
           "teams": [
-            "Obelisk Labs"
+            "Obelisk Labs",
+            "Đáp"
           ]
         },
         "infrastructure": {
@@ -1646,14 +1647,16 @@
           "title": "Công nghệ Đa chuỗi",
           "description": "Giao thức khả năng tương tác, cầu nối phổ quát và quản trị đa chuỗi",
           "teams": [
-            "Dubhe Bridge Labs"
+            "Dubhe Bridge Labs",
+            "Cyborg Labs"
           ]
         },
         "privacy": {
           "title": "Quyền riêng tư và Bảo mật",
           "description": "Bằng chứng không kiến thức, giao thức bảo vệ quyền riêng tư và nghiên cứu mật mã",
           "teams": [
-            "Cyferio Labs"
+            "Cyferio Labs",
+            "Numeron OS — Lịch sử nhập; danh tính chờ xác nhận"
           ]
         }
       },
@@ -2094,7 +2097,9 @@
     }
   },
   "LocaleSwitcher": {
-    "label": "Ngôn ngữ"
+    "label": "Ngôn ngữ",
+    "filterCount": "Danh sách ngôn ngữ ({count})",
+    "filterPlaceholder": "Tìm ngôn ngữ"
   },
   "wallet": {
     "meta": {

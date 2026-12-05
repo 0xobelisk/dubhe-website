@@ -1,0 +1,2307 @@
+{
+  "productOverview": {
+    "home": {
+      "caseLabel": "Numero di casi di studio",
+      "caseTitle": "I fratelli maghi",
+      "caseDescription": "Seguire una versione del gioco dalla sua licenza Sui per la sua divisione di reddito. entrambi gli esempi segnalano la stessa versione e la stessa licenza.",
+      "game": "Gioca il gioco su Numero",
+      "version": "Versione del gioco",
+      "license": "Visualizza la licenza di attività su Sui Testnet",
+      "split": "Regola di divisione",
+      "developer": "Sviluppatore",
+      "ipOwner": "IP proprietario",
+      "platform": "Piattaforma",
+      "receipts": "Test di risoluzione dei ricavi",
+      "testNote": "Gli esempi di annunci e acquisti utilizzano somme simulate sul test ledger.",
+      "ad": "Ad Sostituzione",
+      "purchase": "Acquisto in gioco",
+      "toolsTitle": "Costruire e verificare su Sui",
+      "toolsDescription": "Generare Move code da un schema, collegare i portafogli e controllare i dati di applicazione.",
+      "quickStart": "Sui rapido inizio",
+      "engine": "Generare i moduli Move e chiamare i tuoi contratti con il TypeScript SDK.",
+      "wallet": "Connetti una cassa e approvi un'iscrizione o transazione.",
+      "scan": "Scopri i record di Sui Testnet e verifica i ricetti di Obelisk.",
+      "indexer": "Previsione del livello di progetto di indagine e domanda dati Sui Testnet indotti."
+    },
+    "wallet": {
+      "title": "Usa Dubhe Wallet con le app su Sui",
+      "description": "Apri il wallet web e verifica il tuo indirizzo e la rete Sui. Controlla ogni richiesta di connessione o firma prima di approvarla.",
+      "open": "Apri Dubhe Wallet",
+      "workflow": "Collegati a un’app",
+      "steps": [
+        [
+          "Apri il wallet che usi già",
+          "Se il dispositivo elenca diversi passskey chiamati Dubhe, prova quello che hai usato prima e verifica l'indirizzo dopo averlo disattivato."
+        ],
+        [
+          "Verifica l’account e la rete",
+          "Confronta l'indirizzo Sui completo con un precedente ricevimento o dispositivo in cui hai ancora accesso.Per utilizzare un altro indirizzo, apri quella casella e riavvi la richiesta di connessione dell'app."
+        ],
+        [
+          "Controlla la richiesta",
+          "Per una registrazione QR, scansionare il codice o inserire il link di autorizzazione nel Wallet di Dubhe. Verificare il sito e selezionare la casella prima di approvare."
+        ]
+      ],
+      "recoverTitle": "Recupera l’accesso al wallet",
+      "recoverDescription": "Se hai ancora un dispositivo che può aprire la casella, utilizza per controllare prima il tuo indirizzo.",
+      "recoverItems": [
+        "Se si utilizza un passskey, inizia dal dispositivo o passskey fornitore dove lo ha salvato.",
+        "Se hai una frase di recupero o una backup chiave privata per quel account, utilizza Import Existent Wallet. Inserisci solo nel portafoglio ufficiale e verifica l'indirizzo recuperato prima di usarlo."
+      ],
+      "tryTitle": "Prova ad accedere a NUMERON con il wallet",
+      "tryDescription": "Apri Messaggi, seleziona Connect Wallet e segui il dubhe Wallet prompt.",
+      "tryLink": "Apri Messaggi in NUMERON",
+      "metaDescription": "Apri il wallet web di Dubhe, collegalo alle app su Sui, verifica account e rete oppure recupera un wallet esistente.",
+      "features": [
+        "Il portfolio web di Dubhe",
+        "Connessione di portafoglio",
+        "Sign-in e sottoscrizione di revisione",
+        "Importazione di portafoglio esistente"
+      ]
+    }
+  },
+  "navigation": {
+    "learn": "imparare",
+    "build": "costruire",
+    "ecosystem": "ecosistema",
+    "media": "Media",
+    "community": "Comunità",
+    "documentation": "Documentazione",
+    "papers": "I documenti",
+    "engine": "motore",
+    "channel": "canale",
+    "os": "Noi",
+    "wallet": "La borsa",
+    "foundation": "Fondazione",
+    "labs": "Laboratorio",
+    "grants": "Donazioni",
+    "incubation": "Incubazione",
+    "proposal": "Proposta",
+    "ambassador": "Ambasciatore",
+    "moderators": "moderatori",
+    "events": "Eventi",
+    "contact": "Contatto",
+    "mediaKit": "Kit di Media",
+    "openMenu": "Menu aperto",
+    "closeMenu": "Il menu vicino"
+  },
+  "home": {
+    "hero": {
+      "title1": "Noi facciamo il dubbio.",
+      "title2": "E tu lo fai muoversi.",
+      "subtitle": "Un pacchetto di applicazioni open source Move che fornisce un completo kit di strumenti per la costruzione di applicazioni decentralizzate verificabili (DApps) e app completamente on-chain.",
+      "cta1": "Il dubbio stack",
+      "cta2": "Scopri di più sulla licenza"
+    },
+    "features": {
+      "title": "caratteristiche",
+      "mainTitle": "Il complesso stack di sviluppo Move",
+      "moveCompatible": {
+        "title": "Movimento compatibile",
+        "description": "Utilizzare l’ecosistema Move esistente a tuo vantaggio."
+      },
+      "zeroGas": {
+        "title": "Sponsorizzazione del gas opzionale",
+        "description": "I costi del gas dipendono dalla catena e dalla transazione. le applicazioni possono sponsorizzare tasse eletti; non sono garantite tasse zero universali."
+      },
+      "realTime": {
+        "title": "Sincronizzazione in tempo reale"
+      },
+      "unlimited": {
+        "title": "Capacità",
+        "subtitle": "Configurazione dipendente",
+        "description": "Il percorso varia con la configurazione e il carico di lavoro. Un riferimento pubblico verificato non è ancora disponibile."
+      },
+      "syncFinality": {
+        "title": "Il canale di Dubhe"
+      }
+    },
+    "community": {
+      "title": "Comunità",
+      "mainTitle": "Unisciti alla comunità globale dietro Dubhe",
+      "description": "Con una comunità di sviluppatori in tutto il mondo, Dubhe è sostenuta da appassionati sostenitori che guidano il futuro della tecnologia blockchain Move.Connetti, collaborare e crescere con noi mentre formamo la prossima generazione di soluzioni decentralizzate.",
+      "cta": "Unisciti alla comunità di Dubai oggi.",
+      "events": {
+        "conference": {
+          "title": "Conferenza di sviluppatori",
+          "subtitle": "Costruire il futuro insieme"
+        },
+        "workshop": {
+          "title": "Workshop di sviluppatore",
+          "subtitle": "Sessioni di apprendimento a mano"
+        },
+        "hackathon": {
+          "title": "Il Hackathon globale",
+          "subtitle": "Innovazione e concorrenza"
+        },
+        "meetup": {
+          "title": "riunione comunitaria",
+          "subtitle": "Eventi locali e online"
+        },
+        "techtalk": {
+          "title": "Serie di Tech Talk",
+          "subtitle": "condivisione di conoscenze"
+        },
+        "summit": {
+          "title": "Sindaco Comunitario",
+          "subtitle": "riunione annuale"
+        }
+      },
+      "stats": {
+        "members": {
+          "value": "",
+          "label": "Membri della Comunità",
+          "description": "Sviluppatori attivi e appassionati in tutto il mondo"
+        },
+        "events": {
+          "value": "",
+          "label": "Eventi globali",
+          "description": "Conferenze, incontri e workshop annuali"
+        },
+        "countries": {
+          "value": "",
+          "label": "Paesi",
+          "description": "La presenza della comunità di Dubhe in tutto il continente"
+        }
+      }
+    },
+    "ecosystem": {
+      "badge": "ecosistema",
+      "title": {
+        "line1": "Ecosistema di",
+        "line2": "Applicazioni innovative"
+      },
+      "description": "Scopri la varietà di applicazioni, protocolli e strumenti costruiti su Dubhe, da DeFi e gioco a infrastrutture e NFT.",
+      "categories": {
+        "defi": {
+          "title": "difi",
+          "description": "I protocolli finanziari decentralizzati"
+        },
+        "gaming": {
+          "title": "Giochi",
+          "description": "Giochi on-chain e metaverse"
+        },
+        "infrastructure": {
+          "title": "Infrastruttura",
+          "description": "Strumenti e infrastrutture di sviluppatore"
+        },
+        "nfts": {
+          "title": "NFT",
+          "description": "Collezioni digitali e beni"
+        }
+      },
+      "projects": {
+        "merak": {
+          "name": "Curiosità",
+          "description": "Il mercato automatico",
+          "tvl": ""
+        },
+        "numeron": {
+          "name": "Numero",
+          "description": "",
+          "players": "",
+          "status": "I giocatori esterni invitati a fare il test",
+          "development": "Lo sviluppo è iniziato nel maggio del 2026.",
+          "validation": "I giocatori esterni sono stati invitati a fare il test di gioco. i flussi di gioco interni e di ricarica sono stati testati; i test di ricarica interni non rappresentano reddito.",
+          "history": "Condivide solo l'IP Numeron con un gioco hackathon diverso del 2025."
+        },
+        "cyferio": {
+          "name": "Il Cifero SDK",
+          "description": "Sviluppo Kit",
+          "downloads": ""
+        },
+        "objectsdao": {
+          "name": "oggetti",
+          "description": "NFT Auction",
+          "volume": ""
+        }
+      },
+      "metrics": {
+        "tvl": "TVL",
+        "players": "Giocatori",
+        "downloads": "Scarica",
+        "volume": "Volume di"
+      }
+    },
+    "howItWorks": {
+      "title": "Come funziona",
+      "steps": {
+        "schemaDefinition": {
+          "title": "Definizione schema",
+          "description": "Definisci la tua logica di gioco o dApp utilizzando il sistema di schema intuitivo di Dubhe. Descrivi entità, componenti e sistemi in semplici file di configurazione.",
+          "items": [
+            "Entità",
+            "Componente",
+            "Il sistema",
+            "errore",
+            "Eventi"
+          ]
+        },
+        "codeGeneration": {
+          "title": "Codice Generazione",
+          "description": "Definisci la tua logica di gioco o dApp utilizzando il sistema di schema intuitivo di Dubhe. Descrivi entità, componenti e sistemi in semplici file di configurazione."
+        },
+        "deploymentChannel": {
+          "title": "Il canale e il canale",
+          "description": "La piattaforma di interazione P2P programmabile in tempo reale che rende la blockchain sentire come Web2"
+        },
+        "multiChainExecution": {
+          "title": "Esecuzione multi-chain",
+          "description": "La tua applicazione funziona senza sforzo in tutte le catene Move supportate con interoperabilità cross-chain nativa attraverso il Dubhe OS."
+        }
+      },
+      "labels": {
+        "dubheEngine": "Il motore dubbio",
+        "you": "Tu",
+        "blockchain": "Il Blockchain",
+        "multiChainReady": "Multi-Chain pronto"
+      }
+    },
+    "competitiveAdvantage": {
+      "title": "vantaggio competitivo",
+      "subtitle": "La prima e unica soluzione completa per lo sviluppo dell'ecosistema Move",
+      "table": {
+        "feature": "Funzione",
+        "dubhe": "Doppio",
+        "others": "Altri"
+      },
+      "features": {
+        "codeGeneration": {
+          "title": "Codice Generazione",
+          "dubhe": "",
+          "others": "Codifica manuale"
+        },
+        "uxPerformance": {
+          "title": "UX prestazioni",
+          "dubhe": "",
+          "others": ""
+        },
+        "multiChainSupport": {
+          "title": "Supporto multi-chain",
+          "dubhe": "Il sostegno nativo",
+          "others": "Il complesso dei ponti"
+        },
+        "developerExperience": {
+          "title": "esperienza di sviluppatore",
+          "dubhe": "1 clic di implementazione",
+          "others": "Complexo di configurazione"
+        },
+        "realTimeFeatures": {
+          "title": "Caratteristiche in tempo reale",
+          "dubhe": "Il canale costruito",
+          "others": "Soluzioni esterne"
+        }
+      }
+    },
+    "productSuite": {
+      "badge": "Prodotto di suite",
+      "title": "Il complesso stack di sviluppo Move",
+      "description": "Tre prodotti integrati che risolvono ogni punto di frittura importante nel Move Development",
+      "products": {
+        "engine": {
+          "title": "Il motore dubbio",
+          "subtitle": "Definizione schema",
+          "description": "Definisci la tua logica di gioco o dApp utilizzando il sistema di schema intuitivo di Dubhe. Descrivi entità, componenti e sistemi in semplici file di configurazione.",
+          "features": [
+            "Ridurre il tempo di dev da mesi a settimane",
+            "Un comando si sposta in tutte le catene di movimento"
+          ],
+          "highlight": "Codice Generazione"
+        },
+        "channel": {
+          "title": "Il canale di Dubhe",
+          "subtitle": "Web2 - esperienza in tempo reale",
+          "description": "La piattaforma di interazione P2P programmabile in tempo reale che rende la blockchain sentire come Web2",
+          "features": [
+            "Renderamento frontend",
+            "Velocità di esecuzione ultra veloce",
+            "Supporta i servizi multi-client mobile, desktop e web"
+          ],
+          "highlight": "Il canale di Dubhe"
+        },
+        "os": {
+          "title": "Doppio di noi",
+          "subtitle": "Interoperabilità Cross-Chain",
+          "description": "Il sistema operativo Blockchain con supporto cross-chain nativo e meccanismi di incentivo per gli sviluppatori",
+          "features": [
+            "Codice unico, tutte le catene di movimento",
+            "Il premio di sviluppatore",
+            "Il ponte agli ecosistemi multi-cai"
+          ],
+          "highlight": "Il multi-chain"
+        }
+      }
+    },
+    "networkArchitecture": {
+      "badge": "Architettura di rete",
+      "title": "Il complesso stack di sviluppo Move",
+      "description": "Da strumenti di sviluppo ai canali di interazione in tempo reale e alle infrastrutture decentralizzate, Dubhe fornisce tutto il necessario per costruire la prossima generazione di applicazioni completamente on-chain.",
+      "keyMetricsTitle": "Metrica chiave",
+      "keyMetrics": [
+        "Web2 esperienza utente",
+        "Compatibile con Sui, Aptos, Rooch, Movement, Initia"
+      ],
+      "moveEcosystemTitle": "Ecosistema di movimento",
+      "moveEcosystemFeatures": [
+        "Grande potenziale di crescita"
+      ],
+      "pipelining": "Pistole",
+      "architectureLayers": {
+        "moveApplications": {
+          "title": "Move applicazioni",
+          "subtitle": "I tuoi dApps & Giochi",
+          "description": "Costruire applicazioni decentralizzate complesse con la sicurezza e la flessibilità di Move",
+          "features": [
+            "Protocolli di DeFi",
+            "Giochi app",
+            "Piattaforme NFT",
+            "Dappi sociali"
+          ]
+        },
+        "dubheEngine": {
+          "title": "Il motore dubbio",
+          "subtitle": "Il Toolkit di sviluppo",
+          "description": "Definisci la tua logica di gioco o dApp utilizzando il sistema di schema intuitivo di Dubhe. Descrivi entità, componenti e sistemi in semplici file di configurazione.",
+          "features": [
+            "Codice Generazione",
+            "Sviluppo basato sul programma",
+            "L’impiego multi-chain",
+            "L’ambiente di Dev"
+          ]
+        },
+        "dubheChannel": {
+          "title": "Il canale di Dubhe",
+          "subtitle": "La linea in tempo reale",
+          "description": "P2P interazione strato per Web2 livello esperienza utente in tempo reale",
+          "features": [
+            "Sync in tempo reale",
+            "P2P Comunicazione",
+            "Supporto mobile"
+          ]
+        },
+        "dubheOS": {
+          "title": "Doppio di noi",
+          "subtitle": "Infrastruttura di Crossing Chain",
+          "description": "Sistema operativo decentralizzato con interoperabilità multi-chain nativa",
+          "features": [
+            "Il ponte di Crosse Chain",
+            "Stato unificato",
+            "Incentivi per sviluppatori",
+            "Governance"
+          ]
+        }
+      },
+      "completeStackSolution": {
+        "title": "Soluzione completa Stack",
+        "description": "Dubhe è la prima e unica piattaforma che fornisce una soluzione completa e integrata per lo sviluppo dell’ecosistema Move – dalla generazione di codice all’esperienza utente in tempo reale."
+      },
+      "technicalFeatures": {
+        "securityFirst": {
+          "title": "La sicurezza prima",
+          "description": "La verifica ufficiale di Move garantisce contratti intelligenti senza bug"
+        },
+        "highPerformance": {
+          "title": "Alta prestazione",
+          "description": "Esecuzione parallela e tempo di esecuzione ottimizzato per il massimo passaggio"
+        },
+        "composable": {
+          "title": "Composibile",
+          "description": "L’architettura modular permette facile integrazione e personalizzazione"
+        },
+        "unifiedState": {
+          "title": "Stato unificato",
+          "description": "Una sola fonte di verità in tutte le catene e applicazioni"
+        }
+      }
+    },
+    "networkStats": {
+      "title": "Statistiche di rete",
+      "description": "I dati sono rimasti in attesa di fonti verificabili.",
+      "transactions": {
+        "label": "Transazioni trattate",
+        "change": ""
+      },
+      "operations": {
+        "label": "Operazioni eseguite",
+        "change": ""
+      },
+      "users": {
+        "label": "Utente attivo",
+        "change": ""
+      },
+      "income": {
+        "label": "Protocollo di reddito",
+        "change": ""
+      }
+    }
+  },
+  "foundation": {
+    "hero": {
+      "title": "Sostenere la crescita dell’ecosistema di Dubhe",
+      "subtitle": "Attraverso il sostegno degli sviluppatori, le iniziative ecosistemiche e gli sforzi di decentralizzazione, la Fondazione Dubhe aiuta a promuovere la crescita e l'adozione dell'ecosistema del protocollo di Dubhe.",
+      "cta": "Unisciti alla squadra"
+    },
+    "mission": {
+      "title": "La nostra missione",
+      "subtitle": "Accelerare l’innovazione per tutti",
+      "developerSupport": {
+        "title": "Sviluppatore Supporto",
+        "description": "Fornire sovvenzioni, risorse e mentoring agli sviluppatori che costruiscono sull'ecosistema di Dubhe. da hackathons al finanziamento a lungo termine del progetto.",
+        "features": [
+          "Programmi di finanziamento per progetti innovativi",
+          "Mentoring tecnico e guida",
+          "Workshop educativi e hackathoni"
+        ]
+      },
+      "ecosystemGrowth": {
+        "title": "Crescita dell’ecosistema",
+        "description": "Partnership strategiche e iniziative per espandere l'ecosistema di Dubhe. costruire ponti tra diverse catene Move e protocolli.",
+        "features": [
+          "Le iniziative di collaborazione cross-chain",
+          "Le partnership strategiche con le catene di movimento",
+          "Sostenere lo sviluppo delle infrastrutture"
+        ]
+      },
+      "decentralization": {
+        "title": "La decentralizzazione",
+        "description": "Assicurare l’ecosistema di Dubhe rimane veramente decentralizzato attraverso la governance, l’impegno comunitario e i processi decisionali distribuiti.",
+        "features": [
+          "Sviluppo del quadro di governance",
+          "Decisione comunitaria",
+          "Sviluppo di protocolli open source"
+        ]
+      }
+    }
+  },
+  "footer": {
+    "description": "Obelisk Labs sviluppa infrastrutture tra cui Dubhe.Dubhe Wallet supporta i flussi di lavoro di portafoglio e identità.Numeron è un gioco separato in sviluppo.",
+    "sections": {
+      "learn": "imparare",
+      "build": "costruire",
+      "ecosystem": "ecosistema",
+      "media": "Media",
+      "community": "Comunità"
+    },
+    "links": {
+      "documentation": "Documentazione",
+      "papers": "I documenti",
+      "engine": "motore",
+      "channel": "canale",
+      "os": "Noi",
+      "foundation": "Fondazione",
+      "labs": "Laboratorio",
+      "grants": "Donazioni",
+      "incubation": "Incubazione",
+      "proposal": "Proposta",
+      "ambassador": "Ambasciatore",
+      "moderators": "moderatori",
+      "events": "Eventi",
+      "contact": "Contatto",
+      "mediaKit": "Kit di Media",
+      "about": "di",
+      "terms": "Termini di servizio",
+      "privacy": "Politica sulla privacy"
+    },
+    "copyright": "© 2019 S.A. Tutti i diritti riservati."
+  },
+  "team": {
+    "hero": {
+      "badge": "Il nostro team",
+      "title": "Incontrare il team della Fondazione Dubhe",
+      "description": "Il nostro team di ingegneri, ricercatori e costruitori comunitari è dedicato a promuovere l’ecosistema Move e potenziare gli sviluppatori in tutto il mondo.",
+      "stats": {
+        "members": "Membri di squadra",
+        "countries": "Paesi",
+        "timezones": "Zona del tempo"
+      }
+    },
+    "leadership": {
+      "title": "Il team di leadership",
+      "description": "Incontrare i visionari e gli esperti che guidano la missione di Dubhe per rivoluzionare lo sviluppo Move",
+      "expertise": "Esperti"
+    },
+    "members": {
+      "jason": {
+        "name": "Giuseppe",
+        "role": "Attesa di conferma",
+        "location": "",
+        "bio": "",
+        "expertise": []
+      },
+      "joan": {
+        "name": "Giovanni",
+        "role": "Attesa di conferma",
+        "location": "",
+        "bio": "",
+        "expertise": []
+      },
+      "david": {
+        "name": "David",
+        "role": "Attesa di conferma",
+        "location": "",
+        "bio": "",
+        "expertise": []
+      },
+      "bonnie": {
+        "name": "Bonnie",
+        "role": "Attesa di conferma",
+        "location": "",
+        "bio": "",
+        "expertise": []
+      },
+      "liam": {
+        "name": "di Liam McKenzie",
+        "role": "Attesa di conferma",
+        "location": "",
+        "bio": "",
+        "expertise": []
+      },
+      "emily": {
+        "name": "di Emily Smith",
+        "role": "Attesa di conferma",
+        "location": "",
+        "bio": "",
+        "expertise": []
+      }
+    },
+    "join": {
+      "title": "Unisciti alla nostra squadra",
+      "description": "Stiamo sempre cercando persone talentuose appassionate di avanzare la tecnologia blockchain",
+      "openPositions": "Posizioni aperte",
+      "cta": "Unisciti alla squadra",
+      "ctaDescription": "Contattaci per le posizioni e le opportunità disponibili",
+      "departments": {
+        "engineering": {
+          "title": "Ingegneria",
+          "description": "Costruire il futuro di Move strumenti di sviluppo e infrastrutture"
+        },
+        "research": {
+          "title": "Ricerca",
+          "description": "Esplorare le tecnologie e i protocolli blockchain di ultima generazione"
+        },
+        "community": {
+          "title": "Comunità",
+          "description": "Sviluppare e sostenere la nostra comunità globale di sviluppatori"
+        },
+        "partnerships": {
+          "title": "Partnership",
+          "description": "Costruire relazioni strategiche attraverso l'ecosistema blockchain"
+        }
+      }
+    }
+  },
+  "grants": {
+    "hero": {
+      "badge": "Fondo di donazione Dubhe",
+      "title": "Fondi la tua innovazione",
+      "description": "Regole di pagina storica; la validità attuale si aspetta conferma. Questi non sono confermati offerte di finanziamento o registri di pagamento.",
+      "stats": {
+        "totalFunded": "totale finanziato",
+        "projectsFunded": "Progetti finanziati",
+        "successRate": "Tasso di successo",
+        "comingSoon": "Presto arriva"
+      },
+      "cta1": "Richiesta di Grant",
+      "cta2": "Vedi le linee guida"
+    },
+    "categories": {
+      "title": "Scegli la tua traccia",
+      "badge": "Grandi di categoria",
+      "infrastructure": {
+        "title": "Grandi infrastrutture",
+        "amount": "Attesa di conferma",
+        "description": "Costruire infrastrutture di base, strumenti per sviluppatori e utilità di ecosistema"
+      },
+      "dapp": {
+        "title": "Sviluppo DApp",
+        "amount": "Attesa di conferma",
+        "description": "Creare applicazioni decentralizzate innovative sull'ecosistema di Dubhe"
+      },
+      "research": {
+        "title": "Grandi di ricerca",
+        "amount": "Attesa di conferma",
+        "description": "Ricerca accademica, miglioramenti di protocolli e contributi teoretici"
+      },
+      "community": {
+        "title": "Progetti comunitari",
+        "amount": "Attesa di conferma",
+        "description": "Educazione, documentazione, strumenti comunitari e programmi di prospettiva"
+      }
+    },
+    "process": {
+      "title": "Processo di applicazione",
+      "description": "Processo semplice di 5 passi per ottenere il finanziamento del tuo progetto",
+      "steps": {
+        "proposal": {
+          "title": "Proposta di presentazione",
+          "description": "Presenta una proposta completa con dettagliati punti di riferimento e impegno open source",
+          "duration": "Attesa di conferma"
+        },
+        "review": {
+          "title": "La Fondazione Revisione",
+          "description": "Il Comitato Tecnico della Fondazione Dubhe valuta la fattibilità e l'impatto dell'ecosistema",
+          "duration": "Attesa di conferma"
+        },
+        "interview": {
+          "title": "Intervista di squadra",
+          "description": "Presenta la tua mappa di progetto e dimostra le capacità tecniche",
+          "duration": "Attesa di conferma"
+        },
+        "approval": {
+          "title": "Approvazione Grant",
+          "description": "Il Consiglio di Fondazione approva una sovvenzione non rimborsabile con requisiti di misura",
+          "duration": "Attesa di conferma"
+        },
+        "delivery": {
+          "title": "Delivio di Milestone",
+          "description": "Complete tutti i miglia con livelli funzionali e ricevete una sovvenzione completa",
+          "duration": "Attesa di conferma"
+        }
+      },
+      "requirements": {
+        "title": "Requisiti di applicazione",
+        "items": [
+          "Completato impegno open source (requisito la licenza MIT/Apache 2.0)",
+          "Il piano di sviluppo millenario dettagliato",
+          "Un team esperto con un record di sviluppo dimostrato",
+          "Completamente funzionali - senza prototiti o demo",
+          "Documentazione completa e guide di implementazione",
+          "Strano allineamento con gli obiettivi di crescita dell'ecosistema Dubhe"
+        ]
+      }
+    },
+    "successStories": {
+      "title": "ecosistema",
+      "description": "I dati sono rimasti in attesa di fonti verificabili."
+    },
+    "terms": {
+      "title": "Condizioni e condizioni di Grant",
+      "nonRepayable": {
+        "title": "Grandi non rimborsabili",
+        "description": "Tutti i donatori sono donazioni incondizionate dalla Fondazione Dubhe. nessun rimborso richiesto al successo di completamento di un milione."
+      },
+      "openSource": {
+        "title": "La fonte aperta richiesto",
+        "description": "Tutti i progetti finanziati devono essere rilasciati sotto la licenza MIT o Apache 2.0."
+      },
+      "completion": {
+        "title": "Complessione di Milestone",
+        "description": "I progetti devono fornire software pienamente funzionale, pronto per la produzione.Tutti i percorsi devono essere completati per ricevere il pieno sovvenzione."
+      }
+    },
+    "finalCta": {
+      "title": "Pronte a creare una fonte aperta?",
+      "description": "Richiedi una sovvenzione della Fondazione e contribuisci all'ecosistema Dubhe open source",
+      "cta1": "Presentazione proposta",
+      "cta2": "Fondazione Contatto"
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Pagina non trovata",
+      "description": "La pagina che stai cercando non esiste o è stata spostata.",
+      "suggestion": "Non preoccuparti, torniamo sul percorso.",
+      "suggestions": {
+        "title": "Pagine popolari"
+      },
+      "actions": {
+        "home": "Vai alla Homepage",
+        "back": "Torna a",
+        "report": "Rilasciare un link rotto"
+      }
+    },
+    "serverError": {
+      "title": "errore server",
+      "description": "Qualcosa è andato male al nostro fine.",
+      "suggestion": "Il nostro team è stato informato e sta lavorando per un riparo."
+    },
+    "unauthorized": {
+      "title": "L’autenticazione è necessaria",
+      "description": "È necessario iscriversi per accedere a questa pagina.",
+      "suggestion": "Si prega di iscriversi con le vostre credenziali."
+    },
+    "forbidden": {
+      "title": "Accordo proibito",
+      "description": "Non hai permesso di accedere a questo risorsa.",
+      "suggestion": "Si prega di controllare le tue credenziali o contattare un amministratore."
+    },
+    "rateLimited": {
+      "title": "Tanti richieste",
+      "description": "Si sta facendo richieste troppo velocemente. si prega di rallentare.",
+      "suggestion": "Aspettate qualche minuto prima di provare di nuovo."
+    },
+    "serviceUnavailable": {
+      "title": "Servizio non disponibile",
+      "description": "Siamo temporaneamente in calo per la manutenzione.",
+      "suggestion": "Saremo in arrivo online presto, grazie per la pazienza!"
+    },
+    "badGateway": {
+      "title": "Il Bad Gateway",
+      "description": "C'è un problema con la nostra connessione al server.",
+      "suggestion": "Questo è solitamente temporaneo. si prega di provare di nuovo in pochi momenti."
+    },
+    "common": {
+      "tryAgain": "Prova di nuovo",
+      "goHome": "Vai alla Homepage",
+      "contactSupport": "Contatto Supporto"
+    },
+    "status": {
+      "400": "La cattiva richiesta",
+      "401": "Non autorizzati",
+      "403": "Proibito",
+      "404": "Non trovati",
+      "405": "Metodo non consentito",
+      "429": "Tanti richieste",
+      "500": "errore server interno",
+      "502": "Il Bad Gateway",
+      "503": "Servizio non disponibile",
+      "504": "Il tempo di Gateway",
+      "default": "errore"
+    }
+  },
+  "incubation": {
+    "hero": {
+      "badge": "Incubazione della Fondazione Dubhe",
+      "title": "La nuova Unicorn Startup",
+      "subtitle": "Regole di pagina storica; la validità attuale si aspetta conferma. Questi non sono confermati offerte di finanziamento o registri di pagamento.",
+      "stats": {
+        "funding": {
+          "value": "Presto arriva",
+          "label": "Finanziamento totale"
+        },
+        "startups": {
+          "value": "Presto arriva",
+          "label": "Startup Incubato"
+        },
+        "unicorns": {
+          "value": "Presto arriva",
+          "label": "Unicorn creato"
+        },
+        "success": {
+          "value": "Presto arriva",
+          "label": "Tasso di successo"
+        }
+      },
+      "cta": {
+        "apply": "Applicare ora",
+        "learn": "imparare di più"
+      }
+    },
+    "programs": {
+      "accelerator": {
+        "title": "Acceleratore di Fondazione",
+        "duration": "Attesa di conferma",
+        "funding": "Attesa di conferma",
+        "description": "Regole di pagina storica; la validità attuale si aspetta conferma. Questi non sono confermati offerte di finanziamento o registri di pagamento.",
+        "benefits": [
+          "Move sviluppo supporto"
+        ]
+      },
+      "studio": {
+        "title": "Studio Collaborativo",
+        "duration": "Attesa di conferma",
+        "funding": "Attesa di conferma",
+        "description": "Regole di pagina storica; la validità attuale si aspetta conferma. Questi non sono confermati offerte di finanziamento o registri di pagamento.",
+        "benefits": [
+          "Collaborazione di progetto cross-project"
+        ]
+      },
+      "scale": {
+        "title": "Scala dell'ecosistema",
+        "duration": "Attesa di conferma",
+        "funding": "Attesa di conferma",
+        "description": "Regole di pagina storica; la validità attuale si aspetta conferma. Questi non sono confermati offerte di finanziamento o registri di pagamento.",
+        "benefits": [
+          "Accesso al mercato globale"
+        ]
+      }
+    },
+    "resources": {
+      "coIncubation": {
+        "title": "Multi-Partner di Incubazione",
+        "description": "Attesa di conferma"
+      },
+      "infrastructure": {
+        "title": "Infrastruttura condivisa",
+        "description": "Attesa di conferma"
+      },
+      "integration": {
+        "title": "Integrazione ecosistema",
+        "description": "Attesa di conferma"
+      },
+      "development": {
+        "title": "Sviluppo Collaborativo",
+        "description": "Attesa di conferma"
+      },
+      "demoDays": {
+        "title": "Demo di giorni",
+        "description": "Attesa di conferma"
+      },
+      "network": {
+        "title": "Rete di Ecosistema",
+        "description": "Attesa di conferma"
+      }
+    }
+  },
+  "ambassador": {
+    "hero": {
+      "badge": "Programma Ambasciatore",
+      "title1": "Diventare un",
+      "title2": "Ambasciatore di Dubhe",
+      "subtitle": "Unisciti alla nostra comunità globale di appassionati e aiuti a formare il futuro dello sviluppo della blockchain Move. Leader comunità locali, creare contenuti, e crescere l'ecosistema in tutto il mondo.",
+      "stats": {
+        "activeAmbassadors": "Ambasciatori attivi",
+        "countries": "Paesi",
+        "communityReach": "Comunità di raggiungimento"
+      },
+      "cta1": "Applicare ora",
+      "cta2": "imparare di più"
+    },
+    "benefitsSection": {
+      "badge": "I vantaggi del programma",
+      "title": "Perché parteciperà al nostro programma di ambasciatori?"
+    },
+    "benefits": {
+      "exclusiveAccess": {
+        "title": "accesso esclusivo",
+        "description": "Ottieni accesso precoce a nuove funzionalità, prodotti e annunci prima della pubblicazione pubblica"
+      },
+      "directCommunication": {
+        "title": "Comunicazione diretta",
+        "description": "Comunicazione regolare con la Fondazione Dubhe e influenza sulle decisioni sulla mappa del prodotto"
+      },
+      "recognition": {
+        "title": "Riconoscimento e ricompense",
+        "description": "Riconoscimento speciale in comunità, merce esclusiva e premi token per contributi"
+      },
+      "globalNetwork": {
+        "title": "Rete globale",
+        "description": "Connettersi con persone simili e costruire relazioni all'interno della comunità globale di Dubhe"
+      }
+    },
+    "ambassadorsSection": {
+      "title": "Incontrare i nostri ambasciatori",
+      "description": "I nomi e i ruoli attuali sono in corso di verifica.",
+      "timezone": "Il tempo",
+      "location": "Località",
+      "expertise": "Esperti",
+      "projectsLed": "Progetti di Led"
+    },
+    "requirementsSection": {
+      "title": "Requisiti"
+    },
+    "requirements": [
+      "Membro attivo nella comunità di Dubhe per almeno 3 mesi",
+      "Conoscenza forte della tecnologia Move blockchain",
+      "Esperienza nella costruzione della comunità o nella creazione di contenuti",
+      "L’impegno a promuovere positivamente l’ecosistema di Dubhe",
+      "Disponibile per almeno 10 ore a settimana",
+      "- competenza in inglese e almeno un'altra lingua"
+    ],
+    "responsibilitiesSection": {
+      "title": "Responsabilità"
+    },
+    "responsibilities": {
+      "communityEngagement": {
+        "title": "L’impegno comunitario",
+        "tasks": [
+          "Moderatore discussioni comunitarie e mantenimento di un ambiente positivo",
+          "Rispondi alle domande tecniche e aiuti ai nuovi arrivati",
+          "Organizzare incontri locali e eventi online",
+          "Creare contenuti coinvolgenti (tutori, articoli, video)"
+        ]
+      },
+      "ecosystemGrowth": {
+        "title": "Crescita dell’ecosistema",
+        "tasks": [
+          "Identificare e navigare nuovi sviluppatori a Dubhe",
+          "Collaborare con altri ambasciatori su iniziative globali",
+          "Fornire feedback sui prodotti e la documentazione",
+          "Rappresentare Dubhe alle conferenze e agli eventi blockchain"
+        ]
+      },
+      "contentCreation": {
+        "title": "Creazione di contenuti",
+        "tasks": [
+          "Scrivere tutorial e guide tecniche",
+          "Creare contenuti video che spiegano le caratteristiche di Dubhe",
+          "Traduzione della documentazione in lingue locali",
+          "Condividi gli aggiornamenti dell'ecosistema sui social media"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Pronte a guidare la tua comunità?",
+      "description": "Unisciti al nostro programma di ambasciatore e diventi un leader nell'ecosistema Move",
+      "apply": "Applicare ora",
+      "contact": "contattati"
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Lingua",
+    "filterCount": "Lingue ({count})",
+    "filterPlaceholder": "Cerca una lingua"
+  },
+  "labs": {
+    "hero": {
+      "badge": "Il laboratorio di sviluppo di Dubhe",
+      "title1": "Collaborazione",
+      "title2": "Laboratori di innovazione",
+      "subtitle": "Molte squadre di sviluppo specializzate lavorano insieme sotto la Fondazione Dubhe per costruire il futuro dell'infrastruttura blockchain basata su Move, proprio come Polkadot JAM.",
+      "stats": {
+        "activeLabs": "Laboratori attivi",
+        "coreEngineers": "Ingegneri Core",
+        "unifiedVision": "Visione del protocollo unificato"
+      },
+      "cta1": "Scopri i laboratori",
+      "cta2": "Uniti a un laboratorio"
+    },
+    "overview": {
+      "badge": "Team di sviluppo",
+      "title": "Laboratori specializzati Visione unificata",
+      "description": "Ogni laboratorio porta competenza unica mentre lavora verso un obiettivo comune di avanzare l'ecosistema Dubhe",
+      "visitLab": "Visita di laboratorio",
+      "keyContributions": "Le principali contribuzioni"
+    },
+    "labsList": {
+      "dubheos": {
+        "name": "Doppio",
+        "focus": "Ecosistema e Toolchain",
+        "description": "La comunità decentrata globale di Dubhe contribuisce all'ecosistema e alla catena degli strumenti e alle infrastrutture. costruire strumenti per sviluppatori, biblioteche e utilità guidate dalla comunità per potenziare l'intero ecosistema.",
+        "contributions": [
+          "Il quadro di governance comunitaria",
+          "Sviluppo di toolchain ecosistema",
+          "Coordinamento dei risorse di sviluppatore",
+          "Standard di protocollo cross-chain",
+          "Innovazioni guidate dalla Comunità"
+        ],
+        "status": "attivo",
+        "team": "Comunità globale"
+      },
+      "obelisk": {
+        "name": "Il laboratorio Obelisk",
+        "focus": "Sviluppo del protocollo core",
+        "description": "Guida lo sviluppo dei componenti chiave di Dubhe, tra cui i motori, i canali e i protocolli OS. Responsabile dell'architettura fondamentale e del progetto di protocolli dell'ecosistema di Dubhe.",
+        "contributions": [
+          "Sviluppo del motore dubhe",
+          "Progetto di canale",
+          "Il protocollo architettonico",
+          "Sistemi di infrastruttura core",
+          "Ottimizzazione del protocollo"
+        ],
+        "status": "attivo",
+        "team": "Attesa di conferma"
+      },
+      "cyferio": {
+        "name": "Il laboratorio di Cyferio",
+        "focus": "Cripta e Rollups",
+        "description": "Specializzazione in ricerca criptografica e componenti tecnologici di rollup. costruire soluzioni criptografiche avanzate e infrastrutture scalabili per l'ecosistema Dubhe.",
+        "contributions": [
+          "Sistemi di prova zero-conoscenza",
+          "Componenti tecnologici Rollup",
+          "Progetto di protocole criptografiche",
+          "Soluzioni di privacy",
+          "Ottimizzazione scalabilità"
+        ],
+        "status": "attivo",
+        "team": "Attesa di conferma"
+      },
+      "numeron": {
+        "name": "Numero",
+        "focus": "Giochi",
+        "description": "I giocatori esterni sono stati invitati a fare il test di gioco. i flussi di gioco interni e di ricarica sono stati testati; i test di ricarica interni non rappresentano reddito.",
+        "contributions": [
+          "Lo sviluppo è iniziato nel maggio del 2026.",
+          "Condivide solo l'IP Numeron con un gioco hackathon diverso del 2025."
+        ],
+        "status": "I giocatori esterni invitati a fare il test",
+        "team": ""
+      }
+    },
+    "research": {
+      "badge": "Focus di ricerca",
+      "title": "Area di ricerca collaborativa",
+      "areas": {
+        "protocol": {
+          "title": "Protocollo di sviluppo",
+          "description": "Protocolli di blockchain core, meccanismi di consenso e miglioramenti linguistici di movimento",
+          "teams": [
+            "Il laboratorio Obelisk",
+            "Doppio"
+          ]
+        },
+        "infrastructure": {
+          "title": "Infrastruttura e scalazione",
+          "description": "Rete ad alto rendimento, comunicazione in tempo reale e soluzioni di scalabilità",
+          "teams": [
+            "Il laboratorio Obelisk",
+            "Il laboratorio di Cyferio"
+          ]
+        },
+        "crossChain": {
+          "title": "Tecnologia Cross-Chain",
+          "description": "Protocolli di interoperabilità, ponte universale e governance multi-chain",
+          "teams": [
+            "Doppio",
+            "Il laboratorio di Cyferio"
+          ]
+        },
+        "privacy": {
+          "title": "Privacy e sicurezza",
+          "description": "Prova di conoscenza zero, protocolli per la privacy e ricerca criptografica",
+          "teams": [
+            "Il laboratorio di Cyferio",
+            "Numeron OS – Introduzione storica; identità in attesa di conferma"
+          ]
+        }
+      },
+      "contributingLabs": "I laboratori di contributo:"
+    },
+    "collaboration": {
+      "title": "Il processo di sviluppo collaborativo",
+      "description": "Come coordinano i più laboratori per fornire implementazioni unificate di protocolli",
+      "phases": {
+        "research": {
+          "title": "Ricerca",
+          "description": "Ricerca e progettazione di protocolli collaborativi in tutte le squadre"
+        },
+        "development": {
+          "title": "Sviluppo",
+          "description": "Implementazione parallela con standard e interfacce condivise"
+        },
+        "testing": {
+          "title": "Testare",
+          "description": "Test e validazione di integrazione cross-team"
+        },
+        "deployment": {
+          "title": "Il servizio",
+          "description": "Coordinata e integrazione dell’ecosistema"
+        }
+      }
+    },
+    "cta": {
+      "title": "Unisciti all’innovazione",
+      "description": "Essere parte della costruzione del futuro di infrastrutture blockchain basate su Move",
+      "apply": "Applicazione per Labs",
+      "positions": "Visualizza posizioni aperte"
+    }
+  },
+  "contact": {
+    "hero": {
+      "badge": "contattati",
+      "title1": "entrare in",
+      "title2": "Toccare",
+      "subtitle": "Hai domande su Dubhe? vuoi collaborare con noi? vorremmo ascoltare da te."
+    },
+    "form": {
+      "title": "Inviaci un messaggio",
+      "validationError": "errore di validazione",
+      "sendError": "Non è stato possibile inviare un messaggio, per favore prova di nuovo.",
+      "networkError": "errore di rete. si prega di controllare la connessione e provare di nuovo.",
+      "sending": "Inviare...",
+      "submit": "Invia il messaggio",
+      "success": {
+        "title": "Il messaggio è stato inviato!",
+        "message": "Vi ritroveremo entro 24-48 ore.",
+        "sendAnother": "Invia un altro messaggio"
+      },
+      "fields": {
+        "name": {
+          "label": "Nome",
+          "placeholder": "Il tuo nome"
+        },
+        "email": {
+          "label": "e-mail",
+          "placeholder": "Il tuo@email.com"
+        },
+        "subject": {
+          "label": "soggetto",
+          "placeholder": "Selezionare un soggetto",
+          "options": {
+            "general": "Indagine generale",
+            "partnership": "Partenariato",
+            "investment": "Investimento indagine",
+            "grants": "Appello di Grant",
+            "foundationJobs": "Fondazione Jobs",
+            "technical": "Supporto tecnico",
+            "media": "Media e stampa"
+          }
+        },
+        "message": {
+          "label": "Messaggio",
+          "placeholder": "Raccontaci del tuo progetto, della tua ricerca o come possiamo aiutarti..."
+        }
+      }
+    },
+    "info": {
+      "title": "Informazioni di contatto",
+      "description": "Che tu sia un sviluppatore, investitore o solo curioso di Dubhe, siamo qui per aiutare.",
+      "email": {
+        "title": "e-mail"
+      },
+      "business": {
+        "title": "Business Inquisire"
+      },
+      "location": {
+        "title": "Località",
+        "content": "Globale e decentralizzato"
+      },
+      "responseTime": {
+        "title": "Tempo di risposta",
+        "content": "24 - 48 ore"
+      }
+    },
+    "quickLinks": {
+      "title": "Link rapidi",
+      "grant": "Richiesta di un Grant",
+      "incubation": "Partecipare al programma di incubazione",
+      "ambassador": "Diventare un ambasciatore",
+      "documentation": "Leggi la documentazione"
+    }
+  },
+  "events": {
+    "hero": {
+      "badge": "Calendario degli eventi",
+      "title": "Gli eventi avvicinarsi",
+      "subtitle": "Partecipa agli eventi ospitati da Dubai, alle conferenze del settore, ai meeting della comunità, ai workshop dei sviluppatori e altro ancora."
+    },
+    "filters": {
+      "search": {
+        "placeholder": "La ricerca"
+      },
+      "categories": {
+        "all": "Tutti",
+        "ama": "Ma",
+        "workshop": "Workshop",
+        "meetup": "Il meeting"
+      },
+      "sort": {
+        "date": "Tipo di: Data",
+        "name": "Tipo di: Nome",
+        "location": "Tipo di: Localizzazione"
+      }
+    },
+    "table": {
+      "headers": {
+        "date": "Date",
+        "name": "Nome",
+        "location": "Località",
+        "category": "Categoria"
+      },
+      "noEvents": "Non sono stati trovati eventi che corrispondano ai tuoi criteri."
+    },
+    "eventsList": {
+      "engineWorkshop": {
+        "name": "Workshop di sviluppo del motore Dubhe",
+        "location": "online",
+        "category": "Workshop",
+        "description": "Sfondi profondamente nell'architettura e nelle migliori pratiche di sviluppo del Dubhe Engine"
+      },
+      "moveAma": {
+        "name": "Move Ecosystem AMA con la Fondazione Dubhe",
+        "location": "online",
+        "category": "Ma",
+        "description": "Chiedici qualcosa sul protocollo di Dubhe, la mappa stradale e lo sviluppo dell'ecosistema"
+      },
+      "sfMeetup": {
+        "name": "Incontro di Dubhe - San Francisco",
+        "location": "San Francisco, CA",
+        "category": "Il meeting",
+        "description": "Rete con gli sviluppatori di Dubhe e i membri della comunità nella regione del Bay"
+      },
+      "zkWorkshop": {
+        "name": "Workshop di soluzioni per la privacy Zero-Knowledge",
+        "location": "online",
+        "category": "Workshop",
+        "description": "Scopri le prove di ZK e i protocolli di privacy nel sistema ecologico di Dubhe"
+      }
+    },
+    "community": {
+      "title": "Unisciti alla nostra comunità globale",
+      "description": "Connettiti con sviluppatori, appassionati e innovatori provenienti da tutto il mondo durante i nostri eventi",
+      "stats": {
+        "eventsThisYear": "Eventi di quest'anno",
+        "attendees": "Attendente",
+        "countries": "Paesi",
+        "speakers": "Parlano"
+      }
+    }
+  },
+  "moderators": {
+    "hero": {
+      "badge": "Programma moderatore",
+      "title1": "Comunità",
+      "title2": "moderatori",
+      "subtitle": "Aiuta a mantenere un ambiente sicuro, accogliente e produttivo per la nostra comunità globale. Unisciti alla nostra squadra di moderatori dedicati che garantiscono discussioni di qualità e supportano tutti i membri.",
+      "stats": {
+        "coverage": "copertura",
+        "activeModerators": "Moderatore attivo",
+        "membersProtected": "I membri protetti"
+      },
+      "cta1": "Applicare a moderato",
+      "cta2": "Le linee guida"
+    },
+    "responsibilitiesSection": {
+      "badge": "Le principali responsabilità",
+      "title": "Cosa fanno i moderatori"
+    },
+    "responsibilities": {
+      "communityModeration": {
+        "title": "Moderatore comunitario",
+        "description": "Mantenere discussioni sane, rispettare le linee guida della comunità e garantire un ambiente accogliente per tutti i membri"
+      },
+      "securitySafety": {
+        "title": "Sicurezza e sicurezza",
+        "description": "Identificare e prevenire spam, frodi e attività dannose per proteggere i membri della comunità"
+      },
+      "memberSupport": {
+        "title": "Supporto membro",
+        "description": "Aiutare i nuovi arrivati a iniziare, rispondere alle domande e guidare gli utenti verso le risorse appropriate"
+      },
+      "contentCuration": {
+        "title": "Curazione contenuto",
+        "description": "• Riesciamo a evidenziare il contenuto di qualità, organizzare le informazioni e mantenere la qualità delle discussioni comunitarie"
+      }
+    },
+    "moderatorsSection": {
+      "title": "Incontrare i nostri moderatori",
+      "description": "I nomi e i ruoli attuali sono in corso di verifica.",
+      "timezone": "Il tempo",
+      "platforms": "Piattaforme",
+      "languages": "Lingue"
+    },
+    "toolsSection": {
+      "title": "Strumenti di moderazione"
+    },
+    "tools": {
+      "discord": {
+        "features": [
+          "Messaggio di gestione",
+          "Utente timeout/ban",
+          "Il canale di controllo",
+          "Integrazione Bot"
+        ]
+      },
+      "telegram": {
+        "features": [
+          "Moderatore di gruppo",
+          "Spam filtraggio",
+          "Verifica utente",
+          "Risposte automatizzate"
+        ]
+      },
+      "forum": {
+        "features": [
+          "La gestione dei thread",
+          "Moderatore di contenuti",
+          "Classificazione utente",
+          "Rapporto di gestione"
+        ]
+      }
+    },
+    "requirementsSection": {
+      "title": "Requisiti",
+      "guidelinesTitle": "Le linee guida di moderazione"
+    },
+    "requirements": [
+      "Membro attivo per almeno 3 mesi",
+      "Conoscenza profonda dell'ecosistema di Dubhe e della tecnologia Move",
+      "Ottima comunicazione e capacità di risoluzione dei conflitti",
+      "Disponibile per le tasse di moderazione in diverse zone temporali",
+      "Precedente Moderatore preferito",
+      "L’impegno a prendere decisioni giuste e imparziali"
+    ],
+    "guidelines": {
+      "communication": {
+        "category": "Comunicazione",
+        "rules": [
+          "Trattate tutti i membri della comunità con rispetto e cordialità",
+          "Utilizzare un linguaggio chiaro e professionale in tutte le interazioni",
+          "De-escalare i conflitti e promuovere il dialogo costruttivo",
+          "Siate pazienti con i nuovi arrivati e fornite una guida utile"
+        ]
+      },
+      "enforcement": {
+        "category": "Esecuzione",
+        "rules": [
+          "Applicare le regole comunitarie in modo coerente e equo",
+          "Documenta tutte le azioni di moderazione con ragionamento chiaro",
+          "Scalare i problemi complessi a moderatori senior o amministratori",
+          "I processi di revisione e ricorso devono essere trasparenti"
+        ]
+      },
+      "privacySecurity": {
+        "category": "Privacy e sicurezza",
+        "rules": [
+          "Proteggere la privacy degli utenti e le informazioni personali",
+          "Non condividere mai strumenti di moderazione o credenziali",
+          "Rapporti immediatamente delle vulnerabilità di sicurezza",
+          "- mantenere la riservatezza delle discussioni interne"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Pronte a aiutare la nostra comunità?",
+      "description": "Unisciti al nostro team di moderazione e aiuti a creare un ambiente sicuro e accogliente per tutti",
+      "apply": "Applicare ora",
+      "guidelines": "Vedi le linee guida"
+    }
+  },
+  "engine": {
+    "hero": {
+      "badge": "Il motore dubbio",
+      "title1": "Doppio",
+      "title2": "Auto-Generazione",
+      "subtitle": "La piattaforma di sviluppo basata sul schema che genera contratti intelligenti, API e componenti UI automaticamente.",
+      "stats": {
+        "codeAutoGenerated": "Codice generato automaticamente",
+        "fasterDevelopment": "Sviluppo più veloce",
+        "moveEcosystem": "Ecosistema di movimento"
+      },
+      "cta1": "Inizio edificio",
+      "cta2": "Visualizza la documentazione"
+    },
+    "featuresSection": {
+      "badge": "Le caratteristiche fondamentali",
+      "title": "Costruire più velocemente, navigare più presto",
+      "description": "Dubhe Engine gestisce il sollevamento pesante in modo da poter concentrarsi sull’innovazione"
+    },
+    "features": {
+      "codeGeneration": {
+        "title": "Generare il codice",
+        "description": "Riduce drammaticamente il tempo di sviluppo con la generazione intelligente di codice che gestisce automaticamente la piattaforma, le strutture dei dati e i modelli comuni.",
+        "details": [
+          "Generazione di codice schema-driven",
+          "Creazione automatica di endpoint API",
+          "Intelligente contratto di scatola",
+          "Generazione di componenti"
+        ]
+      },
+      "schemaBased": {
+        "title": "Sviluppo basato sul programma",
+        "description": "Definisci le tue strutture dati una volta e lascia che Dubhe Engine genererà tutto il resto. I cambiamenti si diffondono automaticamente in tutta la tua applicazione.",
+        "details": [
+          "Una sola fonte di verità",
+          "Tipo di sicurezza automatica",
+          "Validazione in tempo reale",
+          "Compatibilità cross-platform"
+        ]
+      },
+      "realTimeToolchain": {
+        "title": "Trattamento in tempo reale DApp Toolchain",
+        "description": "Costruisci app completamente on-chain con capacità in tempo reale.Dalla situazione del gioco alle applicazioni finanziarie, tutto accade immediatamente.",
+        "details": [
+          "Finalità di transazione sub-seconda",
+          "Sincronizzazione dello stato in tempo reale",
+          "Architettura guidata da eventi",
+          "Ottimismo aggiornamento"
+        ]
+      },
+      "multiChain": {
+        "title": "Supporto multi-chain",
+        "description": "Sviluppare attraverso molte catene basate sul movimento senza cambiare il codice. Scrivere una volta, sfruttare ovunque.",
+        "details": [
+          "Integrazione di rete Sui",
+          "Compatibilità Aptos",
+          "Il supporto del movimento",
+          "Gestione statale cross-chain"
+        ]
+      }
+    },
+    "workflowSection": {
+      "badge": "Il flusso di lavoro dello sviluppo",
+      "title": "Da idea alla produzione in 4 semplici passaggi"
+    },
+    "workflow": {
+      "defineSchema": {
+        "title": "Definizione schema",
+        "description": "Crea i tuoi modelli di dati e la logica aziendale utilizzando il nostro linguaggio intuitivo di definizione del schema"
+      },
+      "generateCode": {
+        "title": "Generare il codice",
+        "description": "La piattaforma di sviluppo basata sul schema che genera contratti intelligenti, API e componenti UI automaticamente."
+      },
+      "customizeLogic": {
+        "title": "personalizzare la logica",
+        "description": "Definisci la tua logica di gioco o dApp utilizzando il sistema di schema intuitivo di Dubhe. Descrivi entità, componenti e sistemi in semplici file di configurazione."
+      },
+      "deployInstantly": {
+        "title": "Sviluppo immediato",
+        "description": "Implementazione a un clic su più catene di movimento con ottimizzazione automatica e monitoraggio"
+      }
+    },
+    "cta": {
+      "title": "Pronto a 10x la velocità di sviluppo?",
+      "description": "Unisciti agli sviluppatori per costruire il futuro delle applicazioni completamente on-chain",
+      "getStarted": "Inizia gratuitamente",
+      "scheduleDemo": "Il calendario demo"
+    }
+  },
+  "channel": {
+    "badge": "Il canale di Dubhe",
+    "hero": {
+      "title": "P2P in tempo reale",
+      "titleHighlight": "Interazione Layer",
+      "subtitle": "L’approccio multi-lavorato per il rendimento ottimale e la scalabilità",
+      "metrics": {
+        "latency": "Lassanza",
+        "users": "Utente concorrenziale",
+        "uptime": "Il tempo"
+      },
+      "cta1": "Unisciti alla rete",
+      "cta2": "Documenti tecnici"
+    },
+    "features": {
+      "badge": "Le caratteristiche fondamentali",
+      "title": "Infrastruttura in tempo reale",
+      "subtitle": "Per i moderni DApps",
+      "description": "Creato per applicazioni che richiedono risposta immediata e esperienze utente senza sguardo",
+      "items": {
+        "latency": {
+          "title": "P2P in tempo reale",
+          "description": "Interazioni P2P in tempo reale con la risposta a livello Web2. costruito per i giochi, il trading e le applicazioni sociali che richiedono feedback immediati.",
+          "details": [
+            "Comunicazione WebRTC",
+            "Algorithmi di routing ottimizzati",
+            "Distribuzione Edge Node",
+            "Sincronizzazione dello stato preditivo"
+          ]
+        },
+        "network": {
+          "title": "Rete P2P scalabile",
+          "description": "L’approccio multi-lavorato per il rendimento ottimale e la scalabilità",
+          "details": [
+            "Scoperta di dinamica",
+            "Il protocollo di bilanciamento",
+            "Topologia di rete",
+            "Infrastruttura auto-scalata"
+          ]
+        },
+        "security": {
+          "title": "Sicurezza per default",
+          "description": "La crittografia finita e la verifica criptografica assicurano che i vostri dati e le interazioni rimangano private e tamper-proof.",
+          "details": [
+            "Protocolli di crittografia E2E",
+            "Prova di zero conoscenza",
+            "Le firme cryptografiche",
+            "Verificazione decentralizzata"
+          ]
+        },
+        "experience": {
+          "title": "Web2 UX, Web3 Backend e altri siti",
+          "description": "L’esperienza utente familiare è alimentata da infrastrutture decentralizzate. gli utenti ricevono il meglio di entrambi i mondi senza compromessi.",
+          "details": [
+            "Integrazione senza sfiore di portafoglio",
+            "Transazioni senza gas",
+            "Supporto per Web App Progressive",
+            "Mobile Design di primo livello"
+          ]
+        }
+      }
+    },
+    "useCases": {
+      "badge": "Utilizzare Cassi",
+      "title": "Creato per applicazioni in tempo reale",
+      "items": {
+        "gaming": {
+          "title": "Giochi in tempo reale",
+          "description": "Giochi multiplayer con tempi di risposta istantanea",
+          "metrics": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "social": {
+          "title": "Piattaforme sociali",
+          "description": "Rete sociali decentralizzate con messaggi in tempo reale",
+          "metrics": [
+            "Messaggi immediati",
+            "Video Live chiamate",
+            "Gruppo Chat"
+          ]
+        },
+        "trading": {
+          "title": "Applicazioni di trading",
+          "description": "trading ad alta frequenza con feed di prezzo in tempo reale",
+          "metrics": [
+            "Dati in tempo reale",
+            "Aggiornamento del libro",
+            "Scopri il prezzo"
+          ]
+        }
+      }
+    },
+    "architecture": {
+      "title": "Architettura di rete",
+      "description": "L’approccio multi-lavorato per il rendimento ottimale e la scalabilità",
+      "layers": {
+        "application": {
+          "title": "Appplicazione Layer",
+          "description": "Il tuo DApp si connette attraverso semplici API"
+        },
+        "channel": {
+          "title": "Il canale di Layer",
+          "description": "Protocollo di comunicazione P2P in tempo reale"
+        },
+        "network": {
+          "title": "Struttura di rete",
+          "description": "Infrastruttura di nodo distribuito"
+        },
+        "blockchain": {
+          "title": "Il Blockchain Layer",
+          "description": "Sostituzione e verifica basata sul movimento"
+        }
+      }
+    },
+    "network": {
+      "title": "Rete P2P globale",
+      "description": "Dubhe connessione rete di constellazione nodi in tutto il mondo per la comunicazione ultra-basso latenza",
+      "status": {
+        "title": "Statuto di rete",
+        "online": "online",
+        "latency": ""
+      },
+      "nodes": {
+        "title": "Nodi attivi",
+        "connected": "7/7 connesso"
+      }
+    },
+    "cta": {
+      "title": "Pronto per i DApp in tempo reale?",
+      "subtitle": "Unisciti alla rete che fornisce la nuova generazione di applicazioni interattive",
+      "primary": "Connessione a rete",
+      "secondary": "Visualizza il Docs API"
+    }
+  },
+  "os": {
+    "badge": "Doppio di noi",
+    "hero": {
+      "title": "Crosso di catena",
+      "titleHighlight": "Ecosistema di movimento",
+      "subtitle": "Un ecossistema unificato che collega i blocchi basati su Move con la governance cross-chain, il ponte universale e la sicurezza condivisa in tutta la rete.",
+      "stats": {
+        "multiChain": {
+          "value": "Multi-Chain di",
+          "label": "Ecosistema di movimento"
+        },
+        "universal": {
+          "value": "Universale",
+          "label": "Economia Token"
+        },
+        "unified": {
+          "value": "Unificato",
+          "label": "Governance"
+        }
+      },
+      "cta": {
+        "primary": "Unisciti all'ecosistema",
+        "secondary": "imparare di più"
+      }
+    },
+    "features": {
+      "badge": "Le caratteristiche dell'ecosistema",
+      "title": "Un token, molteplici catene",
+      "subtitle": "Unione di esperienza",
+      "description": "Interagire senza sforzo in tutto l'ecosistema Move con una governance condivisa e un ponte universale",
+      "items": {
+        "token": {
+          "title": "Ecosistema Token",
+          "description": "Unificata economia token che fornisce il potere dell'intero ecosistema con funzionalità di governance, scommessa e utilità in tutte le catene collegate.",
+          "details": [
+            "La governance cross-chain",
+            "Lo scommesso di ricompense e rendimenti",
+            "Pagamenti di transazioni",
+            "Programmi di incentivi per sviluppatori"
+          ]
+        },
+        "bridging": {
+          "title": "Il Bridging Universale",
+          "description": "Trasferimenti di attività senza fila tra catene basate su Mov con finalità immediata e tasse minime.",
+          "details": [
+            "Sui ↔ Aptos ponte",
+            "Il supporto del movimento",
+            "Croschene Atomica di Croschene",
+            "Gestione della piscina di liquido"
+          ]
+        },
+        "governance": {
+          "title": "Governance decentralizzata",
+          "description": "La decisione comunitaria per le aggiornamenti dei protocolli, la gestione del tesoro e lo sviluppo dell’ecosistema.",
+          "details": [
+            "Il sistema di presentazione proposto",
+            "meccanismi di voto pesanti",
+            "allocazione del fondo di tesoro",
+            "Aggiornamento dei parametri di protocollo"
+          ]
+        },
+        "security": {
+          "title": "Il modello di sicurezza unificato",
+          "description": "Un quadro di sicurezza condiviso che fornisce protezione in tutte le catene e applicazioni connesse.",
+          "details": [
+            "Validazione Cross-chain",
+            "meccanismi di sbloccamento",
+            "Sistemi di prova fraudolento",
+            "Protocollo di risposta di emergenza"
+          ]
+        }
+      }
+    },
+    "chains": {
+      "badge": "Rete supportate",
+      "title": "Multi-Chain Move ecosistema",
+      "items": {
+        "sui": {
+          "name": "Rete di Sui",
+          "status": "Viva",
+          "features": [
+            "Alta percentuale",
+            "Modello di oggetto-centrico",
+            "Il linguaggio di movimento"
+          ]
+        },
+        "aptos": {
+          "name": "Aptos",
+          "status": "Viva",
+          "features": [
+            "Esecuzione parallela",
+            "Move il VM",
+            "Contratti intelligenti sicuri"
+          ]
+        },
+        "movement": {
+          "name": "Il movimento",
+          "status": "integrazione",
+          "features": [
+            "Compatibilità EVM",
+            "Move il runtime",
+            "Architettura Modulare"
+          ]
+        },
+        "future": {
+          "name": "Le catene future",
+          "status": "Pianificato",
+          "features": [
+            "Comunità guidata",
+            "Movimento basato",
+            "L’espansione dell’ecosistema"
+          ]
+        }
+      }
+    },
+    "cta": {
+      "title": "Unisciti all'ecosistema di movimento",
+      "subtitle": "Essere parte dell'ecosistema cross-chain Move",
+      "primary": "Unisciti all'ecosistema",
+      "secondary": "Il portale di governance"
+    }
+  },
+  "proposal": {
+    "badge": "Il nuovo OpenGov",
+    "hero": {
+      "title": "Formare il futuro",
+      "titleHighlight": "insieme",
+      "subtitle": "Inviare proposte tramite DubheOS per richiedere finanziamenti del tesoro, aggiornare il tempo di lavoro o partecipare alla governance utilizzando il quadro OpenGov di Polkadot con voto di condanna.",
+      "cta": {
+        "primary": "Il dubbio",
+        "secondary": "Visualizza tutti i referendum"
+      }
+    },
+    "types": {
+      "badge": "Le categorie proposte",
+      "title": "Tipi di proposte di governance",
+      "exampleLabel": "Proposte di esempio",
+      "treasury": {
+        "title": "Spese del tesoro",
+        "description": "Richiesta di finanziamento da parte del Tesoro di Dubhe per progetti e iniziative di sviluppo",
+        "examples": [
+          "Sviluppo di sovvenzioni",
+          "Finanziamento infrastrutturale",
+          "Progetti di ricerca"
+        ]
+      },
+      "governance": {
+        "title": "Cambiamenti di governance",
+        "description": "Modifiche ai meccanismi di voto, alla gestione del tesoro e ai parametri di governance",
+        "examples": [
+          "I limiti di voto",
+          "Parametri del referendum",
+          "Configurazione di traccia"
+        ]
+      },
+      "runtime": {
+        "title": "aggiornamento Runtime",
+        "description": "Modifica del protocollo e delle modifiche del tempo di funzionamento che richiedono approvazione della governance",
+        "examples": [
+          "Pallone aggiornamento",
+          "Ottimizzazione del Runtime",
+          "Nuove caratteristiche"
+        ]
+      },
+      "emergency": {
+        "title": "azioni di emergenza",
+        "description": "Proposte tempestive per i problemi di sicurezza e risoluzioni dei protocolli critici",
+        "examples": [
+          "Patch di sicurezza",
+          "Aggiornamento di emergenza",
+          "Risoluzione dei bug critici"
+        ]
+      }
+    },
+    "active": {
+      "title": "Il referendum attivo",
+      "subtitle": "Il referendum in diversi settori di governo con il voto di conviczione"
+    },
+    "process": {
+      "title": "Il processo di governance",
+      "subtitle": "Processo passo dopo passo per creare e votare sugli appalti di governance"
+    },
+    "requirements": {
+      "title": "I requisiti proposti"
+    },
+    "cta": {
+      "title": "Pronte a partecipare?",
+      "subtitle": "Unisciti al processo di governance e aiuti a formare il futuro di Dubhe",
+      "primary": "Accesso a Dubheos",
+      "secondary": "Guida di OpenGov"
+    }
+  },
+  "privacy": {
+    "badge": "Politica sulla privacy",
+    "hero": {
+      "title": "La tua privacy",
+      "titleHighlight": "I problemi",
+      "subtitle": "Scopri come Dubhe Foundation protegge la tua privacy e gesti i tuoi dati con trasparenza e sicurezza.",
+      "lastUpdated": "Ultimo aggiornamento: gennaio 2025"
+    },
+    "introduction": {
+      "title": "Introduzione",
+      "content": "A Dubhe Foundation, siamo impegnati a proteggere la tua privacy e a garantire la sicurezza delle tue informazioni personali.Questa politica sulla privacy spiega come raccogliamo, usiamo, divulghiamo e proteggiamo le tue informazioni quando usi la nostra piattaforma, servizi e applicazioni correlate all'ecosistema blockchain di Dubhe."
+    },
+    "sections": {
+      "collection": {
+        "title": "Informazioni che raccogliamo",
+        "items": [
+          "Informazioni personali che fornisci quando usi i nostri servizi",
+          "Informazioni tecniche sul dispositivo e la connessione di rete",
+          "Utilizzare i dati e le analisi per migliorare la nostra piattaforma",
+          "Indirizzi di portafoglio e dati blockchain transazioni"
+        ]
+      },
+      "usage": {
+        "title": "Come utilizziamo le informazioni",
+        "items": [
+          "Per fornire e migliorare la nostra piattaforma di sviluppo blockchain",
+          "Per elaborare le domande di concessione e i programmi di incubazione",
+          "Per comunicare su aggiornamenti, eventi e opportunità",
+          "Per garantire la sicurezza della piattaforma e prevenire le frodi"
+        ]
+      },
+      "protection": {
+        "title": "Protezione dei dati",
+        "items": [
+          "Implementazione di misure di sicurezza standard per l'industria",
+          "Tutti i dati sensibili sono crittografati in transito e in riposo",
+          "Non memorizziamo mai chiavi private o informazioni sensibili sul portfolio",
+          "Auditi di sicurezza e revisioni di conformità regolari"
+        ]
+      },
+      "sharing": {
+        "title": "condivisione dati",
+        "items": [
+          "Non vendere informazioni personali a terzi",
+          "Condivisione limitata con i fornitori di servizi in base a strettamente contratti",
+          "I dati blockchain pubblici sono inerentemente trasparenti",
+          "Potremmo condividere i dati per soddisfare i requisiti legali"
+        ]
+      }
+    },
+    "rights": {
+      "title": "I tuoi diritti di privacy",
+      "access": {
+        "title": "Accesso e controllo",
+        "items": [
+          "Richiesta di accesso ai tuoi dati personali",
+          "Informazioni inesatte corrette",
+          "Rimuovere il tuo account e i tuoi dati",
+          "Esportare i tuoi dati"
+        ]
+      },
+      "communication": {
+        "title": "Comunicazione",
+        "items": [
+          "Rimuovere le comunicazioni di marketing",
+          "Scegli le preferenze di notifica",
+          "Controllo cookie Impostazioni",
+          "Richiesta di limitazioni del trattamento dei dati"
+        ]
+      }
+    },
+    "contact": {
+      "title": "Domande sulla privacy?",
+      "description": "Se avete domande riguardo questa Privacy Policy o le nostre pratiche di dati, contattateci."
+    }
+  },
+  "terms": {
+    "badge": "Termini di servizio",
+    "hero": {
+      "title": "Termini di",
+      "titleHighlight": "Servizio",
+      "subtitle": "Questi termini regolano il vostro utilizzo dei servizi di Dubhe, delle piattaforme e dell'infrastruttura blockchain.",
+      "lastUpdated": "Ultimo aggiornamento: gennaio 2025"
+    },
+    "introduction": {
+      "title": "Accordo di revisione",
+      "content1": "Questi Termini di servizio (\"Termi\") costituiscono un accordo legalmente vincolante tra voi e la Fondazione Dubhe (\"noi\", \"noi\" o \"noi\") in merito all'uso della nostra piattaforma blockchain, strumenti di sviluppo e servizi correlati.",
+      "content2": "Utilizzando i nostri servizi, riconosci che hai letto, capito e accetti di essere vincolato da questi Termini e dalla nostra Politica sulla privacy.Se stai utilizzando i nostri servizi a nome di un'organizzazione, ti rappresenta che hai l'autorità di legare tale organizzazione a questi Termini."
+    },
+    "sections": {
+      "acceptance": {
+        "title": "Accettazione dei termini",
+        "items": [
+          "Con l'accesso o l'utilizzo dei servizi di Dubhe, acconsenti a essere vincolati da questi Termini",
+          "Se non accetti alcuna parte di questi termini, potresti non accedere ai nostri servizi",
+          "Possiamo aggiornare questi termini di volta in volta senza preavviso",
+          "Il tuo utilizzo continuo costituisce l'accettazione di termini riveduti"
+        ]
+      },
+      "usage": {
+        "title": "Utilizzo dei servizi",
+        "items": [
+          "Devi avere almeno 18 anni per utilizzare i nostri servizi.",
+          "Siete responsabili per la sicurezza del vostro account",
+          "Non è possibile utilizzare i nostri servizi per scopi illegali o non autorizzati.",
+          "Si riserva il diritto di porre fine ai conti che violano i presenti Termini."
+        ]
+      },
+      "intellectual": {
+        "title": "Proprietà intellettuale",
+        "items": [
+          "Dubhe Foundation si riserva tutti i diritti alla nostra tecnologia proprietaria",
+          "I componenti open source sono regolati dalle loro rispettive licenze",
+          "Rimanete in possesso dei contenuti che create utilizzando la nostra piattaforma",
+          "Lei ci concede la licenza di utilizzare il suo contenuto per fornire i nostri servizi"
+        ]
+      },
+      "disclaimers": {
+        "title": "Disclaimer e limitazioni",
+        "items": [
+          "I nostri servizi sono forniti \"come è\" senza garanzie di qualsiasi tipo",
+          "Non siamo responsabili per danni indiretti, incidenti o conseguenti.",
+          "Le transazioni blockchain sono irreversibili e non possiamo reversarle",
+          "Riconosci la natura sperimentale della tecnologia blockchain"
+        ]
+      }
+    },
+    "blockchain": {
+      "title": "Termini specifici Blockchain",
+      "participation": {
+        "title": "Partecipazione di rete",
+        "items": [
+          "Le transazioni sono registrate su blockchain pubbliche",
+          "Le tasse di rete si applicano alle operazioni blockchain",
+          "I contratti intelligenti sono immutabili una volta implementati",
+          "Sei responsabile dell'accuratezza della transazione"
+        ]
+      },
+      "risks": {
+        "title": "Riconoscimento del rischio",
+        "items": [
+          "La tecnologia blockchain è sperimentale",
+          "I valori di token possono essere altamente volatili",
+          "I contratti intelligenti possono contenere bug",
+          "La congestione della rete può influenzare le prestazioni"
+        ]
+      }
+    },
+    "governance": {
+      "title": "Leggi e controversie di governo",
+      "law": "I presenti Termini sono interpretati e regolati in conformità con le leggi della giurisdizione in cui è stabilita la Fondazione Dubhe, senza pregiudizio delle sue disposizioni di legge in conflitto.",
+      "disputes": "Qualsiasi controversia che si verifichi in base ai presenti Termini o l'utilizzo dei nostri servizi sarà risolto mediante arbitrato vincolante, conformemente alle norme internazionali di arbitrato.",
+      "modifications": "Ci riserviamo il diritto di modificare i presenti Termini in qualsiasi momento.L'uso continuo dei nostri servizi dopo i cambiamenti costituisce l'accettazione dei Termini modificati."
+    },
+    "contact": {
+      "title": "Domande su termini?",
+      "description": "Se avete domande su questi Termini di servizio, contattate il nostro team legale."
+    }
+  },
+  "papers": {
+    "hero": {
+      "badge": "Documentazione tecnica",
+      "title": "I documenti tecnici",
+      "subtitle": "Scopri le dettagli di architettura tecnica e di implementazione di Dubhe attraverso la nostra documentazione completa."
+    },
+    "whitepaper": {
+      "title": "Il White Paper",
+      "description": "Un'intera panoramica tecnica dell'architettura di Dubhe, dei meccanismi di consenso e del design degli ecosistemi.",
+      "downloadLabel": "Scarica il Whitepaper"
+    },
+    "lightpaper": {
+      "title": "Il foglio",
+      "description": "Una breve panoramica delle caratteristiche chiave di Dubhe, dei casi di utilizzo e delle innovazioni tecniche.",
+      "downloadLabel": "Scarica il Lightpaper"
+    },
+    "onepager": {
+      "title": "Il OnePager",
+      "description": "Il sintesi esecutivo sottolinea la proposta di valore chiave di Dubhe e i vantaggi chiave.",
+      "downloadLabel": "Scarica il OnePager"
+    },
+    "openInNewTab": "Aprire in nuova tab"
+  },
+  "mediaKit": {
+    "hero": {
+      "badge": "Risorse di Brand",
+      "title1": "Doppio",
+      "title2": "Kit di Media",
+      "subtitle": "Scarica i nostri beni, le linee guida e le risorse per le partnership, la copertura dei media e il contenuto della comunità.",
+      "downloadPack": "Scarica il brand pack"
+    },
+    "logo": {
+      "title": "Logo e marchio di attività",
+      "subtitle": "Il nostro logo rappresenta l'innovazione e la affidabilità della piattaforma blockchain di Dubhe. Utilizzare questi beni per mantenere la consistenza del marchio.",
+      "availableFormats": "Formati disponibili",
+      "download": "Scarica",
+      "dos": {
+        "title": "Le linee guida di utilizzo del logo",
+        "item1": "Utilizzare file logo originali senza modifiche",
+        "item2": "Mantenere lo spazio chiaro intorno al logo",
+        "item3": "Utilizzo su background di alto contrasto",
+        "item4": "Assicurare la corretta scala e le proporzioni"
+      },
+      "donts": {
+        "title": "Logo Restrizioni di utilizzo",
+        "hide": "nascondere le restrizioni",
+        "show": "Mostra restrizioni",
+        "item1": "Non estendere, distorcere o modificare il logo",
+        "item2": "Non utilizzare versioni a bassa risoluzione o pixelate",
+        "item3": "Non mettere su sfondo occupato o a basso contrasto",
+        "item4": "Non ristrutturare il logo con fonti diverse"
+      }
+    },
+    "clearspace": {
+      "title": "Le linee guida spaziali chiare",
+      "subtitle": "Mantenere un'area appropriata intorno al logo Dubhe per garantire l'impatto visivo e il riconoscimento della marca.",
+      "minimum": "Spazio minimo chiaro",
+      "description": "Il logo di Dubhe dovrebbe essere sempre circondato da spazio chiaro per mantenere la sua integrità visiva e l'impatto.Questo spazio chiaro si basa sull'altezza della lettera 'D' nel logo.",
+      "specifications": "Specifiche tecniche",
+      "spec1": "Spazio chiaro minimo: 1x altezza del logo su tutti i lati",
+      "spec2": "Per uso digitale: altezza minima di 32px raccomandata",
+      "spec3": "Per l'uso di stampa: minimo 0,5 pollici di altezza raccomandato"
+    },
+    "symbol": {
+      "title": "Il simbolo e il marchio",
+      "subtitle": "Il simbolo Dubhe può essere utilizzato indipendentemente quando il logo completo non è adatto o lo spazio è limitato.",
+      "meaning": {
+        "title": "Significato simbolico",
+        "description": "Il simbolo di Dubhe rappresenta la costellazione che guida la navigazione, simboleggiando il nostro ruolo nella guida degli sviluppatori attraverso l'ecosistema blockchain con strumenti affidabili e innovativi."
+      },
+      "usage": {
+        "standalone": "Utilizzo standard",
+        "standaloneDesc": "Utilizzo quando lo spazio è limitato o il riconoscimento del marchio è stabilito",
+        "app": "App Icon",
+        "appDesc": "Perfetto per app mobili, faviconi e applicazioni a piccoli formati"
+      }
+    },
+    "partnership": {
+      "title": "Le linee guida di partenariato",
+      "subtitle": "Le linee guida per i materiali di co-branding e di partnership per garantire una presentazione consistente della marca.",
+      "cobranding": "Un esempio di Co-branding",
+      "partnerLogo": "Il logo partner",
+      "spacing": {
+        "title": "Regole di logo spacing",
+        "rule1": "Mantenere uguale peso visivo tra i loghi",
+        "rule2": "Utilizzare la linea separatore o spazio bianco adeguato",
+        "rule3": "Align logos sulla stessa base"
+      },
+      "approval": {
+        "title": "Approvazione di partenariato",
+        "description": "Tutti i materiali di partenariato e co-branding richiedono l'approvazione del team di Dubhe prima della pubblicazione.",
+        "contact": "Contatto per approvazione"
+      }
+    },
+    "colors": {
+      "title": "Colore Palette",
+      "subtitle": "Il nostro sistema di colori crea un'esperienza di marca coesiva e accessibile in tutti i punti di tocco.",
+      "base": {
+        "title": "Colori di base"
+      },
+      "primary": {
+        "title": "I colori di marca primaria"
+      }
+    },
+    "typography": {
+      "title": "Tipografia",
+      "subtitle": "Il nostro sistema di tipografia assicura una comunicazione costante e leggibile in tutti i materiali della marca.",
+      "primary": {
+        "title": "Tipologia primaria",
+        "description": "Geist Sans è il nostro tipo principale per tutte le comunicazioni di marca"
+      },
+      "mono": {
+        "title": "Il tipo di monospacia",
+        "description": "Geist Mono è utilizzato per codice, documentazione tecnica e contenuti di sviluppatore"
+      },
+      "scale": {
+        "title": "Scala tipografica"
+      }
+    },
+    "download": {
+      "title": "Scarica le risorse",
+      "subtitle": "Accedi a tutti i beni, le linee guida e le risorse di marca in un pacchetto conveniente.",
+      "pack": {
+        "title": "Completo pacchetto di marca",
+        "description": "Include loghi, palette di colori, linee guida tipografiche e esempi di utilizzo in più formati.",
+        "button": "Scarica il brand pack"
+      },
+      "contact": {
+        "description": "Hai bisogno di beni personalizzati o hai domande?",
+        "button": "Contatta il nostro team"
+      }
+    }
+  },
+  "organizations": {
+    "section": {
+      "badge": "Le nostre organizzazioni",
+      "title": "Costruire il futuro insieme",
+      "subtitle": "Quattro organizzazioni specializzate che lavorano in armonia per promuovere l’ecosistema Move"
+    },
+    "dubheos": {
+      "name": "Doppio",
+      "tagline": "Comunità decentralizzata globale",
+      "description": "Contribuire alla catena di strumenti e all'infrastruttura dell'ecosistema Move Blockchain",
+      "focus": "Comunità e sviluppo ecosistema",
+      "contributions": [
+        "Il quadro di governance comunitaria",
+        "Sviluppo di toolchain ecosistema",
+        "Coordinamento dei risorse di sviluppatore",
+        "Standard di protocollo cross-chain"
+      ]
+    },
+    "obelisk": {
+      "name": "Il laboratorio Obelisk",
+      "tagline": "Sviluppo del protocollo core",
+      "description": "Leader sviluppo di motori, canali e protocolli OS per l'ecosistema Dubhe",
+      "focus": "Ingegneria Protocollo",
+      "contributions": [
+        "Sviluppo del motore dubhe",
+        "Progetto di canale",
+        "Il protocollo architettonico",
+        "Sistemi di infrastruttura core"
+      ]
+    },
+    "cyferio": {
+      "name": "Il laboratorio di Cyferio",
+      "tagline": "Cripta e Rollups",
+      "description": "Specializzata nella ricerca criptografica e componenti tecnologici per la sicurezza migliorata",
+      "focus": "Crypto e Privacy",
+      "contributions": [
+        "Sistemi di prova zero-conoscenza",
+        "Componenti tecnologici Rollup",
+        "Progetto di protocole criptografiche",
+        "Soluzioni di privacy"
+      ]
+    },
+    "numeron": {
+      "name": "Numero di",
+      "tagline": "Giochi e integrazione",
+      "description": "Creare applicazioni di gioco e fornire soluzioni di integrazione tecnica per l'intrattenimento",
+      "focus": "Applicazioni di gioco",
+      "contributions": [
+        "Gioco motore integrazione",
+        "Sviluppo della piattaforma di intrattenimento",
+        "Ottimizzazione dell’esperienza utente",
+        "Servizi di integrazione tecnica"
+      ]
+    },
+    "status": {
+      "active": "attivo",
+      "development": "In sviluppo",
+      "research": "Fase di ricerca"
+    },
+    "labels": {
+      "focus": "Area di focalizzazione",
+      "contributions": "Le principali contribuzioni",
+      "status": "Statuto",
+      "website": "Visita del sito"
+    }
+  },
+  "wallet": {
+    "meta": {
+      "title": "Dubhe Wallet - Portfolio di produzione per Move Apps",
+      "name": "Il doppio portafoglio",
+      "description": "Dubhe Wallet è costruito per le complesse applicazioni Move, i flussi di lavoro sensibili ai permissioni e l'esecuzione onchain ad alta valore.",
+      "featureList": [
+        "Revisione e revoca dell'autorizzazione",
+        "Controllo del rischio di transazioni ad alto valore",
+        "Supporto del flusso di lavoro di esecuzione-assicurazione",
+        "La pulizia della sessione e il controllo operativo"
+      ]
+    },
+    "hero": {
+      "badge": "Cappuccetto / Cappuccetto",
+      "title": "Una borsa di produzione per le applicazioni Move e l'esecuzione ad alta qualità",
+      "description": "Dubhe Wallet non è strutturato come una portata di consumo ampia. è progettato per applicazioni Move complesse, flussi sensibili ai permissioni e percorsi di esecuzione dove rischi, recupero e controllo operativo materia.",
+      "primaryCta": "Inizia il",
+      "secondaryCta": "Segui il progresso del prodotto",
+      "positioningEyebrow": "Posizionamento",
+      "positioningTitle": "Altri ottimizzano per l'onboarding, il trading o la distribuzione.",
+      "positioningDescription": "Dubhe Wallet ottimizza per l’esecuzione, il controllo e la preparazione della produzione.",
+      "differentiators": [
+        {
+          "title": "Le autorizzazioni di controllo, non solo le firme",
+          "description": "Dubhe Wallet è costruito intorno alla revisione dell'autorizzazione, alla gestione delle capacità di rischio, alla pulizia della sessione e all'esecuzione della minaccia."
+        },
+        {
+          "title": "Supporto multi-step onchain flussi di lavoro",
+          "description": "Inviare, scambiare, ponte e flussi di ordine sono trattati come percorsi di esecuzione recuperabili invece di un'off di cassa."
+        },
+        {
+          "title": "Operare oltre una cassa personale",
+          "description": "Il gas sponsorizzato, la firma supportata dal hardware, la politica di approvazione istituzionale e i tentativi di recupero spingono il prodotto verso i casi di uso della squadra e del tesoro."
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "Perché questa borsa esiste",
+      "title": "Il vero gap non è l'accesso alla cassa; è esecuzione della produzione.",
+      "description": "Molti portafogli già risolvono l'incontro, la visualizzazione di beni e il collegamento generico dApp. Dubhe Wallet si rivolge a ciò che succede dopo: flussi di lavoro multi-step, permissioni a lungo termine, sessioni sensibili e stati di esecuzione parziale che richiedono ripresa piuttosto che suggerimenti."
+    },
+    "capabilities": {
+      "groups": [
+        {
+          "eyebrow": "Rischi e autorizzazioni",
+          "title": "Superficie di controllo",
+          "items": [
+            "Centro di autorizzazione per la revisione e la revoca delle capacità rischiose",
+            "Guardia di rischio per transazioni ad alto valore o esecuzione sospetta",
+            "La politica di minaccia e di phishing controlla i flussi di approvazione sensibili"
+          ]
+        },
+        {
+          "eyebrow": "Supporto flusso complesso",
+          "title": "Superficie esecuzione",
+          "items": [
+            "Il ponte, gli ordini avanzati e la riconciliazione dell’attività",
+            "Notifiche di esecuzione e visibilità del tempo di funzionamento",
+            "Preferenza del gas sponsorizzato e gestione del fallback"
+          ]
+        },
+        {
+          "eyebrow": "Sicurezza e recupero",
+          "title": "Operazioni di superficie",
+          "items": [
+            "Hardware / OWS patch di firma",
+            "Sessione Manager per la pulizia e il controllo del tempo di lavoro",
+            "I corsi di recupero per la recupera passeggiata, mnemonica e basata sulla chiave"
+          ]
+        }
+      ]
+    },
+    "audience": {
+      "eyebrow": "Costruito per",
+      "title": "Non un mercato di portafoglio",
+      "description": "Il pubblico giusto è più stretto e più prezioso: le applicazioni e gli operatori che hanno bisogno di fiducia in esecuzione, controllo più chiaro e sicurezza operativa.",
+      "cards": [
+        {
+          "title": "Move app",
+          "description": "Applicazioni con complessi stati, permissioni persistenti e percorsi di esecuzione che richiedono più di un modale di portafoglio di base."
+        },
+        {
+          "title": "Utente di potenza",
+          "description": "Operatori che si preoccupano di recuperabilità, valutazione transazioni ad alto valore e esecuzione affidabile attraverso scambi, ponti e permissioni."
+        },
+        {
+          "title": "Le squadre e il tesoro",
+          "description": "Gruppi che hanno bisogno di una politica di approvazione, controllo supportato dal hardware, esecuzione sponsorizzata e maggiore sicurezza operativa."
+        }
+      ]
+    },
+    "security": {
+      "eyebrow": "Sicurezza e controllo",
+      "title": "La Wallet UX è solo una parte del prodotto",
+      "description": "Dubhe Wallet dovrebbe eventualmente presentare un piatto di controllo più stretto per flussi sensibili: revisione delle autorizzazioni, visibilità esecuzione, pulizia sessione, firma supportata da hardware e disponibilità di recupero.",
+      "cards": [
+        {
+          "title": "Hardware e recupero",
+          "description": "I test di firma OWS / hardware e recupero dovrebbero essere visibili promesse di prodotto, non impostazioni sepolte."
+        },
+        {
+          "title": "Stato di esecuzione",
+          "description": "Il tracciamento del ponte, lo stato di ordine, la riconciliazione dell'attività e l'istoria di esecuzione sono i principali UX per i flussi di lavoro non triviali."
+        },
+        {
+          "title": "Visibilità operativa",
+          "description": "Le notifiche e i controlli del tempo di esecuzione fanno riferimento quando il portafoglio viene utilizzato come superficie di esecuzione, non solo una superficie di identità."
+        },
+        {
+          "title": "Il team controlli",
+          "description": "La politica di approvazione istituzionale e l'esecuzione sponsorizzata sono come il prodotto inizia a spostare il territorio del portafoglio puro dei consumatori."
+        }
+      ]
+    },
+    "platform": {
+      "eyebrow": "Lo stato della piattaforma",
+      "title": "Una pagina del prodotto reale dovrebbe rendere esplicita lo stato di rilascio",
+      "description": "Questa è la sezione che può più tardi assorbire app store tag, link di estensione e note di rilascio. per ora, dovrebbe dire ai visitatori cosa è attivo e cosa è ancora in fase.",
+      "cards": [
+        {
+          "title": "Sito web Surface",
+          "status": "attivo",
+          "detail": "La superficie del prodotto attivo attuale e il posto giusto per spiegare la borsa oggi."
+        },
+        {
+          "title": "Mobile / estensione",
+          "status": "Il rullo di fase",
+          "detail": "Le superfici di prodotto pianificate che dovrebbero essere introdotte qui come stato di rilascio diventa pubbliche."
+        },
+        {
+          "title": "Distribuzione",
+          "status": "Preparazione",
+          "detail": "Utilizzare questa pagina come la canonica pre-launch pagina del prodotto prima che il store di app e il download pubblico CTA sono finiti."
+        }
+      ],
+      "callout": {
+        "title": "Quando aggiungere app store CTAs",
+        "description": "Aggiungi tag download diretto solo quando lo stato di rilascio, supporto superficiale e canali di supporto sono abbastanza stabili per essere pubblici."
+      }
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Mantenere la storia del prodotto crisp",
+      "description": "Questo è dove la pagina di atterraggio dovrebbe risolvere la confusione tra Dubhe Wallet, Dubhe Engine e il più ampio stack Dubhe.",
+      "items": [
+        {
+          "question": "Il portafoglio Dubhe è un portafoglio Sui di scopo generale?",
+          "answer": "La posizione è più stretta e più deliberata: una portafoglia di produzione per le applicazioni Move, flussi di lavoro sensibili alle permissioni e esecuzione onchain ad alto valore."
+        },
+        {
+          "question": "Chi dovrebbe valutarlo prima?",
+          "answer": "Le squadre costruiscono complesse applicazioni Move, gli operatori gestiscono flussi di esecuzione non triviali e ambienti simili al tesoro dove il controllo e la ripresa della materia."
+        },
+        {
+          "question": "Cosa lo fa diverso da un portafoglio di primo piano?",
+          "answer": "La maggior parte delle carte da portata di primo piano ottimizzano per la rapida configurazione e il pulito uso quotidiano. Dubhe Wallet è ottimizzato per il controllo, la fiducia nell'esecuzione e la disponibilità operativa."
+        },
+        {
+          "question": "Questa pagina dovrebbe già includere i link app store?",
+          "answer": "Prima di questo, dovrebbe spiegare chiaramente il prodotto, gli utenti intesi e le capacità orientate all'esecuzione."
+        }
+      ]
+    },
+    "finalCta": {
+      "eyebrow": "Il prossimo passo",
+      "title": "Utilizzare questo come la pagina di portafoglio dedicata all'interno",
+      "description": "La prossima iterazione dovrebbe aggiungere screenshots di rilascio, superfici supportate e link di distribuzione reali. La parte importante è già in posto: il portafoglio ora ha una casa narrativa appropriata invece di essere sepolto dietro un link del sito generico.",
+      "primaryCta": "Inizia a utilizzare il portfolio di dubhe",
+      "secondaryCta": "Visualizza GitHub"
+    }
+  },
+  "contentReview": {
+    "pending": "Attesa di conferma",
+    "people": "I nomi e i ruoli attuali sono in corso di verifica.",
+    "rules": "Regole di pagina storica; la validità attuale si aspetta conferma. Questi non sono confermati offerte di finanziamento o registri di pagamento.",
+    "demo": "Esempio di interfaccia: bilanci, date e indirizzi sono dati di campione, non un conto verificato o un registro di pagamento.",
+    "metrics": "I dati sono rimasti in attesa di fonti verificabili.",
+    "currentLabel": "Il presente stato",
+    "startedLabel": "Inizia lo sviluppo"
+  }
+}
