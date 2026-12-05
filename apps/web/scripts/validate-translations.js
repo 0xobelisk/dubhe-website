@@ -1,121 +1,41 @@
-#!/usr/bin/env node
-/* eslint-env node */
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { routing } from '../i18n/routing.ts';
 
-/**
- * Translation validation script for Weblate integration
- * Ensures all language files have identical JSON structure
- */
+const directory = join(import.meta.dirname, '../messages');
+const catalogFiles = new Set(readdirSync(directory).filter(file => file.endsWith('.json')));
+const read = (file) => JSON.parse(readFileSync(join(directory, file), 'utf8'));
+const leaves = (value, prefix = []) => value && typeof value === 'object'
+  ? Object.entries(value).flatMap(([key, child]) => leaves(child, [...prefix, key]))
+  : [[prefix.join('.'), value]];
+const argumentsIn = (message) => [...new Set(Array.from(
+  message.matchAll(/\{\s*([A-Za-z_][A-Za-z0-9_]*)(?=\s*[,}])/g), (match) => match[1],
+))].sort().join(', ');
 
-import { readFileSync, readdirSync } from 'fs';
-import { join } from 'path';
-
-
-const MESSAGES_DIR = join(import.meta.dirname, '../messages');
-const TEMPLATE_FILE = 'en.json';
-
-function getAllKeys(obj, prefix = '') {
-  let keys = [];
-  for (const [key, value] of Object.entries(obj)) {
-    const fullKey = prefix ? `${prefix}.${key}` : key;
-    keys.push(fullKey);
-    if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
-      keys.push(...getAllKeys(value, fullKey));
-    }
+const reference = new Map(leaves(read('en.json')));
+const findings = [];
+for (const locale of routing.locales) {
+  const file = locale + '.json';
+  if (!catalogFiles.delete(file)) {
+    findings.push('Missing catalog ' + file);
+    continue;
   }
-  return keys.sort();
-}
-
-function validateTranslations() {
-  try {
-    // Read template file (English)
-    const templatePath = join(MESSAGES_DIR, TEMPLATE_FILE);
-    const templateContent = JSON.parse(readFileSync(templatePath, 'utf8'));
-    const templateKeys = getAllKeys(templateContent);
-
-    console.log(`📋 Template (${TEMPLATE_FILE}) has ${templateKeys.length} keys`);
-
-    // Get all translation files
-    const files = readdirSync(MESSAGES_DIR)
-      .filter(file => file.endsWith('.json'))
-      .filter(file => file !== TEMPLATE_FILE);
-
-    let hasErrors = false;
-    const results = [];
-
-    for (const file of files) {
-      const filePath = join(MESSAGES_DIR, file);
-      try {
-        const content = JSON.parse(readFileSync(filePath, 'utf8'));
-        const keys = getAllKeys(content);
-        
-        const missing = templateKeys.filter(key => !keys.includes(key));
-        const extra = keys.filter(key => !templateKeys.includes(key));
-        
-        const status = missing.length === 0 && extra.length === 0 ? '✅' : '❌';
-        
-        results.push({
-          file,
-          status,
-          keys: keys.length,
-          missing: missing.length,
-          extra: extra.length,
-          missingKeys: missing,
-          extraKeys: extra
-        });
-
-        if (missing.length > 0 || extra.length > 0) {
-          hasErrors = true;
-        }
-
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        console.error(`❌ Error parsing ${file}:`, message);
-        hasErrors = true;
-      }
+  const messages = new Map(leaves(read(file)));
+  for (const [key, source] of reference) {
+    const value = messages.get(key);
+    if (typeof source !== typeof value || (typeof source === 'string' && source.trim() && !value.trim())) {
+      findings.push(locale + ' missing or invalid message ' + key);
+    } else if (typeof source === 'string' && argumentsIn(source) !== argumentsIn(value)) {
+      findings.push(locale + ' changed interpolation arguments for ' + key);
     }
-
-    // Display results
-    console.log('\n📊 Translation Validation Results:');
-    console.log('═'.repeat(60));
-    
-    for (const result of results) {
-      console.log(`${result.status} ${result.file} - ${result.keys} keys`);
-      if (result.missing > 0) {
-        console.log(`   Missing: ${result.missing} keys`);
-        result.missingKeys.slice(0, 5).forEach(key => console.log(`     - ${key}`));
-        if (result.missing > 5) {
-          console.log(`     ... and ${result.missing - 5} more`);
-        }
-      }
-      if (result.extra > 0) {
-        console.log(`   Extra: ${result.extra} keys`);
-        result.extraKeys.slice(0, 5).forEach(key => console.log(`     + ${key}`));
-        if (result.extra > 5) {
-          console.log(`     ... and ${result.extra - 5} more`);
-        }
-      }
-    }
-
-    const passedFiles = results.filter(r => r.status === '✅').length;
-    const totalFiles = results.length;
-    
-    console.log('\n📈 Summary:');
-    console.log(`✅ Passed: ${passedFiles}/${totalFiles} files`);
-    console.log(`📝 Template keys: ${templateKeys.length}`);
-    
-    if (hasErrors) {
-      console.log('\n🚨 Translation validation failed!');
-      process.exit(1);
-    } else {
-      console.log('\n🎉 All translation files are valid!');
-      process.exit(0);
-    }
-
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error('❌ Validation script error:', message);
-    process.exit(1);
+    messages.delete(key);
   }
+  for (const key of messages.keys()) findings.push(locale + ' has unknown message ' + key);
 }
-
-validateTranslations();
+for (const file of catalogFiles) findings.push('Catalog has no corresponding route: ' + file);
+if (findings.length) {
+  for (const finding of findings) console.error(finding);
+  process.exitCode = 1;
+} else {
+  console.log('Validated ' + routing.locales.length + ' language catalogs and interpolation arguments.');
+}
