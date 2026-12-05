@@ -1,128 +1,105 @@
 'use client';
 
-import { useState, useRef, useEffect, memo, useCallback, useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
-import { localeNames, localizedPath, routing, type Locale } from '../i18n/routing';
+import { localeNames, localizedPath, routing } from '../i18n/routing';
 
 const englishNames = new Intl.DisplayNames('en', { type: 'language' });
-
 const languages = routing.locales.map(code => ({
   code,
   name: englishNames.of(code) ?? code,
   nativeName: localeNames[code],
 }));
 
-const LanguageSelector = memo(function LanguageSelector() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function LanguageSelector() {
   const [filter, setFilter] = useState('');
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const details = useRef<HTMLDetailsElement>(null);
   const t = useTranslations('LocaleSwitcher');
 
-
   const filteredLanguages = useMemo(() => {
-    return languages.filter(lang =>
-      lang.name.toLowerCase().includes(filter.toLowerCase()) ||
-      lang.nativeName.toLowerCase().includes(filter.toLowerCase())
+    const query = filter.toLowerCase();
+    return languages.filter(({ name, nativeName }) =>
+      name.toLowerCase().includes(query) || nativeName.toLowerCase().includes(query),
     );
   }, [filter]);
 
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
+    function closeOnOutsideClick(event: PointerEvent) {
+      const menu = details.current;
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
     }
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    function closeOnEscape(event: KeyboardEvent) {
+      const menu = details.current;
+      if (event.key !== 'Escape' || !menu?.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsideClick);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
   }, []);
 
-  const onLanguageChange = useCallback((code: Locale) => {
-    router.replace(localizedPath(pathname, locale, code));
-    setIsOpen(false);
+  function selectLanguage(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (details.current) details.current.open = false;
     setFilter('');
-  }, [locale, pathname, router]);
+    router.replace(href);
+  }
 
   return (
-    <div className="relative" ref={dropdownRef}>
-      {/* Current Language Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-300 bg-slate-800/50 border border-slate-700 rounded-lg hover:bg-slate-700/50 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500"
-        aria-expanded={isOpen}
-        aria-haspopup="listbox"
+    <details ref={details} className="relative" data-language-selector>
+      <summary
+        className="flex cursor-pointer list-none items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/50 px-3 py-2 text-sm font-medium text-gray-300 hover:bg-slate-700/50 hover:text-white focus-visible:outline-2 focus-visible:outline-purple-500 [&::-webkit-details-marker]:hidden"
       >
-        <span className="mr-2">🌐</span>
-        <span className="mr-2">{t('label')}</span>
+        <span aria-hidden="true">🌐</span>
+        <span className="sr-only md:not-sr-only">{t('label')}</span>
         <span className="font-semibold text-purple-400">{locale.toUpperCase()}</span>
-        <svg
-          className={`ml-2 h-4 w-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
+        <svg aria-hidden="true" className="hidden size-4 md:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
-      </button>
-
-      {/* Dropdown */}
-      {isOpen && (
-        <div className="absolute end-0 z-50 mt-2 w-96 max-w-[calc(100vw-2rem)] bg-slate-800/95 backdrop-blur-md rounded-lg shadow-xl border border-slate-700 max-h-96 overflow-hidden">
-          {/* Header */}
-          <div className="p-4 border-b border-slate-700">
-            <h3 className="text-sm font-medium text-slate-400 mb-2">
-              {t('filterCount', { count: filteredLanguages.length })}
-            </h3>
-            <div className="relative">
-              <input
-                type="text"
-                placeholder={t('filterPlaceholder')} aria-label={t('filterPlaceholder')}
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-900/50 border border-slate-600 rounded-md text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-              />
-            </div>
-          </div>
-
-          {/* Language List */}
-          <div className="max-h-64 overflow-y-auto">
-            {filteredLanguages.map((language) => (
-              <button
-                key={language.code}
-                onClick={() => onLanguageChange(language.code)}
-                className={`w-full px-4 py-3 text-start hover:bg-slate-700/50 border-b border-slate-700/50 last:border-b-0 transition-colors duration-200 ${
-                  language.code === locale ? 'bg-purple-900/30' : ''
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center">
-                      <h4 lang={language.code} className="font-medium text-purple-400 text-sm">
-                        {language.nativeName}
-                      </h4>
-                      {language.code === locale && (
-                        <svg className="ml-2 h-4 w-4 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                      )}
-                    </div>
-                    <p className="text-xs text-slate-500 uppercase font-medium mt-1">
-                      {language.name}
-                    </p>
-                  </div>
-                </div>
-              </button>
-            ))}
-          </div>
-
+      </summary>
+      <div className="fixed inset-x-4 top-[4.25rem] z-[60] overflow-hidden rounded-lg border border-slate-700 bg-slate-800/95 shadow-xl backdrop-blur-md md:absolute md:inset-auto md:end-0 md:top-full md:mt-2 md:w-96">
+        <div className="border-b border-slate-700 p-4">
+          <h3 className="mb-2 text-sm font-medium text-slate-400">
+            {t('filterCount', { count: filteredLanguages.length })}
+          </h3>
+          <input
+            type="search"
+            placeholder={t('filterPlaceholder')}
+            aria-label={t('filterPlaceholder')}
+            value={filter}
+            onChange={event => setFilter(event.target.value)}
+            className="w-full rounded-md border border-slate-600 bg-slate-900/50 px-3 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+          />
         </div>
-      )}
-    </div>
+        <ul className="max-h-[min(16rem,55dvh)] overflow-y-auto">
+          {filteredLanguages.map(language => {
+            const href = localizedPath(pathname, locale, language.code);
+            return (
+              <li key={language.code} className="border-b border-slate-700/50 last:border-b-0">
+                <a
+                  href={href}
+                  hrefLang={language.code}
+                  aria-current={language.code === locale ? 'true' : undefined}
+                  onClick={event => selectLanguage(event, href)}
+                  className="block px-4 py-3 text-start text-purple-400 hover:bg-slate-700/50 aria-[current=true]:bg-purple-900/30"
+                >
+                  <span lang={language.code} className="block text-sm font-medium">{language.nativeName}</span>
+                  <span className="mt-1 block text-xs font-medium uppercase text-slate-400">{language.name}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </details>
   );
-})
-
-export default LanguageSelector;
+}

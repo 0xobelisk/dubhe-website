@@ -29,10 +29,16 @@ function renderSelector(locale: string, pathname: string) {
   )
 }
 
-async function chooseLanguage(nativeName: string) {
+function languageToggle() {
+  return document.querySelector('[data-language-selector] > summary') as HTMLElement
+}
+
+async function chooseLanguage(nativeName: string, href: string) {
   const user = userEvent.setup()
-  await user.click(screen.getByRole('button', { name: /Language/ }))
-  await user.click(screen.getByRole('button', { name: new RegExp(nativeName) }))
+  await user.click(languageToggle())
+  const option = screen.getByRole('link', { name: new RegExp(nativeName) })
+  expect(option).toHaveAttribute('href', href)
+  await user.click(option)
 }
 
 beforeEach(() => {
@@ -53,10 +59,10 @@ describe('LanguageSelector route changes through its actual controls', () => {
   ])('navigates $pathname to $expected', async ({ pathname, locale, target, expected }) => {
     renderSelector(locale, pathname)
 
-    await chooseLanguage(target)
+    await chooseLanguage(target, expected)
 
     expect(navigation.router.replace).toHaveBeenCalledExactlyOnceWith(expected)
-    expect(screen.getByRole('button', { name: /Language/ })).toHaveAttribute('aria-expanded', 'false')
+    expect(languageToggle().parentElement).not.toHaveAttribute('open')
   })
 
   it.each(routing.locales)('preserves existing %s-prefixed home and nested routes', async locale => {
@@ -71,7 +77,7 @@ describe('LanguageSelector route changes through its actual controls', () => {
       navigation.router.replace.mockClear()
       const view = renderSelector(locale, pathname)
 
-      await chooseLanguage(target)
+      await chooseLanguage(target, expected)
 
       expect(navigation.router.replace).toHaveBeenCalledExactlyOnceWith(expected)
       view.unmount()
@@ -82,7 +88,7 @@ describe('LanguageSelector route changes through its actual controls', () => {
     window.history.replaceState(null, '', '/engine?source=campaign')
     renderSelector('en', '/engine')
 
-    await chooseLanguage('Français')
+    await chooseLanguage('Français', '/fr/engine')
 
     expect(window.location.search).toBe('?source=campaign')
     expect(navigation.router.replace).toHaveBeenCalledExactlyOnceWith('/fr/engine')
@@ -91,16 +97,16 @@ describe('LanguageSelector route changes through its actual controls', () => {
   it('still closes the menu and clears its filter after selecting a language', async () => {
     const user = userEvent.setup()
     renderSelector('en', '/engine')
-    const toggle = screen.getByRole('button', { name: /Language/ })
+    const toggle = languageToggle()
     await user.click(toggle)
     await user.type(screen.getByPlaceholderText('Type to filter'), 'Français')
     expect(screen.getByText('Filter list (1 languages)')).toBeVisible()
 
-    await user.click(screen.getByRole('button', { name: /Français/ }))
+    await user.click(screen.getByRole('link', { name: /Français/ }))
 
     expect(navigation.router.replace).toHaveBeenCalledExactlyOnceWith('/fr/engine')
-    expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.queryByPlaceholderText('Type to filter')).not.toBeInTheDocument()
+    expect(toggle.parentElement).not.toHaveAttribute('open')
+    expect(screen.getByPlaceholderText('Type to filter')).not.toBeVisible()
     await user.click(toggle)
     expect(screen.getByPlaceholderText('Type to filter')).toHaveValue('')
     expect(screen.getByText('Filter list (22 languages)')).toBeVisible()
