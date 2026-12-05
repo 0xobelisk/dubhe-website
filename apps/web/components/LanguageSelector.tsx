@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { localeNames, localizedPath, routing } from '../i18n/routing';
 
 const englishNames = new Intl.DisplayNames('en', { type: 'language' });
@@ -15,7 +15,6 @@ const languages = routing.locales.map(code => ({
 export default function LanguageSelector() {
   const [filter, setFilter] = useState('');
   const locale = useLocale();
-  const router = useRouter();
   const pathname = usePathname();
   const details = useRef<HTMLDetailsElement>(null);
   const t = useTranslations('LocaleSwitcher');
@@ -46,16 +45,14 @@ export default function LanguageSelector() {
     };
   }, []);
 
-  function selectLanguage(event: MouseEvent<HTMLAnchorElement>, href: string) {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (details.current) details.current.open = false;
-    setFilter('');
-    router.replace(href);
-  }
 
   return (
-    <details ref={details} className="relative" data-language-selector>
+    <details
+      ref={details}
+      className="relative"
+      data-language-selector
+      onToggle={event => { if (!event.currentTarget.open) setFilter(''); }}
+    >
       <summary
         className="flex cursor-pointer list-none items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/50 px-3 py-2 text-sm font-medium text-gray-300 hover:bg-slate-700/50 hover:text-white focus-visible:outline-2 focus-visible:outline-purple-500 [&::-webkit-details-marker]:hidden"
       >
@@ -89,7 +86,6 @@ export default function LanguageSelector() {
                   href={href}
                   hrefLang={language.code}
                   aria-current={language.code === locale ? 'true' : undefined}
-                  onClick={event => selectLanguage(event, href)}
                   className="block px-4 py-3 text-start text-purple-400 hover:bg-slate-700/50 aria-[current=true]:bg-purple-900/30"
                 >
                   <span lang={language.code} className="block text-sm font-medium">{language.nativeName}</span>
