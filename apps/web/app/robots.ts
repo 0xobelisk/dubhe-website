@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
   const env = process.env.NEXT_CONFIG_ENV || 'production';
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://dubhe.network';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://dubhe.obelisk.build';
 
   // If not production, disallow all except social media crawlers
   if (env !== 'production') {

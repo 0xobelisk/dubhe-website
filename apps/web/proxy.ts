@@ -87,15 +87,24 @@ function checkRateLimit(key: string): { allowed: boolean; remaining: number } {
 
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+  const isPreview = process.env.NEXT_CONFIG_ENV === 'preview'
+  if (isPreview && (pathname === '/api/debug-env' || !['GET', 'HEAD'].includes(request.method))) {
+    return new NextResponse(null, { status: 404, headers: { 'X-Robots-Tag': 'noindex, nofollow' } })
+  }
   const isApiRoute = pathname.startsWith('/api/')
+  const isCrawlerMetadata = pathname === '/robots.txt' || pathname === '/sitemap.xml'
   const useUnprefixedRouting =
     (request.method === 'GET' || request.method === 'HEAD') &&
     !pathname.includes('.') &&
     !hasLocalePrefix(pathname)
 
-  const response = isApiRoute
+  const response = isApiRoute || isCrawlerMetadata
     ? NextResponse.next()
     : ((useUnprefixedRouting ? unprefixedIntlProxy : intlProxy)(request) || NextResponse.next())
+
+  if (isPreview) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  }
 
   Object.entries(securityHeaders).forEach(([key, value]) => {
     response.headers.set(key, value)
