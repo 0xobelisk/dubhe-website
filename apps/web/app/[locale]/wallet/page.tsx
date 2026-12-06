@@ -37,6 +37,11 @@ type WalletPageProps = {
 export default async function WalletPage({ params }: WalletPageProps) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: "wallet" })
+  const walletOrigin = process.env.SITE_DEPLOYMENT === "preview"
+    ? "https://locale-qa.dubhe-wallet.pages.dev"
+    : "https://wallet.dubhe.obelisk.build"
+  const walletUrl = new URL("/", walletOrigin)
+  walletUrl.searchParams.set("lang", locale)
 
   const differentiators = differentiatorConfigs.map(({ index, icon }) => ({
     icon,
@@ -92,7 +97,7 @@ export default async function WalletPage({ params }: WalletPageProps) {
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
-                href={"https://wallet.dubhe.obelisk.build/?lang=" + encodeURIComponent(locale)}
+                href={walletUrl.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 text-base font-semibold text-slate-950 transition hover:bg-emerald-400"
@@ -326,7 +331,7 @@ export default async function WalletPage({ params }: WalletPageProps) {
               </div>
               <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
                 <Link
-                  href={"https://wallet.dubhe.obelisk.build/?lang=" + encodeURIComponent(locale)}
+                  href={walletUrl.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 text-base font-semibold text-slate-950 transition hover:bg-emerald-400"
