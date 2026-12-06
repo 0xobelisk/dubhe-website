@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { localizedAlternates } from '@/i18n/metadata'
 import { getTranslations } from 'next-intl/server'
 import Navigation from '@/components/navigation'
 import Footer from '@/components/footer'
@@ -31,16 +32,14 @@ export async function generateMetadata({
     openGraph: {
       title: t('title'),
       description: t('description'),
-      url: '/wallet',
+      url: localizedAlternates(locale, '/wallet').canonical,
       type: 'website'
     },
     twitter: {
       title: t('title'),
       description: t('description')
     },
-    alternates: {
-      canonical: '/wallet'
-    }
+    alternates: localizedAlternates(locale, '/wallet')
   }
 }
 

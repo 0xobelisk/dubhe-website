@@ -127,7 +127,7 @@ export default function PrivacyPage() {
             className="mb-16"
           >
             <div className="bg-slate-800/50 rounded-2xl p-8 border border-slate-700">
-              <h2 className="text-2xl font-bold text-white mb-4">Introduction</h2>
+              <h2 className="text-2xl font-bold text-white mb-4">{t('introduction.title')}</h2>
               <p className="text-gray-300 leading-relaxed">
                 At Dubhe Foundation, we are committed to protecting your privacy and ensuring the security of your personal information. 
                 This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our platform, 

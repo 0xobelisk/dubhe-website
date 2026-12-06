@@ -1,42 +1,49 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
+import { localizedAlternates } from '@/i18n/metadata'
 import Navigation from '@/components/navigation'
 import Footer from '@/components/footer'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy - Data Protection & Security',
-  description: 'Learn how Dubhe Foundation protects your privacy and handles your data with transparency and security. Comprehensive privacy policy and data protection practices.',
-  keywords: [
-    'privacy policy',
-    'data protection',
-    'security',
-    'GDPR compliance',
-    'personal information',
-    'blockchain privacy',
-    'data security',
-    'user rights'
-  ],
-  openGraph: {
-    title: 'Dubhe Privacy Policy - Data Protection & Security',
-    description: 'Transparent data practices and comprehensive privacy protection for the Dubhe ecosystem.',
-    url: '/privacy',
-    type: 'website',
-    images: [
-      {
-        url: '/mediakit/dubhe/png/a.png',
-        width: 3821,
-        height: 906,
-        alt: 'Dubhe Privacy Policy',
-      },
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'privacy' })
+  const title = t('hero.title') + ' ' + t('hero.titleHighlight')
+  const description = t('hero.subtitle')
+  const alternates = localizedAlternates(locale, '/privacy')
+  return {
+    title,
+    description,
+    keywords: [
+      'privacy policy',
+      'data protection',
+      'security',
+      'GDPR compliance',
+      'personal information',
+      'blockchain privacy',
+      'data security',
+      'user rights'
     ],
-  },
-  twitter: {
-    title: 'Dubhe Privacy Policy - Data Protection & Security',
-    description: 'Transparent data practices and comprehensive privacy protection for the Dubhe ecosystem.',
-    images: ['/mediakit/dubhe/png/a.png'],
-  },
-  alternates: {
-    canonical: '/privacy',
-  },
+    openGraph: {
+      title,
+      description,
+      url: alternates.canonical,
+      type: 'website',
+      images: [
+        {
+          url: '/mediakit/dubhe/png/a.png',
+          width: 3821,
+          height: 906,
+          alt: 'Dubhe Privacy Policy',
+        },
+      ],
+    },
+    twitter: {
+      title,
+      description,
+      images: ['/mediakit/dubhe/png/a.png'],
+    },
+    alternates,
+  }
 }
 
 export default function PrivacyLayout({
