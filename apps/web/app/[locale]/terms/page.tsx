@@ -127,16 +127,12 @@ export default function TermsPage() {
             className="mb-16"
           >
             <div className="bg-slate-800/50 rounded-2xl p-8 border border-slate-700">
-              <h2 className="text-2xl font-bold text-white mb-4">Agreement Overview</h2>
+              <h2 className="text-2xl font-bold text-white mb-4">{t('introduction.title')}</h2>
               <p className="text-gray-300 leading-relaxed mb-4">
-                Welcome to Dubhe! These Terms of Service (&quot;Terms&quot;) form a legally binding agreement between you and 
-                Dubhe Foundation (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) regarding your use of our blockchain platform, development tools, 
-                and related services.
+                {t('introduction.content1')}
               </p>
               <p className="text-gray-300 leading-relaxed">
-                By using our services, you acknowledge that you have read, understood, and agree to be bound by these Terms 
-                and our Privacy Policy. If you are using our services on behalf of an organization, you represent that you 
-                have the authority to bind that organization to these Terms.
+                {t('introduction.content2')}
               </p>
             </div>
           </motion.div>
@@ -181,7 +177,7 @@ export default function TermsPage() {
             <div className="bg-gradient-to-r from-purple-500/10 to-indigo-500/10 rounded-2xl p-8 border border-purple-500/20">
               <div className="flex items-center gap-3 mb-6">
                 <Scale className="w-8 h-8 text-purple-400" />
-                <h3 className="text-2xl font-bold text-white">Blockchain-Specific Terms</h3>
+                <h3 className="text-2xl font-bold text-white">{t('blockchain.title')}</h3>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>

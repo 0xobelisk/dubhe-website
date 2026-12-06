@@ -129,9 +129,7 @@ export default function PrivacyPage() {
             <div className="bg-slate-800/50 rounded-2xl p-8 border border-slate-700">
               <h2 className="text-2xl font-bold text-white mb-4">{t('introduction.title')}</h2>
               <p className="text-gray-300 leading-relaxed">
-                At Dubhe Foundation, we are committed to protecting your privacy and ensuring the security of your personal information. 
-                This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our platform, 
-                services, and applications related to the Dubhe blockchain ecosystem.
+                {t('introduction.content')}
               </p>
             </div>
           </motion.div>
@@ -176,7 +174,7 @@ export default function PrivacyPage() {
             <div className="bg-gradient-to-r from-blue-500/10 to-indigo-500/10 rounded-2xl p-8 border border-blue-500/20">
               <div className="flex items-center gap-3 mb-6">
                 <Eye className="w-8 h-8 text-blue-400" />
-                <h3 className="text-2xl font-bold text-white">Your Privacy Rights</h3>
+                <h3 className="text-2xl font-bold text-white">{t('rights.title')}</h3>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
