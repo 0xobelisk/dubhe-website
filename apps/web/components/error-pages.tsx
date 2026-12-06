@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { Button } from '@workspace/ui/components/button'
 import { useTranslations } from 'next-intl'
 
@@ -30,21 +30,21 @@ export function ErrorPage({
     switch (Math.floor(statusCode / 100)) {
       case 4: // 4xx Client Errors
         return (
-          <svg className="w-12 h-12 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" role="img" aria-label="Client error icon">
+          <svg className="w-12 h-12 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} 
               d="M12 9v3.75m-6.75 1.5h13.5m-13.5 0a.75.75 0 010-1.5m13.5 1.5a.75.75 0 010-1.5M6.75 21h10.5a2.25 2.25 0 002.25-2.25v-8.25a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v8.25A2.25 2.25 0 006.75 21z" />
           </svg>
         )
       case 5: // 5xx Server Errors
         return (
-          <svg className="w-12 h-12 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" role="img" aria-label="Server error icon">
+          <svg className="w-12 h-12 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} 
               d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
           </svg>
         )
       default:
         return (
-          <svg className="w-12 h-12 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" role="img" aria-label="General error icon">
+          <svg className="w-12 h-12 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} 
               d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
           </svg>
@@ -111,7 +111,7 @@ export function ErrorPage({
             )}
             
             {showHome && (
-              <Link href="/en" className={showRetry ? "flex-1" : "w-full"}>
+              <Link href="/" className={showRetry ? "flex-1" : "w-full"}>
                 <Button 
                   variant={showRetry ? "outline" : "default"}
                   className={`w-full ${showRetry ? 'border-gray-600 text-gray-300 hover:bg-gray-800 hover:text-white' : 'bg-gradient-to-r from-purple-500 to-blue-600 hover:from-purple-600 hover:to-blue-700 text-white'} py-3 px-6 rounded-lg transition-all duration-200`}
@@ -124,7 +124,7 @@ export function ErrorPage({
           
           {showContact && (
             <Link 
-              href="/en/contact"
+              href="/contact"
               className="block w-full text-center text-gray-400 hover:text-gray-300 text-sm py-2 underline transition-colors duration-200"
             >
               {t('common.contactSupport')}

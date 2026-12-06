@@ -8,9 +8,9 @@ export default function ServerErrorPage() {
   return (
     <ErrorPage
       statusCode={500}
-      title={t('500.title')}
-      description={t('500.description')}
-      suggestion={t('500.suggestion')}
+      title={t('serverError.title')}
+      description={t('serverError.description')}
+      suggestion={t('serverError.suggestion')}
       showRetry={true}
       showHome={true}
       showContact={true}

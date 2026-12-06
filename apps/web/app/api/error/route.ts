@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import * as Sentry from '@sentry/nextjs'
+import { routing } from '@/i18n/routing'
 
 // Handle API errors and return appropriate error pages
 export async function GET(request: NextRequest) {
@@ -33,7 +34,10 @@ export async function GET(request: NextRequest) {
     503: '/error/service-unavailable'
   }
   
-  const redirectUrl = errorPages[statusCode] || '/error/server-error'
+  const errorPath = errorPages[statusCode] || '/error/server-error'
+  const requestedLocale = searchParams.get('lang')
+  const locale = routing.locales.find((supported) => supported === requestedLocale)
+  const redirectUrl = locale ? `/${locale}${errorPath}` : errorPath
   
   return NextResponse.redirect(new URL(redirectUrl, request.url), 302)
 }
