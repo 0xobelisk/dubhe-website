@@ -192,12 +192,12 @@
       },
       "projects": {
         "merak": {
-          "name": "奇怪",
+          "name": "Merak",
           "description": "自动化做市商",
           "tvl": ""
         },
         "numeron": {
-          "name": "号码",
+          "name": "Numeron",
           "description": "",
           "players": "",
           "status": "已邀请外部玩家参加测试",
@@ -206,12 +206,12 @@
           "history": "与 2025 年的黑客松作品是不同游戏，仅沿用 Numeron IP。"
         },
         "cyferio": {
-          "name": "西弗里奥 SDK",
+          "name": "Cyferio SDK",
           "description": "开发套件",
           "downloads": ""
         },
         "objectsdao": {
-          "name": "客观",
+          "name": "Objectsdao",
           "description": "NFT拍卖",
           "volume": ""
         }

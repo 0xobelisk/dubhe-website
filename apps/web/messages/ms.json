@@ -197,7 +197,7 @@
           "tvl": ""
         },
         "numeron": {
-          "name": "Nombor",
+          "name": "Numeron",
           "description": "",
           "players": "",
           "status": "Pemain luar dijemput untuk bermain",
@@ -206,12 +206,12 @@
           "history": "Ia hanya berkongsi IP Numeron dengan permainan hackathon 2025 yang berbeza."
         },
         "cyferio": {
-          "name": "Perbezaan SDK",
+          "name": "Cyferio SDK",
           "description": "KIT Pembangunan",
           "downloads": ""
         },
         "objectsdao": {
-          "name": "objek",
+          "name": "Objectsdao",
           "description": "Penyewaan NFT",
           "volume": ""
         }

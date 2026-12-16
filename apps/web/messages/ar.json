@@ -192,12 +192,12 @@
       },
       "projects": {
         "merak": {
-          "name": "مروان",
+          "name": "Merak",
           "description": "صانع السوق التلقائي",
           "tvl": ""
         },
         "numeron": {
-          "name": "رقم",
+          "name": "Numeron",
           "description": "",
           "players": "",
           "status": "اللاعبين الخارجيين مدعوين للاختبار",
@@ -206,12 +206,12 @@
           "history": "يشارك فقط رقمون IP مع لعبة مختلفة 2025 hackathon."
         },
         "cyferio": {
-          "name": "سيفيريو SDK",
+          "name": "Cyferio SDK",
           "description": "تطوير كيت",
           "downloads": ""
         },
         "objectsdao": {
-          "name": "موضوعات",
+          "name": "Objectsdao",
           "description": "مزاد NFT",
           "volume": ""
         }

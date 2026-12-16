@@ -192,12 +192,12 @@
       },
       "projects": {
         "merak": {
-          "name": "Curiosità",
+          "name": "Merak",
           "description": "Il mercato automatico",
           "tvl": ""
         },
         "numeron": {
-          "name": "Numero",
+          "name": "Numeron",
           "description": "",
           "players": "",
           "status": "I giocatori esterni invitati a fare il test",
@@ -206,12 +206,12 @@
           "history": "Condivide solo l'IP Numeron con un gioco hackathon diverso del 2025."
         },
         "cyferio": {
-          "name": "Il Cifero SDK",
+          "name": "Cyferio SDK",
           "description": "Sviluppo Kit",
           "downloads": ""
         },
         "objectsdao": {
-          "name": "oggetti",
+          "name": "Objectsdao",
           "description": "NFT Auction",
           "volume": ""
         }

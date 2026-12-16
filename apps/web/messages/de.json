@@ -192,12 +192,12 @@
       },
       "projects": {
         "merak": {
-          "name": "Wunderschön",
+          "name": "Merak",
           "description": "Automatischer Marktmaker",
           "tvl": ""
         },
         "numeron": {
-          "name": "Nummern",
+          "name": "Numeron",
           "description": "",
           "players": "",
           "status": "Externe Spieler auf Playtest eingeladen",
@@ -206,12 +206,12 @@
           "history": "Es teilt nur die Numeron IP mit einem anderen Hackathon-Spiel 2025."
         },
         "cyferio": {
-          "name": "Zyferio SDK",
+          "name": "Cyferio SDK",
           "description": "Entwicklung Kit",
           "downloads": ""
         },
         "objectsdao": {
-          "name": "Objekt",
+          "name": "Objectsdao",
           "description": "NFZ Auktion",
           "volume": ""
         }
