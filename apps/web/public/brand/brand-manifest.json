@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "brandId": "dubhe",
+  "displayName": "Dubhe",
+  "tagline": "Next-Generation Move Blockchain Platform",
+  "mediaKitUrl": "https://dubhe.obelisk.build/en/media-kit",
+  "colors": {
+    "bgPrimary": "#0f172a",
+    "bgSecondary": "#1e293b",
+    "textPrimary": "#ffffff",
+    "textSecondary": "#d1d5db",
+    "border": "#374151",
+    "accentPrimary": "#4ade80",
+    "accentPrimaryHover": "#22c55e",
+    "accentSecondary": "#60a5fa",
+    "accentSecondaryHover": "#3b82f6"
+  },
+  "typography": {
+    "display": "Geist Sans",
+    "mono": "Geist Mono"
+  },
+  "assets": {
+    "logoOnDarkSvg": "/brand/dubhe-logo-dark.svg",
+    "logoOnLightSvg": "/brand/dubhe-logo-light.svg",
+    "symbolSvg": "/brand/dubhe-symbol.svg",
+    "logoOnDarkPng": "/logo/white.png",
+    "logoOnLightPng": "/logo/light.png",
+    "symbolPng": "/mediakit/dubhe/png/a.png",
+    "wordmarkPng": "/mediakit/dubhe/png/b.png"
+  },
+  "ecosystemLogos": {
+    "obelisk": "/marketing/logos/obelisk.svg",
+    "sui": "/marketing/logos/sui.svg",
+    "merakLight": "/logo/merak/light.png",
+    "merakWhite": "/logo/merak/white.png"
+  },
+  "usageRules": {
+    "minClearspace": "1x logo height on all sides",
+    "minDigitalHeightPx": 32,
+    "allowAiRedraw": false
+  }
+}
