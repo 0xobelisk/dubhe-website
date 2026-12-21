@@ -80,11 +80,15 @@ const nextConfig: NextConfig = {
 const sentryOptions = {
   // For all available options, see:
   // https://github.com/getsentry/sentry-webpack-plugin#options
-  
-  silent: process.env.NODE_ENV === 'production', // Suppresses source map uploading logs during build
-  org: process.env.SENTRY_ORG,
-  project: process.env.SENTRY_PROJECT,
-  
+
+  silent: process.env.NODE_ENV === 'production',
+  org: process.env.SENTRY_ORG || 'obelisk-labs',
+  project: process.env.SENTRY_PROJECT || 'dubhe',
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  sourcemaps: {
+    disable: !process.env.SENTRY_AUTH_TOKEN,
+  },
+
   // Upload source maps in production for better error tracking
   widenClientFileUpload: true,
   tunnelRoute: "/monitoring",

@@ -47,10 +47,16 @@ if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
     profilesSampleRate: 0.1,
 
     // Release information
-    release: process.env.VERCEL_GIT_COMMIT_SHA || 'unknown',
+    sendDefaultPii: false,
+    release:
+      process.env.NEXT_PUBLIC_COMMIT_SHA ||
+      process.env.CF_PAGES_COMMIT_SHA ||
+      process.env.VERCEL_GIT_COMMIT_SHA ||
+      process.env.GITHUB_SHA ||
+      'unknown',
   })
 }
 
-export function onRouterTransitionStart() {
-  // Required by Sentry for Next.js App Router navigation tracking
+export function onRouterTransitionStart(...args: Parameters<typeof Sentry.captureRouterTransitionStart>) {
+  Sentry.captureRouterTransitionStart?.(...args)
 }

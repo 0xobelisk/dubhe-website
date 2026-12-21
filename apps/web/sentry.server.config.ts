@@ -28,7 +28,12 @@ Sentry.init({
   profilesSampleRate: 0.1,
 
   // Release information
-  release: process.env.VERCEL_GIT_COMMIT_SHA || 'unknown',
+  sendDefaultPii: false,
+  release:
+    process.env.CF_PAGES_COMMIT_SHA ||
+    process.env.GITHUB_SHA ||
+    process.env.VERCEL_GIT_COMMIT_SHA ||
+    'unknown',
 
   // Server specific options
   debug: process.env.NODE_ENV === 'development',
