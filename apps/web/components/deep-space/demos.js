@@ -1,5 +1,5 @@
 /* global document */
-export function setupDemo(page, container, listen, signal) {
+export function setupDemo(page, container, listen, signal, copy) {
   if (page === 'engine') {
     const root = container.querySelector('.en-demo')
     const tabs = [...root.querySelectorAll('.tabs button')],
@@ -11,9 +11,11 @@ export function setupDemo(page, container, listen, signal) {
       if (picks[1].ariaPressed === 'true') fields.push(['name', 'String', 'string'])
       const rows = fields.map(
         ([k, v, t]) =>
-          ['    ' + k + ': "' + v.toLowerCase() + '",', '    ' + k + ': ' + v + ',', '  ' + k + ': ' + t + ';'][
-            current
-          ],
+          [
+            '    ' + k + ': "' + v.toLowerCase() + '",',
+            '    ' + k + ': ' + v + ',',
+            '  ' + k + ': ' + t + ';',
+          ][current],
       )
       const code = [
         ['{', '  name: "Player",', '  fields: {', ...rows, '  }', '}'],
@@ -40,9 +42,10 @@ export function setupDemo(page, container, listen, signal) {
             '</span>',
         )
         .join('')
-      root.querySelector('#step span').textContent =
-        (document.documentElement.lang.startsWith('zh') ? '查看 ' : 'View ') +
-        tabs[(current + 1) % 3].textContent
+      root.querySelector('#step span').textContent = copy.demo.viewTab.replace(
+        '{tab}',
+        tabs[(current + 1) % 3].textContent,
+      )
     }
     picks.forEach(
       (b) =>
@@ -131,10 +134,9 @@ export function setupDemo(page, container, listen, signal) {
         p.coords.textContent = xy(x, y)
       }
     }
-    const t = (en, cn) => (document.documentElement.lang.startsWith('zh') ? cn : en)
     function state() {
       demo.toggleAttribute('data-held', held)
-      toggle.querySelector('span').textContent = held ? t('Reconnect', '恢复同步') : t('Pause sync', '暂停同步')
+      toggle.querySelector('span').textContent = held ? copy.demo.reconnect : copy.demo.pauseSync
       toggle
         .querySelector('path')
         .setAttribute('d', held ? 'M6.5 4.5L15 10 6.5 15.5Z' : 'M7 4.7v10.6M13 4.7v10.6')
@@ -142,11 +144,9 @@ export function setupDemo(page, container, listen, signal) {
         '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="' +
         (held ? 'M7 5v10M13 5v10' : 'M3 10h14M11 4l6 6-6 6') +
         '"/></svg>'
-      find('.ch-status').textContent = held ? t('Paused', '已暂停') : t('In sync', '已同步')
-      find('.ch-note').textContent = held
-        ? t('Move the star in A. B keeps its last position.', '移动 A 中的星标，B 保持上次的位置。')
-        : t('Drag the star in A or use the arrow keys.', '拖动 A 中的星标，或使用方向键。')
-      reset.title = t('Reset demo', '重置演示')
+      find('.ch-status').textContent = held ? copy.demo.paused : copy.demo.inSync
+      find('.ch-note').textContent = held ? copy.demo.heldHint : copy.demo.dragHint
+      reset.title = copy.demo.reset
       reset.setAttribute('aria-label', reset.title)
       draw()
     }
@@ -210,16 +210,11 @@ export function setupDemo(page, container, listen, signal) {
     const output = root.querySelector('.osd-copy')
     let selected = 0
     function renderInventory() {
-      const cn = document.documentElement.lang.startsWith('zh')
       const network = names[selected]
-      const other = names.filter((_, i) => i !== selected).join(cn ? ' 和 ' : ' and ')
       const strong = document.createElement('strong')
       strong.textContent = network
-      output.replaceChildren(
-        cn ? '示例应用只查看 ' : 'The app looks up items on ',
-        strong,
-        cn ? ' 上的背包。' + other + ' 上的物品各自独立。' : '. Inventory on ' + other + ' stays separate.',
-      )
+      const [before, after] = copy.demo.inventory.split('{network}')
+      output.replaceChildren(before, strong, after)
       root.dataset.network = network.toLowerCase()
       buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === selected)))
     }
@@ -242,58 +237,37 @@ export function setupDemo(page, container, listen, signal) {
       clock = find('.wa-time')
     const states = {
       pending: [
-        ['Pending', '待确认'],
-        ['Requested', '申请中'],
-        ['Approve access', '确认授权'],
-        ['Decline', '拒绝'],
-        ['No wallet connection or signature required.', '本地模拟，无需连接钱包或签名。'],
+        copy.demo.pending,
+        copy.demo.requested,
+        copy.demo.approve,
+        copy.demo.decline,
+        copy.demo.pendingNote,
       ],
       active: [
-        ['Active', '已授权'],
-        ['Allowed', '允许'],
-        ['Revoke access', '撤销授权'],
-        ['Skip to expiry', '模拟到期'],
-        ['The game can save progress until the timer runs out.', '到期前，游戏只能保存进度。'],
+        copy.demo.active,
+        copy.demo.allowed,
+        copy.demo.revoke,
+        copy.demo.skipExpiry,
+        copy.demo.activeNote,
       ],
-      declined: [
-        ['Declined', '已拒绝'],
-        ['Blocked', '禁止'],
-        ['Try again', '重新体验'],
-        null,
-        ['Access was never granted.', '未授予游戏任何权限。'],
-      ],
-      revoked: [
-        ['Revoked', '已撤销'],
-        ['Blocked', '禁止'],
-        ['Try again', '重新体验'],
-        null,
-        ['Access ended immediately. The game must ask again.', '授权已立即失效。游戏需重新申请。'],
-      ],
-      expired: [
-        ['Expired', '已过期'],
-        ['Blocked', '禁止'],
-        ['Try again', '重新体验'],
-        null,
-        ['The session ended automatically.', '会话已到期，权限自动失效。'],
-      ],
+      declined: [copy.demo.declined, copy.wallet.blocked, copy.demo.retry, null, copy.demo.declinedNote],
+      revoked: [copy.demo.revoked, copy.wallet.blocked, copy.demo.retry, null, copy.demo.revokedNote],
+      expired: [copy.demo.expired, copy.wallet.blocked, copy.demo.retry, null, copy.demo.expiredNote],
     }
     let state = 'pending',
       end = 0,
       timer
     function show() {
-      const n = document.documentElement.lang.startsWith('zh') ? 1 : 0
       const [status, scope, action, extra, note] = states[state]
       root.dataset.state = state
-      find('.wa-state').textContent = status[n]
-      find('.wa-permission').textContent = scope[n]
-      primary.textContent = action[n]
+      find('.wa-state').textContent = status
+      find('.wa-permission').textContent = scope
+      primary.textContent = action
       secondary.hidden = !extra
-      secondary.textContent = extra?.[n] || ''
-      find('.wa-note').textContent = note[n]
-      find('.wa-duration').textContent = (
-        state === 'pending' ? ['Session length', '会话时长'] : ['Time left', '剩余时间']
-      )[n]
-      if (state === 'pending') clock.textContent = ['10 minutes', '10 分钟'][n]
+      secondary.textContent = extra || ''
+      find('.wa-note').textContent = note
+      find('.wa-duration').textContent = state === 'pending' ? copy.demo.sessionLength : copy.demo.timeLeft
+      if (state === 'pending') clock.textContent = copy.demo.minutes
       else if (state !== 'active') clock.textContent = '00:00'
       else tick()
     }

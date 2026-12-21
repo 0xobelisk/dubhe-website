@@ -1,3 +1,4 @@
+import { useSpaceCopy } from './copy'
 import { Header, Footer, type SpaceProps } from './Shared'
 import { Interactions } from './Interactions'
 import Engine from './Engine'
@@ -10,12 +11,13 @@ export { isSpaceLocale } from './locales'
 const screens = { home: Home, engine: Engine, channel: Channel, os: OS, wallet: Wallet }
 
 export function SpacePage({ locale, page, children }: SpaceProps) {
+  const copy = useSpaceCopy()
   const Screen = screens[page]
   return (
     <div id="home" data-space="" data-page={page === 'home' ? undefined : page}>
       <link rel="stylesheet" href="/space/site.css" precedence="space" />
       <a className="skip" href={page === 'home' ? '#developers' : '#demo'}>
-        {locale === 'zh-CN' ? '跳至示例' : 'Skip to demo'}
+        {copy.shared.skip}
       </a>
       <Header locale={locale} page={page} />
       <main>

@@ -1,3 +1,4 @@
+import { useSpaceCopy } from './copy'
 import { localeNames } from '@/i18n/routing'
 export const products = [
   ['engine', 'Engine', 'layers'],
@@ -9,19 +10,19 @@ export type SpacePage = 'home' | (typeof products)[number][0]
 export type SpaceProps = { locale: string; page: SpacePage; children?: React.ReactNode }
 
 export function Header({ locale, page }: SpaceProps) {
-  const zh = locale === 'zh-CN',
-    home = '/' + locale,
+  const copy = useSpaceCopy()
+  const home = '/' + locale,
     suffix = page === 'home' ? '' : '/' + page
   return (
     <header>
-      <nav className="wide" data-rec="nav.bar" aria-label={zh ? '主导航' : 'Main'}>
+      <nav className="wide" data-rec="nav.bar" aria-label={copy.shared.main}>
         <a href={home} className="brand" data-rec="nav.brand">
           <img src="/space/logo.png" alt="Dubhe" />
         </a>
         <div className="navlinks" id="navlinks">
           <div className="dropdown">
             <button aria-expanded="false" aria-controls="product-menu">
-              <span>{zh ? '产品' : 'Products'}</span>
+              <span>{copy.shared.products}</span>
               <i data-icon="chev" />
             </button>
             <div className="pop" id="product-menu" hidden>
@@ -33,25 +34,32 @@ export function Header({ locale, page }: SpaceProps) {
               ))}
             </div>
           </div>
-          <a href={home + '#developers'}>{zh ? '开发者' : 'Developers'}</a>
-          <a href={home + '#ecosystem'}>{zh ? '生态' : 'Ecosystem'}</a>
-          <a href={home + '#community'}>{zh ? '社区' : 'Community'}</a>
+          <a href={home + '#developers'}>{copy.shared.developers}</a>
+          <a href={home + '#ecosystem'}>{copy.shared.ecosystem}</a>
+          <a href={home + '#community'}>{copy.shared.community}</a>
           <a href="https://dubhe.mintlify.app/" target="_blank" rel="noopener noreferrer">
-            <span>{zh ? '文档' : 'Docs'}</span>
+            <span>{copy.shared.docs}</span>
             <i data-icon="up" />
           </a>
         </div>
         <div className="right">
           <details data-language-selector="">
-            <summary id="lang" aria-label={zh ? '切换语言' : 'Language'}>
+            <summary id="lang" aria-label={copy.shared.language}>
               <i data-icon="globe" />
-              <span>{zh ? '中文' : 'EN'}</span>
+              <span>{locale === 'zh-CN' ? '中文' : locale === 'zh-TW' ? '繁中' : locale.toUpperCase()}</span>
             </summary>
             <div>
+              <input
+                hidden
+                type="search"
+                aria-label={copy.shared.language}
+                placeholder={copy.shared.language}
+              />
               {Object.entries(localeNames).map(([code, name]) => (
                 <a
                   key={code}
                   lang={code}
+                  dir="auto"
                   hrefLang={code}
                   href={'/' + code + suffix}
                   aria-current={locale === code ? 'page' : undefined}
@@ -68,7 +76,7 @@ export function Header({ locale, page }: SpaceProps) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {zh ? '打开钱包' : 'Open wallet'}
+              {copy.shared.openWallet}
               <i data-icon="up" />
             </a>
           ) : (
@@ -77,7 +85,7 @@ export function Header({ locale, page }: SpaceProps) {
               <i data-icon="arrow" />
             </a>
           )}
-          <button id="menu" aria-expanded="false" aria-controls="navlinks" aria-label={zh ? '菜单' : 'Menu'}>
+          <button id="menu" aria-expanded="false" aria-controls="navlinks" aria-label={copy.shared.menu}>
             <i data-icon="menu" />
           </button>
         </div>
@@ -103,7 +111,7 @@ export function Sky() {
   )
 }
 export function Controls({ page, locale }: SpaceProps) {
-  const zh = locale === 'zh-CN'
+  const copy = useSpaceCopy()
   return (
     <div className="baseline wide">
       <div className="constellation" data-rec="hero.constellation" aria-hidden="true">
@@ -119,14 +127,20 @@ export function Controls({ page, locale }: SpaceProps) {
               [74, 32],
               [82, 9],
             ].map(([x, y], i) => (
-              <circle key={x} cx={x} cy={y} r={i === 6 ? 3.4 : 1.9} className={i === 6 ? 'north' : undefined} />
+              <circle
+                key={x}
+                cx={x}
+                cy={y}
+                r={i === 6 ? 3.4 : 1.9}
+                className={i === 6 ? 'north' : undefined}
+              />
             ))}
           </g>
         </svg>
         <span>α URSAE MAJORIS</span>
       </div>
       {page === 'home' ? (
-        <a className="scroll" href="#developers" aria-label={zh ? '探索 Dubhe' : 'Explore Dubhe'}>
+        <a className="scroll" href="#developers" aria-label={copy.shared.explore}>
           <i data-icon="down" />
         </a>
       ) : (
@@ -140,10 +154,10 @@ export function Controls({ page, locale }: SpaceProps) {
         </div>
       )}
       <div className="controls">
-        <button id="pause" aria-label={zh ? '暂停背景' : 'Pause background'}>
+        <button id="pause" aria-label={copy.shared.pauseBackground}>
           <i data-icon="pause" />
         </button>
-        <button id="ambient" aria-label={zh ? '只看星云' : 'View nebula'}>
+        <button id="ambient" aria-label={copy.shared.viewNebula}>
           <i data-icon="expand" />
         </button>
       </div>
@@ -151,12 +165,13 @@ export function Controls({ page, locale }: SpaceProps) {
   )
 }
 export function NextProduct({ locale, page }: SpaceProps) {
+  const copy = useSpaceCopy()
   const [slug, name] = products[(1 + products.findIndex((p) => p[0] === page)) % products.length]!
   return (
     <div className="next">
       <a className="inner" href={'/' + locale + '/' + slug}>
         <div>
-          <div className="tag">{locale === 'zh-CN' ? '下一款产品' : 'Next product'}</div>
+          <div className="tag">{copy.shared.nextProduct}</div>
           <strong>Dubhe {name}</strong>
         </div>
         <i data-icon="arrow" />
@@ -165,7 +180,7 @@ export function NextProduct({ locale, page }: SpaceProps) {
   )
 }
 export function Footer({ locale }: SpaceProps) {
-  const zh = locale === 'zh-CN'
+  const copy = useSpaceCopy()
   return (
     <>
       <footer className="wide">
@@ -173,20 +188,20 @@ export function Footer({ locale }: SpaceProps) {
           <img src="/space/logo.png" alt="Dubhe" />
         </a>
         <div>
-          <a href="https://dubhe.mintlify.app/">{zh ? '文档' : 'Docs'}</a>
-          <a href={'/' + locale + '/media-kit'}>{zh ? '媒体资料' : 'Media kit'}</a>
-          <a href={'/' + locale + '/contact'}>{zh ? '联系我们' : 'Contact'}</a>
-          <a href={'/' + locale + '/privacy'}>{zh ? '隐私' : 'Privacy'}</a>
-          <a href={'/' + locale + '/terms'}>{zh ? '条款' : 'Terms'}</a>
-          <a href="https://github.com/0xobelisk/dubhe/blob/main/LICENSE">{zh ? '许可协议' : 'License'}</a>
+          <a href="https://dubhe.mintlify.app/">{copy.shared.docs}</a>
+          <a href={'/' + locale + '/media-kit'}>{copy.shared.mediaKit}</a>
+          <a href={'/' + locale + '/contact'}>{copy.shared.contact}</a>
+          <a href={'/' + locale + '/privacy'}>{copy.shared.privacy}</a>
+          <a href={'/' + locale + '/terms'}>{copy.shared.terms}</a>
+          <a href="https://github.com/0xobelisk/dubhe/blob/main/LICENSE">{copy.shared.license}</a>
           <a href="https://x.com/DubheEngine">X</a>
-          <a href="#home">{zh ? '回到顶部' : 'Back to top'} ↑</a>
+          <a href="#home">{copy.shared.backToTop} ↑</a>
         </div>
       </footer>
       <dialog id="cinema" aria-label="Dubhe Wallet">
         <div>
           <b>Dubhe Wallet</b>
-          <button aria-label={zh ? '关闭短片' : 'Close film'}>
+          <button aria-label={copy.shared.closeFilm}>
             <i data-icon="x" />
           </button>
         </div>

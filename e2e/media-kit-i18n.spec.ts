@@ -65,15 +65,7 @@ test.describe('Media Kit E2E Tests', () => {
         // Start from home page
         await page.goto(`/${code}`)
         
-        const deepSpace = code === 'en' || code === 'zh-CN'
-        if (!deepSpace) {
-          const menu = page.getByRole('button', { name: message(code, 'navigation.openMenu'), exact: true })
-          if (await menu.isVisible()) await menu.click()
-          else await page.getByRole('navigation').getByRole('button', { name: message(code, 'navigation.community'), exact: true }).hover()
-        }
-        const mediaKitLink = deepSpace
-          ? page.locator('footer').getByRole('link', { name: code === 'en' ? 'Media kit' : '媒体资料', exact: true })
-          : page.getByRole('navigation').getByRole('link', { name: message(code, 'navigation.mediaKit'), exact: true })
+        const mediaKitLink = page.locator('footer').getByRole('link', { name: message(code, 'space.shared.mediaKit'), exact: true })
         await expect(mediaKitLink.first()).toBeVisible({ timeout: 5000 })
         await mediaKitLink.first().click()
         

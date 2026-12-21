@@ -21,7 +21,7 @@ test.describe('首页 E2E 测试', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 10000 })
     
     // 验证页面主要内容存在
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Build onchain\.\s*Make it Move\.$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^The real-time Move\s*engine for AI agents$/)
   })
 
   test('导航栏链接功能正常', async ({ page }) => {

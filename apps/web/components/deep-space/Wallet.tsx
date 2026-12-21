@@ -1,6 +1,7 @@
+import { useSpaceCopy } from './copy'
 import { Sky, Controls, NextProduct, type SpaceProps } from './Shared'
 export default function Wallet({ locale, page, children }: SpaceProps) {
-  const zh = locale === 'zh-CN'
+  const copy = useSpaceCopy()
   return (
     <>
       <section className="hero" aria-labelledby="hero-title" data-rec="hero.section">
@@ -12,28 +13,24 @@ export default function Wallet({ locale, page, children }: SpaceProps) {
               Dubhe Wallet
             </div>
             <h1 id="hero-title">
-              <span>{zh ? '你的钱包，' : 'Your wallet.'}</span>
+              <span>{copy.wallet.title}</span>
               <br />
-              <span className="shine">{zh ? '由你授权。' : 'Your call.'}</span>
+              <span className="shine">{copy.wallet.accent}</span>
             </h1>
-            <p>
-              {zh
-                ? '用 Dubhe Wallet 连接 Sui 应用。查看应用申请的权限和有效期，随时决定是否撤销。'
-                : 'Connect to Sui apps with Dubhe Wallet. Review what an app can do, how long access lasts and when to end it.'}
-            </p>
+            <p>{copy.wallet.description}</p>
             <div className="actions">
               <a href="#demo" className="btn main">
-                <span>{zh ? '体验授权' : 'Try the demo'}</span>
+                <span>{copy.wallet.tryDemo}</span>
                 <i data-icon="down" />
               </a>
               <button className="btn second" data-film="">
                 <i data-icon="play" />
-                <span>{zh ? '观看短片' : 'Watch film'}</span>
+                <span>{copy.wallet.watchFilm}</span>
               </button>
             </div>
           </div>
           <div className="product-art">
-            <svg className="object" viewBox="-310 -280 620 560" aria-hidden="true">
+            <svg className="object" direction="ltr" viewBox="-310 -280 620 560" aria-hidden="true">
               <defs>
                 <radialGradient id="aura">
                   <stop stopColor="#48c9ce" stopOpacity=".42" />
@@ -151,30 +148,30 @@ export default function Wallet({ locale, page, children }: SpaceProps) {
                   <path d="M-6-92L1-85L13-98" stroke="#a6f6df" strokeWidth="3" fill="none" />
                   <g textAnchor="middle">
                     <text x="3" y="-18" fontWeight="550" fontSize="21" fill="#eef2ff">
-                      {zh ? '会话授权' : 'Session access'}
+                      {copy.wallet.session}
                     </text>
                     <text x="3" y="6" fontWeight="550" fontSize="14" fill="#aebad0">
-                      {zh ? 'Orbit Run' : 'Orbit Run'}
+                      Orbit Run
                     </text>
                   </g>
                   <rect x="-98" y="29" width="202" height="100" rx="14" stroke="#363951" fill="#111b2d" />
                   <text x="-81" y="57" fontWeight="550" fontSize="13" fill="#a4a9c3">
-                    {zh ? '有效期' : 'Duration'}
+                    {copy.wallet.duration}
                   </text>
-                  <text x="34" y="57" fontWeight="550" fontSize="13" fill="#a6f6df">
-                    {zh ? '10 分钟' : '10 min'}
+                  <text x="89" textAnchor="end" y="57" fontWeight="550" fontSize="13" fill="#a6f6df">
+                    {copy.wallet.minutes}
                   </text>
                   <path d="M-83 77H90" stroke="#344059" />
                   <text x="-81" y="104" fontWeight="550" fontSize="13" fill="#a4a9c3">
-                    {zh ? '资产转移' : 'Transfers'}
+                    {copy.wallet.transfers}
                   </text>
-                  <text x="34" y="104" fontWeight="550" fontSize="13" fill="#eef2ff">
-                    {zh ? '已阻止' : 'Blocked'}
+                  <text x="89" textAnchor="end" y="104" fontWeight="550" fontSize="13" fill="#eef2ff">
+                    {copy.wallet.blocked}
                   </text>
                   <rect x="-98" y="152" width="202" height="43" rx="21.5" fill="#a6f6df" />
                   <g textAnchor="middle">
                     <text x="3" y="179" fontWeight="650" fontSize="15" fill="#101e2a">
-                      {zh ? '查看请求' : 'Review request'}
+                      {copy.wallet.review}
                     </text>
                   </g>
                   <path d="M-33 220H39" stroke="#bfc4d8" strokeWidth="3.5" strokeLinecap="round" />
@@ -214,22 +211,14 @@ export default function Wallet({ locale, page, children }: SpaceProps) {
       </section>
       <section id="demo" className="inner section">
         <div className="demo-intro">
-          <div className="tag">{zh ? '权限预览' : 'Permission preview'}</div>
+          <div className="tag">{copy.wallet.preview}</div>
           <h2>
-            <span>{zh ? '授予权限，' : 'Grant access.'}</span>
+            <span>{copy.wallet.grant}</span>
             <br />
-            <span className="muted">{zh ? '也能收回。' : 'Take it back.'}</span>
+            <span className="muted">{copy.wallet.revoke}</span>
           </h2>
-          <p>
-            {zh
-              ? '游戏申请在十分钟内保存你的进度。查看申请后，你可以拒绝，也可以先授权，再提前结束会话。'
-              : 'A game wants to save your progress for ten minutes. Review the request, decline it or try revoking access before the session ends.'}
-          </p>
-          <small>
-            {zh
-              ? '演示无需连接钱包，不会签名或使用真实资产。'
-              : 'This simulation uses no wallet, signatures or real assets.'}
-          </small>
+          <p>{copy.wallet.demoDescription}</p>
+          <small>{copy.wallet.simulation}</small>
         </div>
         <div className="interactive">
           <div className="wa-demo">
@@ -239,9 +228,9 @@ export default function Wallet({ locale, page, children }: SpaceProps) {
                   <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5z" />
                   <path d="m8.7 11.6 2.2 2.3 4.7-4.8" />
                 </svg>
-                <span>{zh ? '会话授权' : 'Session access'}</span>
+                <span>{copy.wallet.session}</span>
               </div>
-              <span className="wa-demo-label">{zh ? '本地模拟' : 'Local demo'}</span>
+              <span className="wa-demo-label">{copy.wallet.local}</span>
             </div>
             <div className="wa-content">
               <div className="wa-game">
@@ -282,46 +271,54 @@ export default function Wallet({ locale, page, children }: SpaceProps) {
                 </svg>
                 <div className="wa-name">
                   <strong>Orbit Run</strong>
-                  <span>{zh ? 'Sui 游戏' : 'Sui game'}</span>
+                  <span>{copy.wallet.game}</span>
                 </div>
-                <span className="wa-state" role="status" aria-live="polite" />
+                <span className="wa-state" role="status" aria-live="polite">
+                  {copy.demo.pending}
+                </span>
               </div>
               <div className="wa-rules">
                 <div className="wa-rule">
                   <svg className="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 3v6h9V3M7 21v-8h10v8" />
                   </svg>
-                  <span>{zh ? '保存游戏进度' : 'Save progress'}</span> <strong className="wa-permission" />
+                  <span>{copy.wallet.save}</span>{' '}
+                  <strong className="wa-permission">{copy.demo.requested}</strong>
                 </div>
                 <div className="wa-rule">
                   <svg className="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M3 7h17l-4-4m5 14H4l4 4" />
                   </svg>
-                  <span>{zh ? '转移资产' : 'Asset transfers'}</span>
-                  <strong>{zh ? '禁止' : 'Blocked'}</strong>
+                  <span>{copy.wallet.assets}</span>
+                  <strong>{copy.wallet.blocked}</strong>
                 </div>
                 <div className="wa-rule">
                   <svg className="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="12" r="9" />
                     <path d="M12 6v6l4 2" />
                   </svg>
-                  <span className="wa-duration" /> <strong className="wa-time" />
+                  <span className="wa-duration">{copy.demo.sessionLength}</span>{' '}
+                  <strong className="wa-time">{copy.demo.minutes}</strong>
                 </div>
               </div>
               <div className="wa-buttons">
-                <button type="button" className="wa-secondary" />
-                <button type="button" className="wa-primary" />
+                <button type="button" className="wa-secondary">
+                  {copy.demo.decline}
+                </button>
+                <button type="button" className="wa-primary">
+                  {copy.demo.approve}
+                </button>
               </div>
-              <span className="wa-note" />
+              <span className="wa-note">{copy.demo.pendingNote}</span>
             </div>
           </div>
         </div>
       </section>
       <section id="guide" className="inner section">
         <div>
-          <div className="tag">{zh ? '钱包管理' : 'Wallet controls'}</div>
+          <div className="tag">{copy.wallet.controls}</div>
           <h2>
-            <span>{zh ? '确认授权之前' : 'Before you approve.'}</span>
+            <span>{copy.wallet.guideTitle}</span>
           </h2>
           <a
             target="_blank"
@@ -329,7 +326,7 @@ export default function Wallet({ locale, page, children }: SpaceProps) {
             href="https://wallet.dubhe.obelisk.build/"
             className="text"
           >
-            <span>{zh ? '打开 Dubhe Wallet' : 'Open Dubhe Wallet'}</span>
+            <span>{copy.wallet.open}</span>
             <i data-icon="up" />
           </a>
         </div>
@@ -337,34 +334,22 @@ export default function Wallet({ locale, page, children }: SpaceProps) {
           <div className="detail-row">
             <span>01</span>
             <div>
-              <h3>{zh ? '谁在申请？' : 'Which app is asking?'}</h3>
-              <p>
-                {zh
-                  ? '先确认发起请求的应用和你选中的账户。本例中，请求来自一款游戏。'
-                  : 'Check the requesting app and the account you selected. For this example the request comes from a game.'}
-              </p>
+              <h3>{copy.wallet.app}</h3>
+              <p>{copy.wallet.appBody}</p>
             </div>
           </div>
           <div className="detail-row">
             <span>02</span>
             <div>
-              <h3>{zh ? '授予什么权限？' : 'What does access allow?'}</h3>
-              <p>
-                {zh
-                  ? '在这个例子中，保存游戏进度和转移资产是两项独立权限。游戏只申请保存进度。'
-                  : 'This example separates permission to save game progress from permission to transfer assets. Only the save action is requested.'}
-              </p>
+              <h3>{copy.wallet.permission}</h3>
+              <p>{copy.wallet.permissionBody}</p>
             </div>
           </div>
           <div className="detail-row">
             <span>03</span>
             <div>
-              <h3>{zh ? '权限何时结束？' : 'When does access end?'}</h3>
-              <p>
-                {zh
-                  ? '会话到期时，授权会结束。你也可以在演示中提前撤销授权，看看游戏再次申请时会发生什么。'
-                  : 'A time limit sets the end of the session. In the demo you can end it early, then see what happens when the game needs access again.'}
-              </p>
+              <h3>{copy.wallet.expiry}</h3>
+              <p>{copy.wallet.expiryBody}</p>
             </div>
           </div>
         </div>

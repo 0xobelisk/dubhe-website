@@ -29,5 +29,5 @@ test('the first service worker activation keeps the rendered page open', async (
     const cache = await caches.open('dubhe-cache-v1')
     return Boolean((await cache.match('/logo/light.png'))?.ok)
   })).toBe(true)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Build onchain\.\s*Make it Move\./)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/The real-time Move\s*engine for AI agents/)
 })

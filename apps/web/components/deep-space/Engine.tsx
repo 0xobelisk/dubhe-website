@@ -1,6 +1,7 @@
+import { useSpaceCopy } from './copy'
 import { Sky, Controls, NextProduct, type SpaceProps } from './Shared'
 export default function Engine({ locale, page, children }: SpaceProps) {
-  const zh = locale === 'zh-CN'
+  const copy = useSpaceCopy()
   return (
     <>
       <section className="hero" aria-labelledby="hero-title" data-rec="hero.section">
@@ -12,18 +13,14 @@ export default function Engine({ locale, page, children }: SpaceProps) {
               Dubhe Engine
             </div>
             <h1 id="hero-title">
-              <span>{zh ? '定义一份模型，' : 'One schema.'}</span>
+              <span>{copy.engine.title}</span>
               <br />
-              <span className="shine">{zh ? '生成两种代码。' : 'Two languages.'}</span>
+              <span className="shine">{copy.engine.accent}</span>
             </h1>
-            <p>
-              {zh
-                ? '用一份数据模型描述你的应用。Dubhe Engine 会据此生成 Move 合约和 TypeScript 类型。'
-                : 'Define your app’s data once. Dubhe Engine generates Move contracts and TypeScript types from the same schema.'}
-            </p>
+            <p>{copy.engine.description}</p>
             <div className="actions">
               <a href="#demo" className="btn main">
-                <span>{zh ? '试用生成器' : 'Try the generator'}</span>
+                <span>{copy.engine.tryGenerator}</span>
                 <i data-icon="down" />
               </a>
               <a
@@ -32,13 +29,13 @@ export default function Engine({ locale, page, children }: SpaceProps) {
                 rel="noopener noreferrer"
                 href="https://dubhe.mintlify.app/quickstart"
               >
-                <span>{zh ? '快速入门' : 'Quickstart'}</span>
+                <span>{copy.engine.quickstart}</span>
                 <i data-icon="up" />
               </a>
             </div>
           </div>
           <div className="product-art">
-            <svg className="object" viewBox="-310 -280 620 560" aria-hidden="true">
+            <svg className="object" direction="ltr" viewBox="-310 -280 620 560" aria-hidden="true">
               <defs>
                 <radialGradient id="aura">
                   <stop stopColor="#8176ff" stopOpacity=".42" />
@@ -118,9 +115,27 @@ export default function Engine({ locale, page, children }: SpaceProps) {
                 <ellipse cy="145" rx="248" ry="106" strokeDasharray="2 10" />
                 <ellipse cy="145" rx="279" ry="122" strokeDasharray="108 73 82 212" />
               </g>
-              <path d="M-189 -112v270" stroke="#90cfff" strokeWidth=".8" opacity=".44" strokeDasharray="3 8" />
-              <path d="M-151 -112v270" stroke="#90cfff" strokeWidth=".8" opacity=".44" strokeDasharray="3 8" />
-              <path d="M-113 -112v270" stroke="#90cfff" strokeWidth=".8" opacity=".44" strokeDasharray="3 8" />
+              <path
+                d="M-189 -112v270"
+                stroke="#90cfff"
+                strokeWidth=".8"
+                opacity=".44"
+                strokeDasharray="3 8"
+              />
+              <path
+                d="M-151 -112v270"
+                stroke="#90cfff"
+                strokeWidth=".8"
+                opacity=".44"
+                strokeDasharray="3 8"
+              />
+              <path
+                d="M-113 -112v270"
+                stroke="#90cfff"
+                strokeWidth=".8"
+                opacity=".44"
+                strokeDasharray="3 8"
+              />
               <path d="M-75 -112v270" stroke="#90cfff" strokeWidth=".8" opacity=".44" strokeDasharray="3 8" />
               <path d="M-37 -112v270" stroke="#90cfff" strokeWidth=".8" opacity=".44" strokeDasharray="3 8" />
               <path d="M1 -112v270" stroke="#90cfff" strokeWidth=".8" opacity=".44" strokeDasharray="3 8" />
@@ -314,27 +329,19 @@ export default function Engine({ locale, page, children }: SpaceProps) {
       </section>
       <section id="demo" className="inner section">
         <div className="demo-intro">
-          <div className="tag">{zh ? '玩家模型' : 'Player model'}</div>
+          <div className="tag">{copy.engine.playerModel}</div>
           <h2>
-            <span>{zh ? '添加字段，' : 'Add a field.'}</span>
+            <span>{copy.engine.addField}</span>
             <br />
-            <span className="muted">{zh ? '查看两端代码。' : 'See both sides.'}</span>
+            <span className="muted">{copy.engine.seeBoth}</span>
           </h2>
-          <p>
-            {zh
-              ? '为玩家加上分数或昵称，切换 Move 和 TypeScript，看看两端如何表示同一个字段。'
-              : 'Give a player a score or a display name. Switch between Move and TypeScript to see how each field is represented.'}
-          </p>
-          <small>
-            {zh
-              ? '页面在本地生成示例片段，不会调用编译器。'
-              : 'Illustrative code generated locally. No compiler runs here.'}
-          </small>
+          <p>{copy.engine.demoDescription}</p>
+          <small>{copy.engine.simulation}</small>
         </div>
         <div className="interactive">
           <div className="editor en-demo">
             <div className="en-pick">
-              <strong>{zh ? '玩家字段' : 'Player fields'}</strong>
+              <strong>{copy.engine.fields}</strong>
               <button aria-pressed="true" data-field="score">
                 score
               </button>
@@ -346,9 +353,9 @@ export default function Engine({ locale, page, children }: SpaceProps) {
               <button aria-pressed="false">Schema</button> <button aria-pressed="true">Move</button>
               <button aria-pressed="false">TypeScript</button>
             </div>
-            <pre tabIndex={0} aria-live="polite" />
+            <pre dir="ltr" tabIndex={0} aria-live="polite" />
             <div className="editor-bottom">
-              <span>{zh ? '示例代码' : 'Example code'}</span>
+              <span>{copy.engine.example}</span>
               <button id="step">
                 <span />
                 <i data-icon="arrow" />
@@ -359,9 +366,9 @@ export default function Engine({ locale, page, children }: SpaceProps) {
       </section>
       <section id="guide" className="inner section">
         <div>
-          <div className="tag">{zh ? '开发流程' : 'Development workflow'}</div>
+          <div className="tag">{copy.engine.workflow}</div>
           <h2>
-            <span>{zh ? '从数据模型到应用' : 'From model to app.'}</span>
+            <span>{copy.engine.guideTitle}</span>
           </h2>
           <a
             target="_blank"
@@ -369,7 +376,7 @@ export default function Engine({ locale, page, children }: SpaceProps) {
             href="https://github.com/0xobelisk/dubhe/tree/main/examples"
             className="text"
           >
-            <span>{zh ? '查看示例' : 'View examples'}</span>
+            <span>{copy.home.examples}</span>
             <i data-icon="up" />
           </a>
         </div>
@@ -377,34 +384,22 @@ export default function Engine({ locale, page, children }: SpaceProps) {
           <div className="detail-row">
             <span>01</span>
             <div>
-              <h3>{zh ? '定义数据' : 'Define the data'}</h3>
-              <p>
-                {zh
-                  ? '确定应用需要哪些字段。例如，等级可以用较小的整数表示，累计分数则需要更大的取值范围。'
-                  : 'Choose the fields your app needs. For a game, a player’s level might fit in a small integer while a lifetime score needs a wider type.'}
-              </p>
+              <h3>{copy.engine.defineData}</h3>
+              <p>{copy.engine.defineDataBody}</p>
             </div>
           </div>
           <div className="detail-row">
             <span>02</span>
             <div>
-              <h3>{zh ? '编写游戏规则' : 'Write the game rules'}</h3>
-              <p>
-                {zh
-                  ? '生成数据结构后，用 Move 定义得分条件，以及谁有权限更新玩家的分数。'
-                  : 'Generate the data structures, then use Move to decide when players can earn points and who can update their score.'}
-              </p>
+              <h3>{copy.engine.rules}</h3>
+              <p>{copy.engine.rulesBody}</p>
             </div>
           </div>
           <div className="detail-row">
             <span>03</span>
             <div>
-              <h3>{zh ? '接入客户端' : 'Connect the client'}</h3>
-              <p>
-                {zh
-                  ? '客户端用对应的 TypeScript 类型读取玩家状态。分数发生变化时，更新界面上的数值。'
-                  : 'Use the matching TypeScript types when your app reads the player state. Update the interface when the score changes.'}
-              </p>
+              <h3>{copy.engine.client}</h3>
+              <p>{copy.engine.clientBody}</p>
             </div>
           </div>
         </div>

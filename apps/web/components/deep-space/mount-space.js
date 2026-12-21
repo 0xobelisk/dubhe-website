@@ -1,12 +1,28 @@
 /* global IntersectionObserver, ResizeObserver, cancelAnimationFrame, devicePixelRatio, document, matchMedia, requestAnimationFrame, scrollTo, scrollY, sessionStorage, window */
 import { setupDemo } from './demos'
-export function mountSpace(container, page, zh) {
+export function mountSpace(container, page, copy) {
   const controller = new AbortController()
   const { signal } = controller
   const listen = (element, event, fn, opts) => element.addEventListener(event, fn, { ...opts, signal })
   const language = container.querySelector('[data-language-selector]')
+  const search = language.querySelector('input')
+  const languages = [...language.querySelectorAll('a[hreflang]')]
+  function filterLanguages() {
+    const term = search.value.trim().toLowerCase()
+    languages.forEach((link) => {
+      link.hidden = ![link.hreflang, link.textContent].some((value) => value.toLowerCase().includes(term))
+    })
+  }
+  search.hidden = false
+  listen(search, 'input', filterLanguages)
   listen(language, 'toggle', () => {
-    if (language.open) toggleMenu(false)
+    if (language.open) {
+      toggleMenu(false)
+      search.parentElement.scrollTop = 0
+    } else {
+      search.value = ''
+      filterLanguages()
+    }
   })
   const $ = (q) => container.querySelector(q),
     $$ = (q) => [...container.querySelectorAll(q)]
@@ -47,7 +63,6 @@ export function mountSpace(container, page, zh) {
     a.rel = 'noopener noreferrer'
   })
 
-  const tr = (en, cn) => (zh ? cn : en)
   function label(el, t) {
     el.title = t
     el.setAttribute('aria-label', t)
@@ -77,7 +92,7 @@ export function mountSpace(container, page, zh) {
     if (e.relatedTarget && !head.contains(e.relatedTarget)) toggleMenu(false)
   })
   listen(window, 'scroll', () => head.classList.toggle('solid', scrollY > 24), { passive: true })
-  listen(matchMedia('(max-width:960px)'), 'change', () => toggleMenu(false))
+  listen(matchMedia('(max-width:1099px)'), 'change', () => toggleMenu(false))
   const space = $('#space'),
     film = $('#film'),
     cinema = $('#cinema'),
@@ -149,12 +164,12 @@ export function mountSpace(container, page, zh) {
       draw(elapsed)
     }
     icon($('#pause i'), paused ? 'play' : 'pause')
-    label($('#pause'), paused ? tr('Play background', '播放背景') : tr('Pause background', '暂停背景'))
-    label($('#ambient'), ambient ? tr('Show website', '返回官网') : tr('View nebula', '只看星云'))
-    label(menu, tr('Menu', '菜单'))
-    label($('#cinema button'), tr('Close film', '关闭短片'))
-    if ($('.command button')) label($('.command button'), tr('Copy command', '复制命令'))
-    $('.scroll')?.setAttribute('aria-label', tr('Explore Dubhe', '探索 Dubhe'))
+    label($('#pause'), paused ? copy.demo.playBackground : copy.shared.pauseBackground)
+    label($('#ambient'), ambient ? copy.demo.showWebsite : copy.shared.viewNebula)
+    label(menu, copy.shared.menu)
+    label($('#cinema button'), copy.shared.closeFilm)
+    if ($('.command button')) label($('.command button'), copy.demo.copyCommand)
+    $('.scroll')?.setAttribute('aria-label', copy.shared.explore)
   }
   $('#pause').onclick = () => {
     paused = !paused
@@ -250,7 +265,7 @@ export function mountSpace(container, page, zh) {
             '</span>',
         )
         .join('')
-      $('#step span').textContent = tr('View ', '查看 ') + tabs[(n + 1) % 3].textContent
+      $('#step span').textContent = copy.demo.viewTab.replace('{tab}', tabs[(n + 1) % 3].textContent)
     }
     tabs.forEach((b, i) => (b.onclick = () => codeView(i)))
     $('#step').onclick = () => codeView((selected + 1) % 3)
@@ -272,7 +287,7 @@ export function mountSpace(container, page, zh) {
         node.remove()
         this.focus()
       }
-      $('#notice').textContent = ok ? tr('Command copied', '命令已复制') : this.dataset.copy
+      $('#notice').textContent = ok ? copy.demo.copied : this.dataset.copy
       clearTimeout(timer)
       timer = setTimeout(() => ($('#notice').textContent = ''), 2200)
     }
@@ -351,7 +366,7 @@ export function mountSpace(container, page, zh) {
     }
   }
 
-  setupDemo(page, container, listen, signal)
+  setupDemo(page, container, listen, signal, copy)
   return () => {
     controller.abort()
     viewport.disconnect()

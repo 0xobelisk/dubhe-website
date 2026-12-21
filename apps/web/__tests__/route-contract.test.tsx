@@ -147,9 +147,10 @@ describe('public product routes', () => {
     expectExternalLink(screen.getByRole('link', { name: 'Open NUMERON Messages' }), 'https://numeron.world/messages')
   })
 
-  it('Wallet keeps its localized heading outside the deep-space layouts', async () => {
+  it('Wallet leaves the hero to the layout and keeps localized guidance', async () => {
     render(await WalletPage({ params: Promise.resolve({ locale: 'fr' }) }))
-    expect(screen.getByRole('heading', { level: 1, name: french.productOverview.wallet.title })).toBeVisible()
+    expect(screen.queryByRole('heading', { level: 1 })).toBeNull()
+    expect(screen.getByRole('heading', { level: 2, name: french.productOverview.wallet.workflow })).toBeVisible()
     expect(screen.getByRole('link', { name: french.productOverview.wallet.recoverTitle })).toHaveAttribute('href', '#wallet-recovery')
   })
 
@@ -296,18 +297,20 @@ describe('events and public information', () => {
 })
 
 describe('real home and investor sections', () => {
-  it('serves the localized home on routes without a deep-space translation', async () => {
-    const { container } = render(
+  it('serves the localized French home with the same stack and case study', async () => {
+    const markup = renderToStaticMarkup(
       <NextIntlClientProvider locale="fr" messages={french} timeZone="UTC">
         {await Page({ params: Promise.resolve({ locale: 'fr' }) })}
       </NextIntlClientProvider>,
     )
-    expect(container.querySelector('[data-space]')).toBeNull()
-    const heading = await screen.findByRole('heading', { level: 1 })
-    expect(heading).toHaveTextContent(french.home.hero.title1)
-    expect(heading).toHaveTextContent(french.home.hero.title2)
-    expect(screen.getByRole('link', { name: french.home.hero.cta1 })).toHaveAttribute('href', 'https://github.com/0xobelisk/dubhe')
-    expect(await screen.findByText(french.home.ecosystem.projects.numeron.status)).toBeVisible()
+    const { container } = render(<div dangerouslySetInnerHTML={{ __html: markup }} />)
+    expect(container.querySelector('[data-space]')).toBeInTheDocument()
+    const heading = screen.getByRole('heading', { level: 1 })
+    expect(heading).toHaveTextContent(french.space.home.title)
+    expect(heading).toHaveTextContent(french.space.home.accent)
+    expect(screen.getByRole('link', { name: french.space.home.start })).toHaveAttribute('href', 'https://dubhe.mintlify.app/quickstart')
+    expect(screen.getByText(french.space.home.numeron)).toBeVisible()
+    expect(screen.getByRole('region', { name: french.productOverview.home.caseTitle })).toBeVisible()
   })
 
   it('renders the existing home content as soon as the route is ready, with no decorative loader delay', async () => {
@@ -547,7 +550,7 @@ describe.each(['en', 'zh-CN'] as const)('deep-space first paint in %s', locale =
   }
 
   it('renders the localized home, product links and verifiable receipts', async () => {
-    const root = firstPaint(await Page({ params }), '', locale === 'en' ? 'Build onchain. Make it Move.' : '构建链上应用。 从 Move 开始。')
+    const root = firstPaint(await Page({ params }), '', locale === 'en' ? 'The real-time Move engine for AI agents' : '面向 AI 智能体的 实时 Move 引擎')
     const page = within(root)
     expectExternalLink(page.getByRole('link', { name: locale === 'en' ? 'Start building' : '快速入门' }), 'https://dubhe.mintlify.app/quickstart')
     for (const route of Object.keys(productHeadings)) {
@@ -581,27 +584,34 @@ describe.each(['en', 'zh-CN'] as const)('deep-space first paint in %s', locale =
 
 describe('public route layout and search metadata contracts', () => {
   it.each(publicLayouts)('$route keeps its canonical URL, structured data, navigation and page content aligned', async ({ route, schemaType, load }) => {
-    const legacy = route in productHeadings
-    const locale = legacy ? 'fr' : 'en'
-    const messages = legacy ? french : english
+    const product = route in productHeadings
+    const locale = product ? 'fr' : 'en'
+    const messages = product ? french : english
     const params = Promise.resolve({ locale })
     const routeModule = await load()
     const metadata = routeModule.generateMetadata ? await routeModule.generateMetadata({ params }) : routeModule.metadata!
     expect(metadata.alternates?.canonical).toBe(`/${route}`)
     expect(metadata.openGraph?.url).toBe(`/${route}`)
 
-    const content = <h1>{`${route} product and community information`}</h1>
-    const { container } = render(
+    const content = product ? (route === 'wallet' ? await WalletPage({ params }) : null) : <h1>{`${route} product and community information`}</h1>
+    const markup = renderToStaticMarkup(
       <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
         {await routeModule.default({ children: content, params })}
       </NextIntlClientProvider>,
     )
+    const { container } = render(<div dangerouslySetInnerHTML={{ __html: markup }} />)
     const main = screen.getByRole('main')
-    expect(within(main).getByRole('heading', { level: 1, name: `${route} product and community information` })).toBeVisible()
-    expect(within(screen.getByRole('navigation')).getByRole('button', { name: messages.navigation.build, exact: true })).toBeVisible()
-    const footer = screen.getByRole('contentinfo')
-    expect(within(footer).getByRole('link', { name: messages.footer.links.privacy })).toHaveAttribute('href', '/' + locale + '/privacy')
-    expect(within(footer).getByRole('link', { name: messages.footer.links.terms })).toHaveAttribute('href', '/' + locale + '/terms')
+    const heading = product ? messages.space[route as keyof typeof productHeadings] : null
+    expect(within(main).getByRole('heading', {
+      level: 1,
+      name: heading ? `${heading.title} ${heading.accent}` : `${route} product and community information`,
+    })).toBeVisible()
+    const nav = within(screen.getByRole('navigation'))
+    expect(nav.getByRole('button', { name: product ? messages.space.shared.products : messages.navigation.build, exact: true })).toBeVisible()
+    const footer = within(screen.getByRole('contentinfo'))
+    const links = product ? messages.space.shared : messages.footer.links
+    expect(footer.getByRole('link', { name: links.privacy })).toHaveAttribute('href', '/' + locale + '/privacy')
+    expect(footer.getByRole('link', { name: links.terms })).toHaveAttribute('href', '/' + locale + '/terms')
 
     const schema = container.querySelector('script[type="application/ld+json"]')
     if (['grants', 'incubation', 'token', 'portal', 'proposal'].includes(route)) {

@@ -1,6 +1,7 @@
+import { useSpaceCopy } from './copy'
 import { Sky, Controls, type SpaceProps } from './Shared'
 export default function Home({ locale, page, children }: SpaceProps) {
-  const zh = locale === 'zh-CN'
+  const copy = useSpaceCopy()
   return (
     <>
       <section className="hero" aria-labelledby="hero-title" data-rec="hero.section">
@@ -8,19 +9,14 @@ export default function Home({ locale, page, children }: SpaceProps) {
         <div className="intro">
           <button className="film-open" data-film="">
             <i data-icon="play" />
-            <span>{zh ? '观看 Dubhe Wallet 短片' : 'Watch the Dubhe Wallet film'}</span>
+            <span>{copy.home.watchFilm}</span>
             <time dateTime="PT35S">0:35</time>
           </button>
           <h1 id="hero-title">
-            <span>{zh ? '构建链上应用。' : 'Build onchain.'}</span>
-            <br />
-            <span className="shine">{zh ? '从 Move 开始。' : 'Make it Move.'}</span>
+            <span>{copy.home.title}</span> <br />
+            <span className="shine">{copy.home.accent}</span>
           </h1>
-          <p>
-            {zh
-              ? 'Dubhe 是一套开源 Move 开发工具，帮你构建可验证的应用和全链游戏。'
-              : 'Dubhe is an open-source toolkit for building verifiable apps and fully onchain games with Move.'}
-          </p>
+          <p>{copy.home.description}</p>
           <div className="actions">
             <a
               className="btn main"
@@ -28,7 +24,7 @@ export default function Home({ locale, page, children }: SpaceProps) {
               rel="noopener noreferrer"
               href="https://dubhe.mintlify.app/quickstart"
             >
-              <span>{zh ? '快速入门' : 'Start building'}</span>
+              <span>{copy.home.start}</span>
               <i data-icon="arrow" />
             </a>
             <a
@@ -38,7 +34,7 @@ export default function Home({ locale, page, children }: SpaceProps) {
               href="https://github.com/0xobelisk/dubhe/tree/main/examples"
             >
               <i data-icon="git" />
-              <span>{zh ? '查看示例' : 'View examples'}</span>
+              <span>{copy.home.examples}</span>
             </a>
           </div>
         </div>
@@ -46,22 +42,18 @@ export default function Home({ locale, page, children }: SpaceProps) {
       </section>
       <section className="section inner two" id="developers">
         <div>
-          <div className="tag">{zh ? '开发者' : 'Developers'}</div>
+          <div className="tag">{copy.shared.developers}</div>
           <h2>
-            <span>{zh ? '一份定义，' : 'One schema.'}</span>
+            <span>{copy.home.schema}</span>
             <br />
-            <span className="muted">{zh ? '两种语言。' : 'Two languages.'}</span>
+            <span className="muted">{copy.home.languages}</span>
           </h2>
-          <p>
-            {zh
-              ? '只需定义一次玩家的等级和生命值。Dubhe 会根据同一份数据结构生成 Move 合约和 TypeScript 类型。'
-              : 'Define a player’s level and health once. Dubhe generates Move contracts and TypeScript types from the same schema.'}
-          </p>
+          <p>{copy.home.model}</p>
           <div className="command">
-            <code>
+            <code dir="ltr">
               <b>$</b> pnpm create dubhe
             </code>
-            <button aria-label="Copy command" data-copy="pnpm create dubhe">
+            <button aria-label={copy.demo.copyCommand} data-copy="pnpm create dubhe">
               <i data-icon="copy" />
             </button>
           </div>
@@ -71,19 +63,19 @@ export default function Home({ locale, page, children }: SpaceProps) {
             href="https://dubhe.mintlify.app/quickstart"
             className="text"
           >
-            <span>{zh ? '阅读开发指南' : 'Read the guide'}</span>
+            <span>{copy.home.guide}</span>
             <i data-icon="up" />
           </a>
         </div>
         <div className="editor">
-          <div className="tabs" aria-label="Code example">
+          <div className="tabs" aria-label={copy.demo.codeExample}>
             <button aria-pressed="true">Schema</button>
             <button aria-pressed="false">Move</button>
             <button aria-pressed="false">TypeScript</button>
           </div>
-          <pre aria-live="polite" tabIndex={0} />
+          <pre dir="ltr" aria-live="polite" tabIndex={0} />
           <div className="editor-bottom">
-            <span>{zh ? '玩家数据示例' : 'Player model example'}</span>
+            <span>{copy.home.player}</span>
             <button id="step">
               <span />
               <i data-icon="arrow" />
@@ -92,8 +84,8 @@ export default function Home({ locale, page, children }: SpaceProps) {
         </div>
       </section>
       <section className="section inner" id="products">
-        <div className="tag">{zh ? '产品' : 'Products'}</div>
-        <h2>{zh ? 'Dubhe 产品栈' : 'The Dubhe stack.'}</h2>
+        <div className="tag">{copy.shared.products}</div>
+        <h2>{copy.home.stack}</h2>
         <div className="two stack">
           <div className="art">
             <svg id="layers" aria-hidden="true" viewBox="0 0 520 410" />
@@ -106,13 +98,9 @@ export default function Home({ locale, page, children }: SpaceProps) {
                 <i data-icon="plus" />
               </button>
               <div>
-                <p>
-                  {zh
-                    ? '从数据模型开始，生成合约和客户端类型，再用 Move 编写应用逻辑。'
-                    : 'Start with a data model, generate contracts and client types, then write your app logic in Move.'}
-                </p>
+                <p>{copy.home.engine}</p>
                 <a href={'/' + locale + '/engine'} className="text">
-                  <span>{zh ? '探索 Dubhe Engine' : 'Explore Dubhe Engine'}</span>
+                  <span>{copy.home.exploreEngine}</span>
                   <i data-icon="arrow" />
                 </a>
               </div>
@@ -124,13 +112,9 @@ export default function Home({ locale, page, children }: SpaceProps) {
                 <i data-icon="plus" />
               </button>
               <div hidden>
-                <p>
-                  {zh
-                    ? '通过点对点通道在客户端之间同步状态，让多人应用能及时响应每次操作。'
-                    : 'Sync state between clients through peer-to-peer channels, so players can see each other’s actions as they happen.'}
-                </p>
+                <p>{copy.home.channel}</p>
                 <a href={'/' + locale + '/channel'} className="text">
-                  <span>{zh ? '探索 Dubhe Channel' : 'Explore Dubhe Channel'}</span>
+                  <span>{copy.home.exploreChannel}</span>
                   <i data-icon="arrow" />
                 </a>
               </div>
@@ -142,13 +126,9 @@ export default function Home({ locale, page, children }: SpaceProps) {
                 <i data-icon="plus" />
               </button>
               <div hidden>
-                <p>
-                  {zh
-                    ? '了解 Dubhe OS 如何用统一接口访问多个 Move 网络，分别读取各自的应用状态。'
-                    : 'Explore a common interface for reading independent app state across Move networks.'}
-                </p>
+                <p>{copy.home.os}</p>
                 <a href={'/' + locale + '/os'} className="text">
-                  <span>{zh ? '探索 Dubhe OS' : 'Explore Dubhe OS'}</span>
+                  <span>{copy.home.exploreOs}</span>
                   <i data-icon="arrow" />
                 </a>
               </div>
@@ -160,13 +140,9 @@ export default function Home({ locale, page, children }: SpaceProps) {
                 <i data-icon="plus" />
               </button>
               <div hidden>
-                <p>
-                  {zh
-                    ? '用 Dubhe Wallet 连接 Sui 应用，查看授权并确认交易。'
-                    : 'Connect to Sui apps, review permissions and approve transactions with Dubhe Wallet.'}
-                </p>
+                <p>{copy.home.wallet}</p>
                 <a href={'/' + locale + '/wallet'} className="text">
-                  <span>{zh ? '探索 Dubhe Wallet' : 'Explore Dubhe Wallet'}</span>
+                  <span>{copy.home.exploreWallet}</span>
                   <i data-icon="arrow" />
                 </a>
               </div>
@@ -175,8 +151,8 @@ export default function Home({ locale, page, children }: SpaceProps) {
         </div>
       </section>
       <section className="section inner" id="ecosystem">
-        <div className="tag">{zh ? '生态' : 'Ecosystem'}</div>
-        <h2>{zh ? '基于 Dubhe 构建' : 'Built with Dubhe.'}</h2>
+        <div className="tag">{copy.shared.ecosystem}</div>
+        <h2>{copy.home.builtWith}</h2>
         <div className="cases">
           <a target="_blank" rel="noopener noreferrer" href="https://numeron.world/">
             <div className="scene">
@@ -186,11 +162,7 @@ export default function Home({ locale, page, children }: SpaceProps) {
               Numeron World
               <i data-icon="up" />
             </h3>
-            <p>
-              {zh
-                ? '在同一个故事世界里玩游戏、看短片、读小说。'
-                : 'Games, short films and fiction set in a shared world.'}
-            </p>
+            <p>{copy.home.numeron}</p>
           </a>
           <a target="_blank" rel="noopener noreferrer" href="https://merak-testnet.obelisk.build/">
             <div className="scene merak">
@@ -201,19 +173,15 @@ export default function Home({ locale, page, children }: SpaceProps) {
               Merak
               <i data-icon="up" />
             </h3>
-            <p>
-              {zh
-                ? '比较做市商报价，在 Sui 测试网体验代币兑换。'
-                : 'Compare quotes and try swaps on the Sui testnet.'}
-            </p>
+            <p>{copy.home.merak}</p>
           </a>
         </div>
       </section>
       {children}
       <section id="community" className="section">
         <div className="inner">
-          <div className="tag">{zh ? '社区' : 'Community'}</div>
-          <h2>{zh ? '一起构建 Dubhe' : 'Build with us.'}</h2>
+          <div className="tag">{copy.shared.community}</div>
+          <h2>{copy.home.join}</h2>
           <div className="actions">
             <a
               className="btn main"
@@ -233,7 +201,12 @@ export default function Home({ locale, page, children }: SpaceProps) {
               Discord
               <i data-icon="up" />
             </a>
-            <a className="btn second" target="_blank" rel="noopener noreferrer" href="https://t.me/dubheengine">
+            <a
+              className="btn second"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://t.me/dubheengine"
+            >
               Telegram
               <i data-icon="up" />
             </a>

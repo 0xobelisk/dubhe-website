@@ -22,7 +22,8 @@ async function selectLanguage(page: Page, current: Locale, target: Locale, expec
     const filter = selector.getByRole('searchbox')
     await expect(filter).toBeVisible()
     await filter.fill('English')
-    await expect(selector.locator('a[hreflang]')).toHaveCount(1)
+    await expect(selector.locator('a[hreflang]:visible')).toHaveCount(1)
+    await expect(selector.locator('a[hreflang=fr]')).toBeHidden()
   }
   const option = selector.locator('a[hreflang="' + target + '"]')
   await expect(option).toHaveCount(1)

@@ -1,6 +1,7 @@
+import { useSpaceCopy } from './copy'
 import { Sky, Controls, NextProduct, type SpaceProps } from './Shared'
 export default function Os({ locale, page, children }: SpaceProps) {
-  const zh = locale === 'zh-CN'
+  const copy = useSpaceCopy()
   return (
     <>
       <section className="hero" aria-labelledby="hero-title" data-rec="hero.section">
@@ -12,28 +13,24 @@ export default function Os({ locale, page, children }: SpaceProps) {
               Dubhe OS
             </div>
             <h1 id="hero-title">
-              <span>{zh ? '多条网络，' : 'Many chains.'}</span>
+              <span>{copy.os.title}</span>
               <br />
-              <span className="shine">{zh ? '一个入口。' : 'One interface.'}</span>
+              <span className="shine">{copy.os.accent}</span>
             </h1>
-            <p>
-              {zh
-                ? 'Dubhe OS 探索如何让应用通过统一接口访问多个 Move 网络，同时让每个网络独立管理自身状态。'
-                : 'Dubhe OS explores a shared interface for apps across Move networks. Each network keeps its own state.'}
-            </p>
+            <p>{copy.os.description}</p>
             <div className="actions">
               <a href="#demo" className="btn main">
-                <span>{zh ? '体验架构示例' : 'Explore the model'}</span>
+                <span>{copy.os.explore}</span>
                 <i data-icon="down" />
               </a>
               <a className="btn second" href="#guide">
-                <span>{zh ? '了解架构' : 'Architecture'}</span>
+                <span>{copy.channel.architecture}</span>
                 <i data-icon="down" />
               </a>
             </div>
           </div>
           <div className="product-art">
-            <svg className="object" viewBox="-310 -280 620 560" aria-hidden="true">
+            <svg className="object" direction="ltr" viewBox="-310 -280 620 560" aria-hidden="true">
               <defs>
                 <radialGradient id="aura">
                   <stop stopColor="#ca6cfc" stopOpacity=".42" />
@@ -250,22 +247,14 @@ export default function Os({ locale, page, children }: SpaceProps) {
       </section>
       <section id="demo" className="inner section">
         <div className="demo-intro">
-          <div className="tag">{zh ? '架构预览' : 'Architecture preview'}</div>
+          <div className="tag">{copy.os.architecture}</div>
           <h2>
-            <span>{zh ? '同一个背包，' : 'One inventory.'}</span>
+            <span>{copy.os.inventory}</span>
             <br />
-            <span className="muted">{zh ? '不同的数据源。' : 'Different sources.'}</span>
+            <span className="muted">{copy.os.sources}</span>
           </h2>
-          <p>
-            {zh
-              ? '选择网络，跟随一次游戏背包查询。应用发出的请求相同，读取的数据来自不同网络。'
-              : 'Choose a network to trace an inventory request. The app asks the same question each time, but a different network supplies the answer.'}
-          </p>
-          <small>
-            {zh
-              ? '仅演示架构概念，不查询真实链上数据，也不转移资产。'
-              : 'Concept demo only. It does not query a live chain or move assets.'}
-          </small>
+          <p>{copy.os.demoDescription}</p>
+          <small>{copy.os.simulation}</small>
         </div>
         <div className="interactive">
           <div className="os-demo" data-network="sui">
@@ -281,11 +270,11 @@ export default function Os({ locale, page, children }: SpaceProps) {
               >
                 <path d="M12 2 2.8 7v10L12 22l9.2-5V7L12 2Zm0 20V12L2.8 7M12 12l9.2-5M7.4 4.5l9.2 5v4" />
               </svg>
-              <span>{zh ? '玩家背包' : 'Player inventory'}</span>
-              <span className="osd-note">{zh ? '本地概念演示' : 'Concept demo'}</span>
+              <span>{copy.os.playerInventory}</span>
+              <span className="osd-note">{copy.os.concept}</span>
             </div>
             <div className="osd-map">
-              <span className="osd-shared">{zh ? '应用共享接口' : 'Shared app interface'}</span>
+              <span className="osd-shared">{copy.os.shared}</span>
               <div className="osd-method" dir="ltr">
                 <span>inventory</span>(player)
               </div>
@@ -299,7 +288,7 @@ export default function Os({ locale, page, children }: SpaceProps) {
                 <path d="M300 0 V4 C300 46 100 10 100 62" /> <path d="M300 0 V62" />
                 <path d="M300 0 V4 C300 46 500 10 500 62" />
               </svg>
-              <div className="osd-nets" role="group" aria-labelledby="osd-instruction">
+              <div className="osd-nets" dir="ltr" role="group" aria-labelledby="osd-instruction">
                 <button type="button" aria-pressed="true">
                   <span className="osd-stack" aria-hidden="true">
                     <span />
@@ -321,9 +310,7 @@ export default function Os({ locale, page, children }: SpaceProps) {
               </div>
             </div>
             <div className="osd-result">
-              <div id="osd-instruction">
-                {zh ? '选择网络，查看数据来源' : 'Select a network to see the source'}
-              </div>
+              <div id="osd-instruction">{copy.os.select}</div>
               <div className="osd-copy" aria-live="polite" aria-atomic="true" />
             </div>
           </div>
@@ -331,9 +318,9 @@ export default function Os({ locale, page, children }: SpaceProps) {
       </section>
       <section id="guide" className="inner section">
         <div>
-          <div className="tag">{zh ? '设计原则' : 'Design principles'}</div>
+          <div className="tag">{copy.os.principles}</div>
           <h2>
-            <span>{zh ? '理解这套架构' : 'Inside the model.'}</span>
+            <span>{copy.os.guideTitle}</span>
           </h2>
           <a
             target="_blank"
@@ -341,7 +328,7 @@ export default function Os({ locale, page, children }: SpaceProps) {
             href="https://github.com/0xobelisk/dubhe"
             className="text"
           >
-            <span>{zh ? '浏览开发工具' : 'Browse the toolkit'}</span>
+            <span>{copy.os.browse}</span>
             <i data-icon="up" />
           </a>
         </div>
@@ -349,34 +336,22 @@ export default function Os({ locale, page, children }: SpaceProps) {
           <div className="detail-row">
             <span>01</span>
             <div>
-              <h3>{zh ? '统一应用接口' : 'A shared app interface'}</h3>
-              <p>
-                {zh
-                  ? '游戏通过同一个接口查询玩家背包。玩家切换网络时，界面可以沿用原来的布局。'
-                  : 'The game asks for a player’s inventory through one interface. The UI can keep its layout when a player changes networks.'}
-              </p>
+              <h3>{copy.os.interface}</h3>
+              <p>{copy.os.interfaceBody}</p>
             </div>
           </div>
           <div className="detail-row">
             <span>02</span>
             <div>
-              <h3>{zh ? '网络适配' : 'Network adapters'}</h3>
-              <p>
-                {zh
-                  ? '适配层把请求转换成目标网络能处理的格式，再将返回结果整理成应用能读取的数据。'
-                  : 'Each adapter translates the request for its network and maps the response back to a format the app understands.'}
-              </p>
+              <h3>{copy.os.adapters}</h3>
+              <p>{copy.os.adaptersBody}</p>
             </div>
           </div>
           <div className="detail-row">
             <span>03</span>
             <div>
-              <h3>{zh ? '独立状态' : 'Independent state'}</h3>
-              <p>
-                {zh
-                  ? '切换网络只会改变数据来源。物品仍然保留在原网络上，转移物品需要另外操作。'
-                  : 'Changing the selected network changes the source of the data. Items stay on their original network. A transfer would need a separate operation.'}
-              </p>
+              <h3>{copy.os.state}</h3>
+              <p>{copy.os.stateBody}</p>
             </div>
           </div>
         </div>

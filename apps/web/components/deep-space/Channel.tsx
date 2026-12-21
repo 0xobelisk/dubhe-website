@@ -1,6 +1,7 @@
+import { useSpaceCopy } from './copy'
 import { Sky, Controls, NextProduct, type SpaceProps } from './Shared'
 export default function Channel({ locale, page, children }: SpaceProps) {
-  const zh = locale === 'zh-CN'
+  const copy = useSpaceCopy()
   return (
     <>
       <section className="hero" aria-labelledby="hero-title" data-rec="hero.section">
@@ -12,28 +13,24 @@ export default function Channel({ locale, page, children }: SpaceProps) {
               Dubhe Channel
             </div>
             <h1 id="hero-title">
-              <span>{zh ? '两端互动，' : 'Two players.'}</span>
+              <span>{copy.channel.title}</span>
               <br />
-              <span className="shine">{zh ? '实时同步。' : 'One live world.'}</span>
+              <span className="shine">{copy.channel.accent}</span>
             </h1>
-            <p>
-              {zh
-                ? 'Dubhe Channel 让玩家通过点对点连接共享位置和操作，让每一端都能跟上变化。'
-                : 'Dubhe Channel connects players peer to peer, so movement and shared interactions can update as they happen.'}
-            </p>
+            <p>{copy.channel.description}</p>
             <div className="actions">
               <a href="#demo" className="btn main">
-                <span>{zh ? '体验同步' : 'Try live sync'}</span>
+                <span>{copy.channel.trySync}</span>
                 <i data-icon="down" />
               </a>
               <a className="btn second" href="#guide">
-                <span>{zh ? '工作原理' : 'How it works'}</span>
+                <span>{copy.channel.howItWorks}</span>
                 <i data-icon="down" />
               </a>
             </div>
           </div>
           <div className="product-art">
-            <svg className="object" viewBox="-310 -280 620 560" aria-hidden="true">
+            <svg className="object" direction="ltr" viewBox="-310 -280 620 560" aria-hidden="true">
               <defs>
                 <radialGradient id="aura">
                   <stop stopColor="#27a6ff" stopOpacity=".42" />
@@ -719,7 +716,14 @@ export default function Channel({ locale, page, children }: SpaceProps) {
                     strokeOpacity="0.7450000000000001"
                     strokeWidth="0.9"
                   />
-                  <ellipse rx="68" ry="111" stroke="#98f9fc" fill="none" filter="url(#soft)" strokeWidth="6" />
+                  <ellipse
+                    rx="68"
+                    ry="111"
+                    stroke="#98f9fc"
+                    fill="none"
+                    filter="url(#soft)"
+                    strokeWidth="6"
+                  />
                   <ellipse rx="67" ry="111" stroke="#98f9fc" fill="none" />
                   <circle r="96" fill="url(#star)" opacity=".9" />
                   <circle r="23" fill="white" filter="url(#soft)" />
@@ -906,7 +910,14 @@ export default function Channel({ locale, page, children }: SpaceProps) {
                     strokeOpacity="0.7450000000000001"
                     strokeWidth="0.9"
                   />
-                  <ellipse rx="68" ry="111" stroke="#98f9fc" fill="none" filter="url(#soft)" strokeWidth="6" />
+                  <ellipse
+                    rx="68"
+                    ry="111"
+                    stroke="#98f9fc"
+                    fill="none"
+                    filter="url(#soft)"
+                    strokeWidth="6"
+                  />
                   <ellipse rx="67" ry="111" stroke="#98f9fc" fill="none" />
                   <circle r="96" fill="url(#star)" opacity=".9" />
                   <circle r="23" fill="white" filter="url(#soft)" />
@@ -965,22 +976,14 @@ export default function Channel({ locale, page, children }: SpaceProps) {
       </section>
       <section id="demo" className="inner section">
         <div className="demo-intro">
-          <div className="tag">{zh ? '同步演示' : 'Sync demo'}</div>
+          <div className="tag">{copy.channel.demo}</div>
           <h2>
-            <span>{zh ? '移动一颗星，' : 'Move a star.'}</span>
+            <span>{copy.channel.moveStar}</span>
             <br />
-            <span className="muted">{zh ? '两端一起变。' : 'Watch it follow.'}</span>
+            <span className="muted">{copy.channel.follow}</span>
           </h2>
-          <p>
-            {zh
-              ? '在左侧星图上移动天枢星。暂停同步，再改变它的位置，恢复同步后观察另一端的变化。'
-              : 'Move Dubhe on the first map. Pause sync, change its position, then reconnect to bring the second map up to date.'}
-          </p>
-          <small>
-            {zh
-              ? '本页模拟两个客户端，无需连接网络。'
-              : 'Two simulated clients in this tab. No network connection is required.'}
-          </small>
+          <p>{copy.channel.demoDescription}</p>
+          <small>{copy.channel.simulation}</small>
         </div>
         <div className="interactive">
           <div className="ch-demo">
@@ -996,13 +999,13 @@ export default function Channel({ locale, page, children }: SpaceProps) {
                   >
                     <path d="M2 12h4l3-8 5 16 3-8h5" />
                   </svg>
-                  <span>{zh ? '本地模拟' : 'Local simulation'}</span>
+                  <span>{copy.channel.local}</span>
                 </div>
                 <span className="ch-status" role="status">
-                  In sync
+                  {copy.demo.inSync}
                 </span>
               </div>
-              <div className="ch-maps">
+              <div className="ch-maps" dir="ltr">
                 <button
                   type="button"
                   className="ch-map ch-control"
@@ -1010,7 +1013,7 @@ export default function Channel({ locale, page, children }: SpaceProps) {
                   aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
                 >
                   <span className="ch-meta">
-                    <span>{zh ? '客户端 A' : 'Client A'}</span>
+                    <span>{copy.channel.clientA}</span>
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 20 20"
@@ -1025,7 +1028,7 @@ export default function Channel({ locale, page, children }: SpaceProps) {
                 </button>
                 <div className="ch-map">
                   <span className="ch-meta">
-                    <span>{zh ? '客户端 B' : 'Client B'}</span>
+                    <span>{copy.channel.clientB}</span>
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 20 20"
@@ -1043,7 +1046,7 @@ export default function Channel({ locale, page, children }: SpaceProps) {
               </div>
               <div className="ch-row ch-foot">
                 <span className="ch-note" id="ch-note">
-                  Drag the star in A or use the arrow keys.
+                  {copy.demo.dragHint}
                 </span>
                 <div className="ch-tools">
                   <button type="button" className="ch-toggle">
@@ -1056,9 +1059,9 @@ export default function Channel({ locale, page, children }: SpaceProps) {
                     >
                       <path />
                     </svg>
-                    <span>Pause sync</span>
+                    <span>{copy.demo.pauseSync}</span>
                   </button>
-                  <button type="button" className="ch-reset" aria-label="Reset demo">
+                  <button type="button" className="ch-reset" aria-label={copy.demo.reset}>
                     <svg
                       viewBox="0 0 20 20"
                       aria-hidden="true"
@@ -1077,12 +1080,12 @@ export default function Channel({ locale, page, children }: SpaceProps) {
       </section>
       <section id="guide" className="inner section">
         <div>
-          <div className="tag">{zh ? '架构' : 'Architecture'}</div>
+          <div className="tag">{copy.channel.architecture}</div>
           <h2>
-            <span>{zh ? '哪些数据该上链？' : 'What travels where?'}</span>
+            <span>{copy.channel.guideTitle}</span>
           </h2>
           <a target="_blank" rel="noopener noreferrer" href="https://dubhe.mintlify.app/" className="text">
-            <span>{zh ? '阅读文档' : 'Read the docs'}</span>
+            <span>{copy.channel.readDocs}</span>
             <i data-icon="up" />
           </a>
         </div>
@@ -1090,34 +1093,22 @@ export default function Channel({ locale, page, children }: SpaceProps) {
           <div className="detail-row">
             <span>01</span>
             <div>
-              <h3>{zh ? '玩家输入' : 'Player input'}</h3>
-              <p>
-                {zh
-                  ? '玩家移动时，客户端就可以在本地绘制新位置。第一张星图展示的就是这个视角。'
-                  : 'A client can draw a new position as soon as a player moves. The first map shows this local view.'}
-              </p>
+              <h3>{copy.channel.input}</h3>
+              <p>{copy.channel.inputBody}</p>
             </div>
           </div>
           <div className="detail-row">
             <span>02</span>
             <div>
-              <h3>{zh ? '点对点更新' : 'Peer updates'}</h3>
-              <p>
-                {zh
-                  ? 'Channel 在客户端之间传递即时状态。这个例子里，重连时只需获取星标的最新位置。'
-                  : 'Channel carries short-lived updates between peers. In this example the remote view needs only the latest position when it reconnects.'}
-              </p>
+              <h3>{copy.channel.peers}</h3>
+              <p>{copy.channel.peersBody}</p>
             </div>
           </div>
           <div className="detail-row">
             <span>03</span>
             <div>
-              <h3>{zh ? '链上结果' : 'Onchain results'}</h3>
-              <p>
-                {zh
-                  ? '游戏可以在链下同步光标移动，把发放藏品这类需要长期保存的结果交给 Move 合约处理。'
-                  : 'A game can leave cursor movements offchain and use a Move contract for lasting outcomes such as awarding a collectible.'}
-              </p>
+              <h3>{copy.channel.results}</h3>
+              <p>{copy.channel.resultsBody}</p>
             </div>
           </div>
         </div>
