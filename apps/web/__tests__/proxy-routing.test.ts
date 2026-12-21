@@ -67,8 +67,12 @@ describe('proxy locale routing with real next-intl middleware', () => {
     expectSecurityHeaders(response)
   })
 
-  it('keeps all 16 existing locale-prefixed routes on their original middleware', async () => {
-    expect(routing.locales).toHaveLength(16)
+  it('keeps all 22 locale-prefixed routes on their original middleware', async () => {
+    expect(routing.locales).toHaveLength(22)
+    expect(routing.locales).toEqual(expect.arrayContaining([
+      'zh-CN', 'zh-TW', 'en', 'id', 'vi', 'ko', 'ja', 'fr', 'ru', 'hi', 'ha',
+      'ur', 'uk', 'tr', 'th', 'pt', 'bn', 'es', 'de', 'ar', 'it', 'ms',
+    ]))
     for (const locale of routing.locales) {
       const pathname = `/${locale}/engine?source=prefixed`
       const init = { headers: { 'accept-language': 'fr', cookie: 'NEXT_LOCALE=fr' } }
@@ -84,7 +88,7 @@ describe('proxy locale routing with real next-intl middleware', () => {
   })
 
   it('preserves normalization of case variants and encoded locale prefixes', async () => {
-    for (const pathname of ['/EN/engine', '/%65n/engine', '/zh-tw/engine']) {
+    for (const pathname of ['/EN/engine', '/%65n/engine', '/zh-tw/engine', '/zh-cn/engine']) {
       const response = await proxy(request(pathname))
       expectOriginalRouting(response, originalIntlProxy(request(pathname)))
     }

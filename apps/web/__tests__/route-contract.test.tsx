@@ -1,4 +1,11 @@
 import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { NextIntlClientProvider } from 'next-intl'
+import { localeNames } from '../i18n/routing'
+import english from '../messages/en.json'
+import chinese from '../messages/zh-CN.json'
+import french from '../messages/fr.json'
+import NewHomePage from '../components/NewHomePage'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import userEvent from '@testing-library/user-event'
 import { act, render, screen, within } from '../test-utils'
@@ -85,13 +92,13 @@ vi.mock('next/image', () => ({
   default: ({ fill: _fill, priority: _priority, quality: _quality, placeholder: _placeholder, blurDataURL: _blur, ...props }: React.ImgHTMLAttributes<HTMLImageElement> & Record<string, unknown>) => <img {...props} />,
 }))
 
-// The server translation boundary uses the same real English catalog as the
-// client provider. It does not need a running Next request to render Wallet.
+// Keep server translations in sync with the real catalogs used for first paint.
 vi.mock('next-intl/server', async () => {
   const { createTranslator } = await import('next-intl')
-  const { default: messages } = await import('../messages/en.json')
+  const catalogs = { en: english, 'zh-CN': chinese, fr: french }
   return {
-    getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) => createTranslator({ locale, namespace, messages }),
+    getTranslations: async ({ locale, namespace }: { locale: keyof typeof catalogs; namespace: string }) =>
+      createTranslator({ locale, namespace, messages: catalogs[locale] }),
   }
 })
 
@@ -133,11 +140,17 @@ describe('public product routes', () => {
 
   it('Wallet explains how to connect and recover an existing account', async () => {
     render(await WalletPage({ params }))
-    expect(screen.getByRole('heading', { level: 1, name: 'Use Dubhe Wallet with Sui apps' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 2, name: english.productOverview.wallet.workflow })).toBeVisible()
     expectExternalLink(screen.getByRole('link', { name: 'Open Dubhe Wallet' }), 'https://wallet.dubhe.obelisk.build')
     expect(screen.getByRole('link', { name: 'Recover access to a wallet' })).toHaveAttribute('href', '#wallet-recovery')
     expect(screen.getByRole('heading', { name: 'Check the account and network' })).toBeVisible()
     expectExternalLink(screen.getByRole('link', { name: 'Open NUMERON Messages' }), 'https://numeron.world/messages')
+  })
+
+  it('Wallet keeps its localized heading outside the deep-space layouts', async () => {
+    render(await WalletPage({ params: Promise.resolve({ locale: 'fr' }) }))
+    expect(screen.getByRole('heading', { level: 1, name: french.productOverview.wallet.title })).toBeVisible()
+    expect(screen.getByRole('link', { name: french.productOverview.wallet.recoverTitle })).toHaveAttribute('href', '#wallet-recovery')
   })
 
   it('Labs identifies the independent labs and links to each published project', () => {
@@ -283,8 +296,22 @@ describe('events and public information', () => {
 })
 
 describe('real home and investor sections', () => {
-  it('renders the real home content as soon as the route is ready, with no decorative loader delay', async () => {
-    render(<Page />)
+  it('serves the localized home on routes without a deep-space translation', async () => {
+    const { container } = render(
+      <NextIntlClientProvider locale="fr" messages={french} timeZone="UTC">
+        {await Page({ params: Promise.resolve({ locale: 'fr' }) })}
+      </NextIntlClientProvider>,
+    )
+    expect(container.querySelector('[data-space]')).toBeNull()
+    const heading = await screen.findByRole('heading', { level: 1 })
+    expect(heading).toHaveTextContent(french.home.hero.title1)
+    expect(heading).toHaveTextContent(french.home.hero.title2)
+    expect(screen.getByRole('link', { name: french.home.hero.cta1 })).toHaveAttribute('href', 'https://github.com/0xobelisk/dubhe')
+    expect(await screen.findByText(french.home.ecosystem.projects.numeron.status)).toBeVisible()
+  })
+
+  it('renders the existing home content as soon as the route is ready, with no decorative loader delay', async () => {
+    render(<NewHomePage />)
     expect(await screen.findByRole('heading', { level: 1, name: /We make the Dubhe\.\s*You make it Move\./ })).toBeVisible()
     expect(screen.getByRole('link', { name: 'Get Dubhe Stack' })).toHaveAttribute('href', 'https://github.com/0xobelisk/dubhe')
     expect(await screen.findByText('External players invited to playtest')).toBeVisible()
@@ -352,21 +379,28 @@ describe('browser-facing community components', () => {
   it('filters supported languages by native name and preserves the current product route when switching', async () => {
     nextRouter.replace.mockClear()
     const user = userEvent.setup()
-    render(<LanguageSelector />)
-    const toggle = screen.getByRole('button')
-    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    const { container } = render(<LanguageSelector />)
+    const menu = container.querySelector('details[data-language-selector]')!
+    const toggle = menu.querySelector('summary')!
+    expect(menu).not.toHaveAttribute('open')
     await user.click(toggle)
+    expect(menu).toHaveAttribute('open')
     expect(screen.getByText('Filter list (22 languages)')).toBeVisible()
+    expect(menu.querySelectorAll('a[hreflang]')).toHaveLength(22)
     await user.type(screen.getByPlaceholderText('Type to filter'), '日本語')
     expect(screen.getByText('Filter list (1 languages)')).toBeVisible()
-    expect(screen.queryByRole('button', { name: /English/ })).not.toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: /日本語/ }))
-    expect(nextRouter.replace).toHaveBeenCalledWith('/ja/wallet')
-    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('link', { name: /English/ })).not.toBeInTheDocument()
+    const japanese = screen.getByRole('link', { name: /日本語/ })
+    expect(japanese).toHaveAttribute('href', '/ja/wallet')
+    expect(japanese).toHaveAttribute('hreflang', 'ja')
+    expect(nextRouter.replace).not.toHaveBeenCalled()
+    await user.keyboard('{Escape}')
+    expect(menu).not.toHaveAttribute('open')
+    expect(toggle).toHaveFocus()
     await user.click(toggle)
-    expect(screen.getByText('Filter list (22 languages)')).toBeVisible()
+    expect(await screen.findByText('Filter list (22 languages)')).toBeVisible()
     await user.click(document.body)
-    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(menu).not.toHaveAttribute('open')
   })
 
   it('shows loading progress and constellation discovery, and clears its completion work on unmount', () => {
@@ -468,21 +502,106 @@ const publicLayouts: Array<{ route: string; schemaType: string; load: () => Prom
   { route: 'wallet', schemaType: 'SoftwareApplication', load: () => import('../app/[locale]/wallet/layout') },
 ]
 
+const productHeadings = {
+  engine: { en: 'One schema. Two languages.', 'zh-CN': '定义一份模型， 生成两种代码。' },
+  channel: { en: 'Two players. One live world.', 'zh-CN': '两端互动， 实时同步。' },
+  os: { en: 'Many chains. One interface.', 'zh-CN': '多条网络， 一个入口。' },
+  wallet: { en: 'Your wallet. Your call.', 'zh-CN': '你的钱包， 由你授权。' },
+}
+
+describe.each(['en', 'zh-CN'] as const)('deep-space first paint in %s', locale => {
+  const messages = locale === 'en' ? english : chinese
+  const params = Promise.resolve({ locale })
+
+  // Verify the HTML available before the client interactions or video can load.
+  function firstPaint(content: React.ReactNode, suffix: string, title: string) {
+    const markup = renderToStaticMarkup(
+      <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
+        {content}
+      </NextIntlClientProvider>,
+    )
+    // Mount static HTML under Testing Library's normal cleanup lifecycle.
+    const { container: root } = render(<div dangerouslySetInnerHTML={{ __html: markup }} />)
+    const page = within(root)
+    expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(title)
+    expect(root.querySelector('[data-rec="hero.section"] video#space')).toHaveAttribute('src', '/space/sky.mp4')
+    expect(root.querySelector('video#space')).toHaveAttribute('poster', '/space/nebula.jpg')
+    expect(root.querySelector('[data-rec="hero.constellation"]')).toBeInTheDocument()
+    const nav = page.getByRole('navigation')
+    expect(nav).toHaveAttribute('data-rec', 'nav.bar')
+    expect(nav.querySelector('[data-rec="nav.brand"]')).toHaveAttribute('href', '/' + locale)
+    expect(within(nav).getByRole('button', { name: locale === 'en' ? 'Products' : '产品' })).toBeVisible()
+    const selector = nav.querySelector('details[data-language-selector]')!
+    expect(selector.querySelector('summary')).toBeVisible()
+    expect(selector.querySelectorAll('a[hreflang]')).toHaveLength(22)
+    for (const [code, label] of Object.entries(localeNames)) {
+      const link = selector.querySelector('a[hreflang="' + code + '"]')
+      expect(link).toHaveAttribute('href', '/' + code + suffix)
+      expect(link).toHaveTextContent(label)
+    }
+    const footer = within(page.getByRole('contentinfo'))
+    expect(footer.getByRole('link', { name: locale === 'en' ? 'Privacy' : '隐私' })).toHaveAttribute('href', '/' + locale + '/privacy')
+    expect(footer.getByRole('link', { name: locale === 'en' ? 'Terms' : '条款' })).toHaveAttribute('href', '/' + locale + '/terms')
+    expect(footer.getByRole('link', { name: locale === 'en' ? 'Media kit' : '媒体资料' })).toHaveAttribute('href', '/' + locale + '/media-kit')
+    return root
+  }
+
+  it('renders the localized home, product links and verifiable receipts', async () => {
+    const root = firstPaint(await Page({ params }), '', locale === 'en' ? 'Build onchain. Make it Move.' : '构建链上应用。 从 Move 开始。')
+    const page = within(root)
+    expectExternalLink(page.getByRole('link', { name: locale === 'en' ? 'Start building' : '快速入门' }), 'https://dubhe.mintlify.app/quickstart')
+    for (const route of Object.keys(productHeadings)) {
+      expect(root.querySelector('article#' + route + ' a')).toHaveAttribute('href', '/' + locale + '/' + route)
+    }
+    const example = page.getByRole('region', { name: messages.productOverview.home.caseTitle })
+    expect(within(example).getByRole('heading', { name: messages.productOverview.home.receipts })).toBeVisible()
+    expect(example.querySelectorAll('a[href^="https://dubhe-scan.obelisk.build/commonware/tx/"]')).toHaveLength(2)
+  })
+
+  it.each(Object.keys(productHeadings) as (keyof typeof productHeadings)[])('keeps %s localized with the correct structured data', async route => {
+    const layout = await publicLayouts.find(item => item.route === route)!.load()
+    const metadata = layout.generateMetadata ? await layout.generateMetadata({ params }) : layout.metadata!
+    expect(metadata.alternates?.canonical).toBe('/' + route)
+    expect(metadata.openGraph?.url).toBe('/' + route)
+    const children = route === 'wallet' ? await WalletPage({ params }) : null
+    const root = firstPaint(await layout.default({ params, children }), '/' + route, productHeadings[route][locale])
+    expect(root.querySelector('.switcher a[aria-current="page"]')).toHaveAttribute('href', '/' + locale + '/' + route)
+    expect(root.querySelector('#demo')).toBeVisible()
+    const schema = root.querySelector('script[type="application/ld+json"]')!
+    expect(JSON.parse(schema.textContent!)).toMatchObject({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      url: 'https://dubhe.obelisk.build/' + route,
+    })
+    if (route === 'wallet') {
+      expect(root.querySelector('#wallet-recovery')).toHaveTextContent(messages.productOverview.wallet.recoverTitle)
+    }
+  })
+})
+
 describe('public route layout and search metadata contracts', () => {
   it.each(publicLayouts)('$route keeps its canonical URL, structured data, navigation and page content aligned', async ({ route, schemaType, load }) => {
+    const legacy = route in productHeadings
+    const locale = legacy ? 'fr' : 'en'
+    const messages = legacy ? french : english
+    const params = Promise.resolve({ locale })
     const routeModule = await load()
     const metadata = routeModule.generateMetadata ? await routeModule.generateMetadata({ params }) : routeModule.metadata!
     expect(metadata.alternates?.canonical).toBe(`/${route}`)
     expect(metadata.openGraph?.url).toBe(`/${route}`)
 
     const content = <h1>{`${route} product and community information`}</h1>
-    const { container } = render(await routeModule.default({ children: content, params }))
+    const { container } = render(
+      <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
+        {await routeModule.default({ children: content, params })}
+      </NextIntlClientProvider>,
+    )
     const main = screen.getByRole('main')
     expect(within(main).getByRole('heading', { level: 1, name: `${route} product and community information` })).toBeVisible()
-    expect(within(screen.getByRole('navigation')).getByRole('button', { name: 'Build', exact: true })).toBeVisible()
+    expect(within(screen.getByRole('navigation')).getByRole('button', { name: messages.navigation.build, exact: true })).toBeVisible()
     const footer = screen.getByRole('contentinfo')
-    expect(within(footer).getByRole('link', { name: /Privacy/i })).toHaveAttribute('href', '/en/privacy')
-    expect(within(footer).getByRole('link', { name: /Terms/i })).toHaveAttribute('href', '/en/terms')
+    expect(within(footer).getByRole('link', { name: messages.footer.links.privacy })).toHaveAttribute('href', '/' + locale + '/privacy')
+    expect(within(footer).getByRole('link', { name: messages.footer.links.terms })).toHaveAttribute('href', '/' + locale + '/terms')
 
     const schema = container.querySelector('script[type="application/ld+json"]')
     if (['grants', 'incubation', 'token', 'portal', 'proposal'].includes(route)) {

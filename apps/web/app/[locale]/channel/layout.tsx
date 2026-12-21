@@ -1,3 +1,4 @@
+import { SpacePage, isSpaceLocale } from "@/components/deep-space/SpacePage"
 import { Metadata } from 'next'
 import Navigation from '@/components/navigation'
 import Footer from '@/components/footer'
@@ -39,11 +40,13 @@ export const metadata: Metadata = {
   },
 }
 
-export default function ChannelLayout({
-  children,
+export default async function ChannelLayout({
+  children, params,
 }: {
   children: React.ReactNode
+  params: Promise<{ locale:string }>
 }) {
+  const { locale } = await params
   return (
     <>
       <script
@@ -71,11 +74,13 @@ export default function ChannelLayout({
           })
         }}
       />
+      {isSpaceLocale(locale) ? (<SpacePage locale={locale} page="channel" />) : (<>
       <Navigation />
       <main className="pt-16">
         {children}
       </main>
       <Footer />
+      </>)}
     </>
   )
 }

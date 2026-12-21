@@ -11,7 +11,7 @@ const receipts = [
   { kind: "purchase", digest: "10f7f418d05472ccd5648706a69593be64779c6ba2e243a8424f4eb6e664de58" },
 ] as const
 
-export default function ProductOverview() {
+export default function ProductOverview({space=false}: {space?:boolean} = {}) {
   const t = useTranslations("productOverview.home")
   const direction = useLocale() === "ur" ? "rtl" : undefined
   const products = [
@@ -82,14 +82,14 @@ export default function ProductOverview() {
         </div>
       </section>
 
-      <section dir={direction} aria-labelledby="developer-tools-title" className="bg-slate-50 px-6 py-16 text-slate-950 sm:py-20 lg:px-8">
+      <section dir={direction} aria-labelledby="developer-tools-title" className={space ? "space-tools px-6 py-16 text-white sm:py-20 lg:px-8" : "bg-slate-50 px-6 py-16 text-slate-950 sm:py-20 lg:px-8"}>
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 id="developer-tools-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("toolsTitle")}</h2>
               <p className="mt-3 max-w-2xl leading-relaxed text-slate-600">{t("toolsDescription")}</p>
             </div>
-            <a href="https://dubhe-docs.obelisk.build/dubhe/sui/quick-start" target="_blank" rel="noopener noreferrer"
+            <a href="https://dubhe.mintlify.app/quickstart" target="_blank" rel="noopener noreferrer"
               className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800">
               <BookOpen className="h-4 w-4 shrink-0" aria-hidden />{t("quickStart")}<ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
             </a>

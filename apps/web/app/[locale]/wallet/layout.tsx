@@ -1,3 +1,4 @@
+import { SpacePage, isSpaceLocale } from "@/components/deep-space/SpacePage"
 import type { Metadata } from "next"
 import Navigation from "@/components/navigation"
 import Footer from "@/components/footer"
@@ -44,9 +45,11 @@ export default async function WalletLayout({ children, params }: Props) {
           }),
         }}
       />
+      {isSpaceLocale(locale) ? (<SpacePage locale={locale} page="wallet">{children}</SpacePage>) : (<>
       <Navigation />
       <main className="pt-16">{children}</main>
       <Footer />
+      </>)}
     </>
   )
 }

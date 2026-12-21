@@ -1,3 +1,4 @@
+import { isSpaceLocale } from "@/components/deep-space/locales"
 import { ArrowUpRight, Fingerprint, KeyRound, ScanLine, Wallet } from "lucide-react"
 
 import { getTranslations } from "next-intl/server"
@@ -13,8 +14,14 @@ export default async function WalletPage({ params }: WalletPageProps) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: "productOverview.wallet" })
 
+  const space = isSpaceLocale(locale)
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className={space ? "wallet-guidance" : "min-h-screen bg-slate-950 text-white"}>
+      {space ? (
+      <div className="mx-auto flex max-w-7xl flex-wrap gap-6 px-6 pt-12 lg:px-8">
+        <a href={walletUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-emerald-300">{t("open")}</a>
+        <a href="#wallet-recovery" className="font-medium text-violet-200">{t("recoverTitle")}</a>
+      </div>) : (
       <section className="border-b border-slate-800 bg-[radial-gradient(ellipse_at_top_right,_#153a39,_transparent_55%),radial-gradient(ellipse_at_bottom_left,_#14214b,_transparent_70%)] px-6 py-16 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <p className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-200">
@@ -32,7 +39,7 @@ export default async function WalletPage({ params }: WalletPageProps) {
             </a>
           </div>
         </div>
-      </section>
+      </section>)}
 
       <section aria-labelledby="wallet-connect-title" className="mx-auto max-w-7xl px-6 py-14 sm:py-16 lg:px-8">
         <h2 id="wallet-connect-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("workflow")}</h2>

@@ -10,10 +10,18 @@ export default defineConfig({
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
-      runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
+      runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*", "!/space/*", "!/brand/*", "!/mediakit/*"],
     },
     env: {
       ASSETS: bindings.assets(),
+      ...(production ? {
+        NEXT_CONFIG_ENV: bindings.secret(),
+        RESEND_API_KEY: bindings.secret(),
+        RESEND_FROM_EMAIL: bindings.secret(),
+        RESEND_TO_EMAIL: bindings.secret(),
+        NEXT_PUBLIC_API_URL: bindings.text(process.env.NEXT_PUBLIC_API_URL ?? ""),
+        NEXT_PUBLIC_SENTRY_DSN: bindings.text(process.env.NEXT_PUBLIC_SENTRY_DSN ?? ""),
+      } : {}),
       SITE_DEPLOYMENT: bindings.text(production ? "production" : "preview"),
     },
   }),
