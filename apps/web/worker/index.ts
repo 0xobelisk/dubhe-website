@@ -1,4 +1,5 @@
 import app from 'vinext/server/fetch-handler';
+import { serveFilm } from '../lib/film-range';
 import { handleDownload } from '../lib/mediakit/download';
 
 type WorkerEnvironment = {
@@ -14,7 +15,15 @@ export default {
   ): Promise<Response> {
     const url = new URL(request.url);
     let response: Response;
-    if (url.pathname === '/api/download' && (request.method === 'GET' || request.method === 'HEAD')) {
+    if (url.pathname.startsWith('/space/') && (request.method === 'GET' || request.method === 'HEAD')) {
+      // Only the two video files need MP4 range handling for native mobile playback.
+      if (url.pathname === '/space/sky.mp4' || url.pathname === '/space/film.mp4') {
+        const asset = await env.ASSETS.fetch(new Request(url, { method: request.method }));
+        response = await serveFilm(request, asset);
+      } else {
+        response = await env.ASSETS.fetch(request);
+      }
+    } else if (url.pathname === '/api/download' && (request.method === 'GET' || request.method === 'HEAD')) {
       response = await handleDownload(request, (path, method) => {
         const asset = new URL('/' + path.map(encodeURIComponent).join('/'), url);
         return env.ASSETS.fetch(new Request(asset, { method }));

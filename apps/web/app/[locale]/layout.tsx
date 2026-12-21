@@ -177,9 +177,6 @@ export default async function LocaleLayout({
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://cdn.prod.website-files.com" />
         
-        {/* Preconnect to critical third-party services */}
-        <link rel="preconnect" href="https://o1293971.ingest.sentry.io" />
-        
         {/* Prevent layout shift and optimize animations */}
         <style dangerouslySetInnerHTML={{
           __html: `

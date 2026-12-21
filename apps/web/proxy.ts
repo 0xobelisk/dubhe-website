@@ -15,12 +15,12 @@ const securityHeaders = {
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
   'Content-Security-Policy': `
     default-src 'self';
-    script-src 'self' 'unsafe-eval' 'unsafe-inline' *.sentry.io *.vercel-insights.com;
+    script-src 'self' 'unsafe-eval' 'unsafe-inline' *.sentry.io *.vercel-insights.com https://static.cloudflareinsights.com;
     style-src 'self' 'unsafe-inline' fonts.googleapis.com;
     img-src 'self' data: blob: *.vercel.app *.obelisk.build;
     media-src 'self' https://cdn.prod.website-files.com;
     font-src 'self' fonts.gstatic.com;
-    connect-src 'self' *.sentry.io *.vercel-insights.com vitals.vercel-insights.com;
+    connect-src 'self' *.sentry.io *.vercel-insights.com vitals.vercel-insights.com https://cloudflareinsights.com;
     frame-ancestors 'none';
     form-action 'self';
     base-uri 'self';

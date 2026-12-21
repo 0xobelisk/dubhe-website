@@ -40,6 +40,11 @@ export default defineConfig({
       reportOnFailure: true,
       reporter: ['text', 'json', 'html'],
       exclude: [
+        // Vite virtual modules contain a NUL and cannot be written as HTML report paths.
+        '**/*\x00*/**',
+        '**/*\x00*',
+        '**/.cloudflare/**',
+        '**/.vinext/**',
         'node_modules/',
         'test/',
         '**/*.d.ts',

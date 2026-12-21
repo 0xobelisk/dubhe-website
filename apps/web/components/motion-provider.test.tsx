@@ -78,8 +78,11 @@ describe('Motion feature provider', () => {
       </MotionProvider>
     )
 
-    await waitFor(() => expect(onComplete).toHaveBeenCalledOnce())
-    expect(screen.getByTestId('animated-panel')).toHaveStyle({ opacity: '1' })
+    // The completion callback can fire one frame before the DOM style flush.
+    await waitFor(() => {
+      expect(onComplete).toHaveBeenCalledOnce()
+      expect(screen.getByTestId('animated-panel')).toHaveStyle({ opacity: '1' })
+    })
   })
 
   it('preserves AnimatePresence exit completion and removal', async () => {

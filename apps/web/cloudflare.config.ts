@@ -10,7 +10,7 @@ export default defineConfig({
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
-      runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*", "!/space/*", "!/brand/*", "!/mediakit/*"],
+      runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*", "!/brand/*", "!/mediakit/*"],
     },
     env: {
       ASSETS: bindings.assets(),
