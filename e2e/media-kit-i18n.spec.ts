@@ -61,20 +61,19 @@ test.describe('Media Kit E2E Tests', () => {
     })
 
     TEST_LOCALES.forEach(({ code, name }) => {
-      test(`should navigate to Media Kit from navigation menu in ${name} (${code})`, async ({ page }) => {
+      test(`should navigate to Media Kit from the homepage in ${name} (${code})`, async ({ page }) => {
         // Start from home page
         await page.goto(`/${code}`)
         
-        // Open navigation if mobile
-        const mobileMenuButton = page.getByRole('button', { name: message(code, 'navigation.openMenu'), exact: true })
-        if (await mobileMenuButton.isVisible()) {
-          await mobileMenuButton.click()
-        } else {
-          await page.getByRole('navigation').getByRole('button', { name: message(code, 'navigation.community'), exact: true }).hover()
+        const deepSpace = code === 'en' || code === 'zh-CN'
+        if (!deepSpace) {
+          const menu = page.getByRole('button', { name: message(code, 'navigation.openMenu'), exact: true })
+          if (await menu.isVisible()) await menu.click()
+          else await page.getByRole('navigation').getByRole('button', { name: message(code, 'navigation.community'), exact: true }).hover()
         }
-        
-        // Click Media Kit navigation link
-        const mediaKitLink = page.getByRole('navigation').getByRole('link', { name: message(code, 'navigation.mediaKit'), exact: true })
+        const mediaKitLink = deepSpace
+          ? page.locator('footer').getByRole('link', { name: code === 'en' ? 'Media kit' : '媒体资料', exact: true })
+          : page.getByRole('navigation').getByRole('link', { name: message(code, 'navigation.mediaKit'), exact: true })
         await expect(mediaKitLink.first()).toBeVisible({ timeout: 5000 })
         await mediaKitLink.first().click()
         
