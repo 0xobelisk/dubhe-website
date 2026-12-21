@@ -82,19 +82,12 @@ export const metadata: Metadata = {
 		description: SITE_DESCRIPTION,
 		images: [
 			{
-				url: '/mediakit/dubhe/png/a.png',
-				width: 3821,
-				height: 906,
+				url: '/og-card.png',
+				width: 1200,
+				height: 630,
 				alt: SITE_TITLE,
 				type: 'image/png',
 			},
-			{
-				url: '/logo/light.png',
-				width: 3821,
-				height: 906,
-				alt: 'Dubhe Engine Logo',
-				type: 'image/png',
-			}
 		],
 	},
 	twitter: {
@@ -103,7 +96,7 @@ export const metadata: Metadata = {
 		creator: '@DubheEngine',
 		title: SITE_TITLE,
 		description: SITE_DESCRIPTION,
-		images: ['/mediakit/dubhe/png/a.png'],
+		images: ['/og-card.png'],
 	},
 	verification: {
 		google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
