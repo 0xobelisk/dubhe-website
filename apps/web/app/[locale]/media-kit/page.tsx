@@ -660,6 +660,114 @@ export default function MediaKitPage() {
         </div>
       </Section>
 
+      {/* NUMERON Ecosystem Brand Kit */}
+      <Section
+        title="NUMERON Media Kit"
+        subtitle="Official Deep Space & Mint brand assets for NUMERON — SVG lockups, PNG marks, PWA icons, and opening motion."
+        className="bg-slate-950"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          <Card variant="glass">
+            <div className="bg-[#0A0D14] border border-emerald-400/20 rounded-lg p-8 mb-4 h-36 flex items-center justify-center">
+              <img
+                src="/mediakit/numeron/numeron-lockup-on-dark.svg"
+                alt="NUMERON Dark Lockup"
+                className="max-h-14 w-auto"
+              />
+            </div>
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h3 className="text-lg font-semibold text-white">NUMERON Lockup (Dark)</h3>
+                <p className="text-gray-400 text-sm">Mint Accent #65F0C1 · Deep Space #0A0D14</p>
+              </div>
+              <a
+                href="/mediakit/numeron/numeron-lockup-on-dark.svg"
+                download="numeron-lockup-on-dark.svg"
+                aria-label="Download NUMERON Lockup Dark SVG"
+                className="bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 px-3 py-2 rounded-lg text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                SVG
+              </a>
+            </div>
+          </Card>
+
+          <Card variant="glass">
+            <div className="bg-[#E6F5F2] border border-emerald-400/20 rounded-lg p-8 mb-4 h-36 flex items-center justify-center">
+              <img
+                src="/mediakit/numeron/numeron-lockup-on-light.svg"
+                alt="NUMERON Light Lockup"
+                className="max-h-14 w-auto"
+              />
+            </div>
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h3 className="text-lg font-semibold text-white">NUMERON Lockup (Light)</h3>
+                <p className="text-gray-400 text-sm">Starlight White #F5F8FC · Vector SVG</p>
+              </div>
+              <a
+                href="/mediakit/numeron/numeron-lockup-on-light.svg"
+                download="numeron-lockup-on-light.svg"
+                aria-label="Download NUMERON Lockup Light SVG"
+                className="bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 px-3 py-2 rounded-lg text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                SVG
+              </a>
+            </div>
+          </Card>
+        </div>
+
+        <Card variant="glass">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-xl bg-[#0A0D14] border border-emerald-400/30 flex items-center justify-center shrink-0">
+                <img
+                  src="/mediakit/numeron/numeron-mark.svg"
+                  alt="NUMERON Symbol Mark"
+                  className="w-9 h-9"
+                />
+              </div>
+              <div>
+                <h3 className="text-xl font-semibold text-white">NUMERON Complete Brand Pack (.zip)</h3>
+                <p className="text-gray-400 text-sm">
+                  Includes SVG &amp; 1024px PNG marks, dark/light lockups, PWA icons, 720p opening MP4, and brand guidelines.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href="/mediakit/numeron/numeron-media-kit.zip"
+                download="numeron-media-kit.zip"
+                aria-label="Download NUMERON Complete Media Kit ZIP"
+                className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 px-5 py-2.5 rounded-lg font-semibold inline-flex items-center gap-2 transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                Download ZIP
+              </a>
+              <a
+                href="/mediakit/numeron/numeron-mark.png"
+                download="numeron-mark.png"
+                aria-label="Download NUMERON Mark PNG"
+                className="bg-white/10 hover:bg-white/15 border border-white/15 text-white px-4 py-2.5 rounded-lg text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                Mark PNG
+              </a>
+              <a
+                href="https://numeron.world/media-kit"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-300 hover:text-emerald-200 px-3 py-2 text-sm font-medium inline-flex items-center gap-1 transition-colors"
+              >
+                numeron.world/media-kit
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </Card>
+      </Section>
+
       {/* Download Section */}
       <Section 
         title={t('download.title')} 
