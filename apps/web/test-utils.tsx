@@ -2,7 +2,8 @@ import React, { ReactElement } from 'react'
 import { render, RenderOptions } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import englishMessages from './messages/en.json'
-import { MotionProvider } from './components/motion-provider'
+import { LazyMotion } from 'framer-motion'
+import motionFeatures from './components/motion-features'
 
 // Mock messages for testing - comprehensive coverage
 const mockMessages = {
@@ -303,11 +304,12 @@ const testMessages = mergeMessages(englishMessages, mockMessages)
 
 const AllTheProviders = ({ children }: { children: React.ReactNode }) => {
   return (
-    <MotionProvider>
+    // Load the same features synchronously so no idle callback outlives jsdom.
+    <LazyMotion features={motionFeatures} strict>
       <NextIntlClientProvider locale="en" messages={testMessages} timeZone="UTC">
         {children}
       </NextIntlClientProvider>
-    </MotionProvider>
+    </LazyMotion>
   )
 }
 

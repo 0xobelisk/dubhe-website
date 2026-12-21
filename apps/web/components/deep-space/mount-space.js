@@ -88,7 +88,9 @@ export function mountSpace(container, page, zh) {
     ambient = false
   try {
     if (sessionStorage.getItem('dubhe:paused') === 'true') paused = true
-  } catch {}
+  } catch {
+    // Browsers may block session storage in private contexts.
+  }
   const canvas = $('#stars'),
     ctx = canvas.getContext('2d')
   let seed = 847
@@ -158,7 +160,9 @@ export function mountSpace(container, page, zh) {
     paused = !paused
     try {
       sessionStorage.setItem('dubhe:paused', String(paused))
-    } catch {}
+    } catch {
+      // Keep the current playback setting even if storage is unavailable.
+    }
     playback()
   }
   function setAmbient(on) {

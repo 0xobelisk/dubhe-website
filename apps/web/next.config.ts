@@ -91,7 +91,9 @@ const sentryOptions = {
 
   // Upload source maps in production for better error tracking
   widenClientFileUpload: true,
-  tunnelRoute: "/monitoring",
+  // Workers send envelopes to the public Sentry DSN directly. The Next
+  // rewrite otherwise forwards request headers and enters locale routing.
+  ...(process.env.CLOUDFLARE_SITE_STAGE ? {} : { tunnelRoute: "/monitoring" }),
   hideSourceMaps: true,
 }
 

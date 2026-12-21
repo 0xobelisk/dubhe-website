@@ -1,6 +1,9 @@
 import * as Sentry from '@sentry/nextjs'
 
-if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
+const localPreview = typeof window !== 'undefined' &&
+  ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
+
+if (process.env.NEXT_PUBLIC_SENTRY_DSN && !localPreview) {
   Sentry.init({
     dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 
@@ -20,6 +23,8 @@ if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
         // Enable it based on your use-case
         maskAllText: true,
         blockAllMedia: true,
+        // Our CSP disallows the blob worker used by replay compression.
+        useCompression: false,
       }),
       Sentry.browserProfilingIntegration(),
     ],
