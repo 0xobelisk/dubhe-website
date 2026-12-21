@@ -28,29 +28,30 @@ const fontMono = localFont({
 	variable: '--font-mono',
 });
 
+const SITE_TITLE = 'Dubhe Engine | Real-Time Move Engine for AI Agents';
+const SITE_DESCRIPTION =
+	'Open-source real-time Move engine for apps and AI agents. Build with verifiable rules, verifiable agent actions, programmable execution, and Move SDK tooling on Sui.';
+
 export const metadata: Metadata = {
 	metadataBase: new URL(
 		process.env.NEXT_PUBLIC_SITE_URL || 'https://dubhe.obelisk.build'
 	),
 	title: {
-		default: 'Dubhe - Next-Generation Move Blockchain Platform',
-		template: '%s | Dubhe'
+		default: SITE_TITLE,
+		template: '%s | Dubhe Engine'
 	},
-	description:
-		'Dubhe provides Move development tooling and infrastructure developed by Obelisk Labs. Dubhe Wallet supports wallet and identity workflows. Numeron is a separate game in development.',
+	description: SITE_DESCRIPTION,
 	keywords: [
-		'Dubhe',
-		'Move blockchain',
-		'Web3 development',
-		'DeFi',
-		'smart contracts',
-		'cross-chain',
+		'Dubhe Engine',
+		'real-time Move engine',
+		'verifiable agent actions',
+		'programmable execution',
+		'Move SDK',
+		'Sui development',
+		'Move smart contracts',
 		'P2P channels',
-		'code generation',
-		'OpenGov',
-		'treasury funding',
-		'incubation',
-		'grants'
+		'Dubhe Wallet',
+		'Obelisk Labs'
 	],
 	authors: [
 		{
@@ -76,23 +77,22 @@ export const metadata: Metadata = {
 		locale: 'en_US',
 		alternateLocale: routing.locales.filter(locale => locale !== "en"),
 		url: 'https://dubhe.obelisk.build',
-		siteName: 'Dubhe',
-		title: 'Dubhe - Next-Generation Move Blockchain Platform',
-		description:
-			'Dubhe provides Move development tooling and infrastructure developed by Obelisk Labs. Dubhe Wallet supports wallet and identity workflows. Numeron is a separate game in development.',
+		siteName: 'Dubhe Engine',
+		title: SITE_TITLE,
+		description: SITE_DESCRIPTION,
 		images: [
 			{
 				url: '/mediakit/dubhe/png/a.png',
 				width: 3821,
 				height: 906,
-				alt: 'Dubhe - Move Blockchain Platform',
+				alt: SITE_TITLE,
 				type: 'image/png',
 			},
 			{
 				url: '/logo/light.png',
 				width: 3821,
 				height: 906,
-				alt: 'Dubhe Logo',
+				alt: 'Dubhe Engine Logo',
 				type: 'image/png',
 			}
 		],
@@ -101,9 +101,8 @@ export const metadata: Metadata = {
 		card: 'summary_large_image',
 		site: '@DubheEngine',
 		creator: '@DubheEngine',
-		title: 'Dubhe - Next-Generation Move Blockchain Platform',
-		description:
-			'Dubhe provides Move development tooling and infrastructure developed by Obelisk Labs. Dubhe Wallet supports wallet and identity workflows. Numeron is a separate game in development.',
+		title: SITE_TITLE,
+		description: SITE_DESCRIPTION,
 		images: ['/mediakit/dubhe/png/a.png'],
 	},
 	verification: {
@@ -241,7 +240,7 @@ export default async function LocaleLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "name": "Dubhe",
+              "name": "Dubhe Engine",
               "alternateName": "Dubhe",
               "url": "https://dubhe.obelisk.build",
               "logo": {
@@ -250,7 +249,7 @@ export default async function LocaleLayout({
                 "width": 3821,
                 "height": 906
               },
-              "description": "Dubhe provides Move development tooling and infrastructure developed by Obelisk Labs. Dubhe Wallet supports wallet and identity workflows. Numeron is a separate game in development.",
+              "description": SITE_DESCRIPTION,
               "sameAs": [
                 "https://x.com/DubheEngine",
                 "https://github.com/0xobelisk/dubhe",

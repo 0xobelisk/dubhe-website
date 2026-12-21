@@ -10,7 +10,10 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'space.home' })
   const description = t('description')
-  const title = `Dubhe — ${t('title')} ${t('accent')}`
+  const title =
+    locale === 'en'
+      ? 'Dubhe Engine | Real-Time Move Engine for AI Agents'
+      : `Dubhe Engine | ${t('title')} ${t('accent')}`
   const inherited = await parent
   return {
     title: { absolute: title },

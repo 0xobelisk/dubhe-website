@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "brandId": "dubhe",
-  "displayName": "Dubhe",
-  "tagline": "Next-Generation Move Blockchain Platform",
+  "displayName": "Dubhe Engine",
+  "tagline": "Real-Time Move Engine for AI Agents",
   "mediaKitUrl": "https://dubhe.obelisk.build/en/media-kit",
   "colors": {
     "bgPrimary": "#0f172a",
