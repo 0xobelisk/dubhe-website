@@ -13,7 +13,7 @@ export default function HeroSection() {
       <Navigation />
 
       {/* Main Hero Section */}
-      <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-blue-900 overflow-hidden">
+      <div data-rec="hero.section" className="relative min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-blue-900 overflow-hidden">
         {/* Background */}
         <HeroBackground />
 
@@ -32,7 +32,7 @@ export default function HeroSection() {
                 transition={{ duration: 0.8, delay: 0.3 }}
                 className="relative lg:ml-12"
               >
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-slate-900 to-purple-900 border border-purple-700">
+                <div data-rec="hero.constellation" className="relative rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-slate-900 to-purple-900 border border-purple-700">
                   <Constellation />
                 </div>
               </motion.div>

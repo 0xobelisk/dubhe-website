@@ -146,12 +146,12 @@ export default function Navigation() {
   }, [isOpen])
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+    <nav data-rec="nav.bar" className="fixed top-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href="/">
+            <Link href="/" data-rec="nav.brand">
               <motion.div
                 className="flex items-center space-x-3 cursor-pointer"
                 whileHover={{ scale: 1.05 }}
