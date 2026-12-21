@@ -1,5 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import * as Sentry from '@sentry/nextjs'
+import { z } from 'zod'
+
+const clientErrorBody = z.object({
+  error: z.string().optional(),
+  stack: z.string().optional(),
+  url: z.string().optional(),
+  userAgent: z.string().optional(),
+  timestamp: z.union([z.string(), z.number()]).optional(),
+  userId: z.string().optional(),
+  sessionId: z.string().optional(),
+})
 
 // Handle API errors and return appropriate error pages
 export async function GET(request: NextRequest) {
@@ -41,7 +52,11 @@ export async function GET(request: NextRequest) {
 // Handle error reporting from client-side
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
+    const payload = clientErrorBody.safeParse(await request.json())
+    if (!payload.success) {
+      return NextResponse.json({ error: 'Invalid error report' }, { status: 400 })
+    }
+    const body = payload.data
     const { 
       error, 
       stack, 

@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import {NextIntlClientProvider} from 'next-intl';
 import {getMessages} from 'next-intl/server';
 import {notFound} from 'next/navigation';
-import {routing} from '../../i18n/routing';
+import {localeDirection, routing} from '../../i18n/routing';
 
 import '@workspace/ui/globals.css';
 import { Providers } from '@/components/providers';
@@ -148,7 +148,7 @@ export default async function LocaleLayout({
   const messages = await getMessages({ locale });
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} dir={localeDirection(locale)} suppressHydrationWarning>
       <head>
         <link
           rel="icon"

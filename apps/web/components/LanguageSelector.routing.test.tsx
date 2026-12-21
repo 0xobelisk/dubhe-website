@@ -4,15 +4,14 @@ import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import LanguageSelector from './LanguageSelector'
 import { routing } from '../i18n/routing'
+import englishMessages from '../messages/en.json'
 
 const navigation = vi.hoisted(() => ({
   pathname: '/',
-  router: { replace: vi.fn() },
 }))
 
 vi.mock('next/navigation', () => ({
   usePathname: () => navigation.pathname,
-  useRouter: () => navigation.router,
 }))
 
 function renderSelector(locale: string, pathname: string) {
@@ -21,21 +20,25 @@ function renderSelector(locale: string, pathname: string) {
     <NextIntlClientProvider
       locale={locale}
       timeZone="UTC"
-      messages={{ LocaleSwitcher: { label: 'Language' } }}
+      messages={{ LocaleSwitcher: englishMessages.LocaleSwitcher }}
     >
       <LanguageSelector />
     </NextIntlClientProvider>,
   )
 }
 
-async function chooseLanguage(nativeName: string) {
+function languageToggle() {
+  return document.querySelector('[data-language-selector] > summary') as HTMLElement
+}
+
+async function checkLanguageLink(nativeName: string, href: string) {
   const user = userEvent.setup()
-  await user.click(screen.getByRole('button', { name: /Language/ }))
-  await user.click(screen.getByRole('button', { name: new RegExp(nativeName) }))
+  await user.click(languageToggle())
+  const option = screen.getByRole('link', { name: new RegExp(nativeName) })
+  expect(option).toHaveAttribute('href', href)
 }
 
 beforeEach(() => {
-  navigation.router.replace.mockReset()
   navigation.pathname = '/'
   window.history.replaceState(null, '', '/')
 })
@@ -52,10 +55,7 @@ describe('LanguageSelector route changes through its actual controls', () => {
   ])('navigates $pathname to $expected', async ({ pathname, locale, target, expected }) => {
     renderSelector(locale, pathname)
 
-    await chooseLanguage(target)
-
-    expect(navigation.router.replace).toHaveBeenCalledExactlyOnceWith(expected)
-    expect(screen.getByRole('button', { name: /Language/ })).toHaveAttribute('aria-expanded', 'false')
+    await checkLanguageLink(target, expected)
   })
 
   it.each(routing.locales)('preserves existing %s-prefixed home and nested routes', async locale => {
@@ -67,12 +67,9 @@ describe('LanguageSelector route changes through its actual controls', () => {
       [`/${locale}`, expectedHome],
       [`/${locale}/engine`, expectedNested],
     ]) {
-      navigation.router.replace.mockClear()
       const view = renderSelector(locale, pathname)
 
-      await chooseLanguage(target)
-
-      expect(navigation.router.replace).toHaveBeenCalledExactlyOnceWith(expected)
+      await checkLanguageLink(target, expected)
       view.unmount()
     }
   })
@@ -81,27 +78,24 @@ describe('LanguageSelector route changes through its actual controls', () => {
     window.history.replaceState(null, '', '/engine?source=campaign')
     renderSelector('en', '/engine')
 
-    await chooseLanguage('Français')
+    await checkLanguageLink('Français', '/fr/engine')
 
     expect(window.location.search).toBe('?source=campaign')
-    expect(navigation.router.replace).toHaveBeenCalledExactlyOnceWith('/fr/engine')
   })
 
-  it('still closes the menu and clears its filter after selecting a language', async () => {
+  it('still closes the menu and clears its filter when dismissed with Escape', async () => {
     const user = userEvent.setup()
     renderSelector('en', '/engine')
-    const toggle = screen.getByRole('button', { name: /Language/ })
+    const toggle = languageToggle()
     await user.click(toggle)
     await user.type(screen.getByPlaceholderText('Type to filter'), 'Français')
     expect(screen.getByText('Filter list (1 languages)')).toBeVisible()
 
-    await user.click(screen.getByRole('button', { name: /Français/ }))
-
-    expect(navigation.router.replace).toHaveBeenCalledExactlyOnceWith('/fr/engine')
-    expect(toggle).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.queryByPlaceholderText('Type to filter')).not.toBeInTheDocument()
+    await user.keyboard('{Escape}')
+    expect(toggle.parentElement).not.toHaveAttribute('open')
+    expect(screen.getByPlaceholderText('Type to filter')).not.toBeVisible()
     await user.click(toggle)
     expect(screen.getByPlaceholderText('Type to filter')).toHaveValue('')
-    expect(screen.getByText('Filter list (16 languages)')).toBeVisible()
+    expect(screen.getByText('Filter list (22 languages)')).toBeVisible()
   })
 })

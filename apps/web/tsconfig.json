@@ -15,6 +15,7 @@
     ]
   },
   "include": [
+    ".cloudflare/types",
     "next-env.d.ts",
     "next.config.ts",
     "vitest.d.ts",

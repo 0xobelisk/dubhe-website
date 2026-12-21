@@ -233,7 +233,7 @@ export default function Navigation() {
           </div>
 
           {/* CTA Buttons */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="ms-auto flex items-center md:ms-0">
             <LanguageSelector />
             {/* <button className="bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-400 hover:to-blue-400 text-white px-6 py-3 text-sm font-semibold rounded-lg transition-all duration-200 mobile-touch-target">
               Connect Wallet
@@ -294,10 +294,6 @@ export default function Navigation() {
                     )}
                   </div>
                 ))}
-                {/* Language Selector for Mobile */}
-                <div className="pt-6 pb-4 px-4 border-t border-slate-700/50">
-                  <LanguageSelector />
-                </div>
                 {/* <div className="pt-6 pb-4 px-4">
                   <button 
                     className="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-400 hover:to-blue-400 text-white px-6 py-4 text-base font-semibold rounded-lg transition-all duration-200 shadow-lg"
