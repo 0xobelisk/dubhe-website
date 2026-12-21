@@ -1,40 +1,34 @@
 import { expect, test, type Page } from '@playwright/test'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
 
 type Locale = 'en' | 'fr'
 
-function openMenuLabel(locale: Locale): string {
-  const messages = JSON.parse(readFileSync(join(process.cwd(), 'apps/web/messages', `${locale}.json`), 'utf8'))
-  return messages.navigation.openMenu
-}
-
 async function currentLanguageButton(page: Page, locale: Locale) {
-  const navigation = page.getByRole('navigation')
-  const openMenu = navigation.getByRole('button', { name: openMenuLabel(locale), exact: true })
-  if (await openMenu.isVisible()) await openMenu.click()
-
-  const button = navigation.locator('button[aria-expanded][aria-haspopup]:visible')
-  await expect(button).toHaveCount(1)
-  await button.scrollIntoViewIfNeeded()
-  await expect(button).toBeVisible()
-  await expect(button.getByText(locale.toUpperCase(), { exact: true })).toBeVisible()
-  return button
+  const selector = page.getByRole('navigation').locator('[data-language-selector]')
+  const toggle = selector.locator('summary')
+  await expect(toggle).toHaveCount(1)
+  await expect(toggle).toBeVisible()
+  await expect(toggle.getByText(locale.toUpperCase(), { exact: true })).toBeVisible()
+  await expect(selector.locator('a[hreflang]')).toHaveCount(22)
+  await expect(selector.locator('a[aria-current]')).toHaveAttribute('hreflang', locale)
+  return toggle
 }
 
-async function selectLanguage(page: Page, current: Locale, target: Locale) {
-  const button = await currentLanguageButton(page, current)
-  await button.click()
-
-  const filter = page.getByRole('navigation').getByPlaceholder('Type to filter')
-  await expect(filter).toBeVisible()
-  await filter.fill(target === 'fr' ? 'French' : 'English')
-
-  const option = page.getByRole('navigation').getByRole('button').filter({
-    has: page.getByRole('heading', { level: 4, name: target === 'fr' ? 'Français' : 'English', exact: true })
-  })
+async function selectLanguage(page: Page, current: Locale, target: Locale, expectedPath: string) {
+  const toggle = await currentLanguageButton(page, current)
+  await toggle.click()
+  const selector = page.getByRole('navigation').locator('[data-language-selector]')
+  if (current === 'fr') {
+    // The translated navigation includes a search field alongside its native links.
+    const filter = selector.getByRole('searchbox')
+    await expect(filter).toBeVisible()
+    await filter.fill('English')
+    await expect(selector.locator('a[hreflang]')).toHaveCount(1)
+  }
+  const option = selector.locator('a[hreflang="' + target + '"]')
   await expect(option).toHaveCount(1)
   await expect(option).toBeVisible()
+  await expect(option).toHaveAttribute('href', expectedPath)
+  await expect(option).toContainText(target === 'fr' ? 'Français' : 'English')
   await option.click()
 }
 
@@ -49,12 +43,12 @@ for (const { entry, french, english } of [
     await expect(page).toHaveURL(entry)
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 
-    await selectLanguage(page, 'en', 'fr')
+    await selectLanguage(page, 'en', 'fr', french)
     await expect(page).toHaveURL(french)
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
     await currentLanguageButton(page, 'fr')
 
-    await selectLanguage(page, 'fr', 'en')
+    await selectLanguage(page, 'fr', 'en', english)
     await expect(page).toHaveURL(english)
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await currentLanguageButton(page, 'en')

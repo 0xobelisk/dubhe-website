@@ -6,7 +6,7 @@ test.describe('Homepage content before hydration', () => {
   test('renders the real headline and developer links without client JavaScript', async ({ page }) => {
     await page.goto('/en', { waitUntil: 'domcontentloaded' })
 
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/We make the Dubhe\.\s*You make it Move\./)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Build onchain\.\s*Make it Move\.$/)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     expect(await page.getByRole('heading', { level: 1 }).evaluate(heading => {
       for (let element: Element | null = heading; element; element = element.parentElement) {
@@ -14,8 +14,17 @@ test.describe('Homepage content before hydration', () => {
       }
       return true
     })).toBe(true)
-    await expect(page.getByRole('link', { name: 'Get Dubhe Stack', exact: true })).toHaveAttribute('href', 'https://github.com/0xobelisk/dubhe')
-    await expect(page.getByRole('link', { name: 'Learn about licensing', exact: true })).toHaveAttribute('href', 'https://github.com/0xobelisk/Dubhe/tree/main?tab=License-1-ov-file#readme')
+    await expect(page.getByRole('link', { name: 'Start building', exact: true })).toHaveAttribute('href', 'https://dubhe.mintlify.app/quickstart')
+    await expect(page.getByRole('link', { name: 'View examples', exact: true })).toHaveAttribute('href', 'https://github.com/0xobelisk/dubhe/tree/main/examples')
+    await expect(page.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/0xobelisk/dubhe')
+    await expect(page.getByRole('link', { name: 'License', exact: true })).toHaveAttribute('href', 'https://github.com/0xobelisk/dubhe/blob/main/LICENSE')
+    const languages = page.locator('[data-language-selector]')
+    await languages.locator('summary').click()
+    await expect(languages.locator('a[hreflang]')).toHaveCount(22)
+    await languages.locator('a[hreflang="zh-CN"]').click()
+    await expect(page).toHaveURL('/zh-CN')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^构建链上应用。\s*从 Move 开始。$/)
   })
 
   test('serves the declared icons and service worker without locale redirects', async ({ request }) => {

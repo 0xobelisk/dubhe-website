@@ -117,46 +117,42 @@ test.describe('网站导航 E2E 测试', () => {
     })
     await page.waitForLoadState('domcontentloaded')
 
-    // 查找并点击导航链接
-    const navigationLinks = ['a[href="/en/engine"]', 'a[href="/en/contact"]', 'a[href="/en/labs"]']
-
-    for (const linkSelector of navigationLinks) {
-      await page.goto('/en', { timeout: 30000 }) // 回到首页
-
-      const link = page.locator(linkSelector).first()
-      await expect(link).toBeVisible({ timeout: 5000 })
-      await link.click({ timeout: 10000 })
-
-      // 验证页面跳转成功
-      const expectedPath = linkSelector.match(/href="([^"]+)"/)?.[1]
-      expect(expectedPath).toBeTruthy()
-      await page.waitForURL(url => url.pathname === expectedPath)
-      await page.waitForLoadState('domcontentloaded', { timeout: 30000 })
-      const currentUrl = page.url()
-      expect(currentUrl).toContain(linkSelector.match(/href="([^"]+)"/)?.[1] || '')
+    await expect(page.locator('#pause svg')).toBeAttached()
+    await page.locator('#engine a[href="/en/engine"]').click()
+    await expect(page).toHaveURL('/en/engine')
+    for (const route of ['channel', 'os', 'wallet']) {
+      await page.locator(`.switcher a[href="/en/${route}"]`).click()
+      await expect(page).toHaveURL('/en/' + route)
+      await expect(page.locator('.switcher a[aria-current="page"]')).toHaveAttribute('href', '/en/' + route)
     }
 
+    await page.getByRole('navigation').getByRole('link', { name: 'Dubhe', exact: true }).click()
+    await expect(page).toHaveURL('/en')
+    const footer = page.getByRole('contentinfo')
+    await footer.locator('a[href="/en/contact"]').click()
+    await expect(page).toHaveURL('/en/contact')
+    await footer.locator('a[href="/en/labs"]').click()
+    await expect(page).toHaveURL('/en/labs')
     await expect(page.locator('body')).toBeVisible({ timeout: 5000 })
   })
 
   test('移动端导航菜单功能', async ({ page }) => {
-    // 设置移动端视口
     await page.setViewportSize({ width: 375, height: 667 })
     await page.goto('/en')
-    await page.waitForLoadState('networkidle')
-
-    // 查找移动端菜单按钮（常见的汉堡菜单）
-    const mobileMenuButton = page.getByRole('button', { name: 'Open menu', exact: true })
-
+    const navigation = page.getByRole('navigation')
+    const mobileMenuButton = navigation.getByRole('button', { name: 'Menu', exact: true })
+    const products = navigation.getByRole('button', { name: 'Products', exact: true })
+    await expect(mobileMenuButton.locator('svg')).toBeAttached()
     await expect(mobileMenuButton).toBeVisible()
-    // 点击打开移动菜单
+    await expect(mobileMenuButton).toHaveAttribute('aria-expanded', 'false')
     await mobileMenuButton.click()
-
-    // 等待菜单动画
-    await page.waitForTimeout(500)
-
-    // 验证菜单展开
-    await expect(page.getByRole('button', { name: 'Close menu', exact: true })).toBeVisible()
+    await expect(mobileMenuButton).toHaveAttribute('aria-expanded', 'true')
+    await expect(products).toBeVisible()
+    await products.click()
+    await expect(navigation.getByRole('link', { name: 'Dubhe Engine', exact: true })).toBeVisible()
+    await mobileMenuButton.click()
+    await expect(mobileMenuButton).toHaveAttribute('aria-expanded', 'false')
+    await expect(products).toBeHidden()
   })
 
   test('页面加载性能合理', async ({ page }) => {
@@ -181,7 +177,7 @@ test.describe('网站导航 E2E 测试', () => {
     console.log(`首页加载时间: ${loadTime}ms`)
 
     // 验证页面内容已经加载
-    await expect(page.locator('main, [role="main"], body')).toBeVisible({ timeout: 5000 })
+    await expect(page.getByRole('main')).toBeVisible({ timeout: 5000 })
 
     await expect(page.locator('body')).toBeVisible({ timeout: 15000 })
   })

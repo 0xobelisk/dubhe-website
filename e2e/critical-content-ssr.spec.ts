@@ -3,18 +3,23 @@ import { expect, test } from '@playwright/test'
 const criticalContent = [
   {
     path: '/en/engine',
-    headline: /^Dubhe\s*Auto-Generation$/,
-    description: 'Schema-based development platform that generates smart contracts, APIs, and UI components automatically. Focus on what matters - your unique business logic.',
+    headline: /^One schema\.\s*Two languages\.$/,
+    description: 'Define your app’s data once. Dubhe Engine generates Move contracts and TypeScript types from the same schema.',
   },
   {
     path: '/en/os',
-    headline: /^Cross-Chain\s*Move Ecosystem$/,
-    description: 'Unified ecosystem connecting Move-based blockchains with cross-chain governance, universal bridging, and shared security across the entire network.',
+    headline: /^Many chains\.\s*One interface\.$/,
+    description: 'Dubhe OS explores a shared interface for apps across Move networks. Each network keeps its own state.',
   },
   {
     path: '/en/channel',
-    headline: /^Real-Time P2P\s*Interaction Layer$/,
-    description: 'Multi-layered approach for optimal performance and scalability',
+    headline: /^Two players\.\s*One live world\.$/,
+    description: 'Dubhe Channel connects players peer to peer, so movement and shared interactions can update as they happen.',
+  },
+  {
+    path: '/en/wallet',
+    headline: /^Your wallet\.\s*Your call\.$/,
+    description: 'Connect to Sui apps with Dubhe Wallet. Review what an app can do, how long access lasts and when to end it.',
   },
   {
     path: '/en/contact',
@@ -31,7 +36,7 @@ const criticalContent = [
 test.describe('Critical page content before hydration', () => {
   test.use({ javaScriptEnabled: false })
 
-  test('renders the real English headline and body on five routes without client JavaScript', async ({ page }) => {
+  test('renders the real English headline and body on six routes without client JavaScript', async ({ page }) => {
     for (const { path, headline, description } of criticalContent) {
       await test.step(path, async () => {
         const response = await page.goto(path, { waitUntil: 'domcontentloaded' })

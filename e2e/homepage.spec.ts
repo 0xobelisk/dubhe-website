@@ -5,8 +5,7 @@ test.describe('首页 E2E 测试', () => {
     // 访问首页
     await page.goto('/')
 
-    // 等待加载屏幕完成（4秒）
-    await page.waitForTimeout(5000)
+    await expect(page.locator('#space')).toHaveAttribute('poster', '/space/nebula.jpg')
 
     // 验证页面标题
     await expect(page).toHaveTitle(/Dubhe/i)
@@ -22,34 +21,25 @@ test.describe('首页 E2E 测试', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 10000 })
     
     // 验证页面主要内容存在
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Dubhe')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Build onchain\.\s*Make it Move\.$/)
   })
 
   test('导航栏链接功能正常', async ({ page }) => {
     await page.goto('/')
 
-    // 等待加载屏幕完成
-    await page.waitForTimeout(5000)
+    const navigation = page.getByRole('navigation')
+    await expect(navigation.locator('#menu svg')).toBeAttached()
+    const menu = navigation.locator('#menu')
+    if (await menu.isVisible()) await menu.click()
+    await navigation.getByRole('button', { name: 'Products', exact: true }).click()
+    await navigation.getByRole('link', { name: 'Dubhe Engine', exact: true }).click()
+    await expect(page).toHaveURL('/en/engine')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^One schema\.\s*Two languages\.$/)
 
-    // 测试引擎页面链接
-    const engineLink = page.locator('a[href="/engine"]').first()
-    if (await engineLink.isVisible()) {
-      await engineLink.click()
-      await page.waitForURL('/engine')
-      await expect(page).toHaveURL('/engine')
-      
-      // 返回首页继续测试
-      await page.goto('/')
-      await page.waitForTimeout(5000)
-    }
-
-    // 测试联系页面链接
-    const contactLink = page.locator('a[href="/contact"]').first()
-    if (await contactLink.isVisible()) {
-      await contactLink.click()
-      await page.waitForURL('/contact')
-      await expect(page).toHaveURL('/contact')
-    }
+    await page.goto('/')
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Contact', exact: true }).click()
+    await expect(page).toHaveURL('/en/contact')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Get in\s*Touch$/)
   })
 
   test('响应式设计在移动端正常工作', async ({ page }) => {
@@ -57,36 +47,19 @@ test.describe('首页 E2E 测试', () => {
     await page.setViewportSize({ width: 375, height: 667 })
     await page.goto('/')
 
-    // 等待加载屏幕完成
-    await page.waitForTimeout(5000)
-
-    // 验证页面在移动端正常显示
     await expect(page.locator('body')).toBeVisible()
-
-    // 验证导航在移动端可见 - 使用更灵活的选择器
-    await expect(page.locator('header, nav, [data-testid="nav"], [data-testid="header"]')).toBeVisible()
+    await expect(page.getByRole('navigation')).toBeVisible()
+    await expect(page.getByRole('navigation').locator('#menu')).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
   })
 
   test('页面滚动和交互正常', async ({ page }) => {
     await page.goto('/')
-    
-    // 等待加载屏幕完成
-    await page.waitForTimeout(5000)
-
-    // 滚动到页面底部
-    await page.evaluate(() => {
-      window.scrollTo(0, document.body.scrollHeight)
-    })
-
-    // 等待一下让动画完成
-    await page.waitForTimeout(1000)
-
-    // 滚动回顶部
-    await page.evaluate(() => {
-      window.scrollTo(0, 0)
-    })
-
-    // 验证页面仍然正常 - 使用更灵活的选择器
-    await expect(page.locator('header, nav, [data-testid="nav"], [data-testid="header"]')).toBeVisible()
+    const footer = page.getByRole('contentinfo')
+    await footer.scrollIntoViewIfNeeded()
+    await expect(footer).toBeInViewport()
+    await footer.getByRole('link', { name: /Back to top/ }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
+    await expect(page.getByRole('navigation')).toBeVisible()
   })
 })

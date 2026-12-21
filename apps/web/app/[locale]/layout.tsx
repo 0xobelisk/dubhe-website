@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import type { Metadata, Viewport } from 'next';
 import {NextIntlClientProvider} from 'next-intl';
 import {getMessages} from 'next-intl/server';
@@ -13,13 +13,17 @@ import { WebVitals } from '@/components/web-vitals';
 import { ServiceWorkerProvider } from '@/components/service-worker-provider';
 import { DeferredWebVitalsDashboard } from '@/components/deferred-web-vitals-dashboard';
 
-const fontSans = Geist({
-	subsets: ['latin'],
+const fontSans = localFont({
+	src: '../fonts/Geist-Variable.woff2',
+	weight: '100 900',
+	display: 'swap',
 	variable: '--font-sans',
 });
 
-const fontMono = Geist_Mono({
-	subsets: ['latin'],
+const fontMono = localFont({
+	src: '../fonts/GeistMono-Variable.woff2',
+	weight: '100 900',
+	display: 'swap',
 	preload: false,
 	variable: '--font-mono',
 });
