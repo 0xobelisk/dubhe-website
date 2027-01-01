@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
   const env = process.env.NEXT_CONFIG_ENV || 'production';
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://dubhe.network';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://dubhe.obelisk.build';
 
   // If not production, disallow all except social media crawlers
   if (env !== 'production') {
@@ -44,13 +44,20 @@ export default function robots(): MetadataRoute.Robots {
           '/private/',
         ],
       },
-      // Block AI training crawlers
+      // Allow AI search & user-initiated browsing while keeping training crawlers blocked
       {
-        userAgent: 'GPTBot',
-        disallow: '/',
+        userAgent: 'OAI-SearchBot',
+        allow: '/',
+        disallow: ['/api/', '/admin/', '/_next/', '/private/'],
       },
       {
         userAgent: 'ChatGPT-User',
+        allow: '/',
+        disallow: ['/api/', '/admin/', '/_next/', '/private/'],
+      },
+      // Block AI training crawlers
+      {
+        userAgent: 'GPTBot',
         disallow: '/',
       },
       {
