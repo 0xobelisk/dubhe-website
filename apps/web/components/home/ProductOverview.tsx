@@ -18,7 +18,7 @@ export default function ProductOverview({space=false}: {space?:boolean} = {}) {
     { name: "Dubhe Engine", description: t("engine"), href: "/engine", icon: Code2 },
     { name: "Dubhe Wallet", description: t("wallet"), href: "/wallet", icon: Wallet },
     { name: "DubheScan", description: t("scan"), href: scan, icon: ReceiptText },
-    { name: "Indexer Lab", description: t("indexer"), href: "https://obelisk-website-preview.obelisk.build/dashboard/organization/indexer-lab", icon: Database },
+    { name: "Indexer Lab", description: t("indexer"), href: "https://obelisk.build/dashboard/organization/indexer-lab", icon: Database },
   ]
 
   return (
