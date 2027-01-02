@@ -582,7 +582,84 @@ describe.each(['en', 'zh-CN'] as const)('deep-space first paint in %s', locale =
 })
 
 describe('public route layout and search metadata contracts', () => {
-  const spaceShellRoutes = new Set(['contact', 'privacy', 'terms'])
+  const spaceShellRoutes = new Set(['contact', 'privacy', 'terms', 'media-kit'])
+
+  it('redirects /os layout directly to /engine', async () => {
+    const { permanentRedirect } = await import('next/navigation')
+    const osLayout = await import('../app/[locale]/os/layout')
+    await osLayout.default({ children: null, params: Promise.resolve({ locale: 'zh-CN' }) })
+    expect(permanentRedirect).toHaveBeenCalledWith('/zh-CN/engine')
+    expect(osLayout.metadata.robots).toEqual({ index: false, follow: false })
+  })
+
+  it('renders media-kit layout inside the deep-space shell', async () => {
+    const mediaKitLayout = await import('../app/[locale]/media-kit/layout')
+    const markup = renderToStaticMarkup(
+      <NextIntlClientProvider locale="en" messages={english} timeZone="UTC">
+        {await mediaKitLayout.default({ children: <h1>Media Kit</h1>, params: Promise.resolve({ locale: 'en' }) })}
+      </NextIntlClientProvider>,
+    )
+    const { container } = render(<div dangerouslySetInnerHTML={{ __html: markup }} />)
+    expect(container.querySelector('[data-space]')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Media Kit' })).toBeVisible()
+  })
+
+  it('publishes only active public routes in sitemap.xml without retired legacy slugs', async () => {
+    const sitemapMod = await import('../app/[locale]/sitemap')
+    const entries = sitemapMod.default()
+    const urls = entries.map((e) => e.url)
+    expect(urls).toEqual([
+      'https://dubhe.obelisk.build',
+      'https://dubhe.obelisk.build/engine',
+      'https://dubhe.obelisk.build/channel',
+      'https://dubhe.obelisk.build/wallet',
+      'https://dubhe.obelisk.build/media-kit',
+      'https://dubhe.obelisk.build/privacy',
+      'https://dubhe.obelisk.build/terms',
+      'https://dubhe.obelisk.build/contact',
+    ])
+    for (const retired of ['/os', '/grants', '/token', '/foundation', '/labs']) {
+      expect(urls.some((u) => u.endsWith(retired))).toBe(false)
+    }
+    expect(Object.keys(entries[0]!.alternates?.languages ?? {})).toHaveLength(22)
+  })
+
+  it('mounts SpaceShell navigation interactions cleanly without hero media elements', async () => {
+    const { mountSpace } = await import('../components/deep-space/mount-space.js')
+    const { SpaceShell } = await import('../components/deep-space/SpacePage')
+    const markup = renderToStaticMarkup(
+      <NextIntlClientProvider locale="en" messages={english} timeZone="UTC">
+        <SpaceShell locale="en" routePath="contact">
+          <h1>Contact</h1>
+        </SpaceShell>
+      </NextIntlClientProvider>,
+    )
+    const { container } = render(<div dangerouslySetInnerHTML={{ __html: markup }} />)
+    const root = container.querySelector('[data-space]')!
+    vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })))
+    const cleanup = mountSpace(root, 'subpage', english.space)
+    const header = root.querySelector('header')!
+    expect(header).toHaveClass('solid')
+    const menuBtn = root.querySelector('#menu') as HTMLButtonElement
+    const productsBtn = root.querySelector('.dropdown button') as HTMLButtonElement
+    const pop = root.querySelector('.pop') as HTMLElement
+    menuBtn.click()
+    expect(header).toHaveClass('open')
+    expect(menuBtn.getAttribute('aria-expanded')).toBe('true')
+    productsBtn.click()
+    expect(pop.hidden).toBe(false)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    expect(pop.hidden).toBe(true)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    expect(header).not.toHaveClass('open')
+    const search = root.querySelector('[data-language-selector] input') as HTMLInputElement
+    search.value = '日本語'
+    search.dispatchEvent(new Event('input'))
+    const visibleLangs = [...root.querySelectorAll('[data-language-selector] a[hreflang]')].filter((a) => !(a as HTMLElement).hidden)
+    expect(visibleLangs).toHaveLength(1)
+    expect(visibleLangs[0]!.getAttribute('href')).toBe('/ja/contact')
+    cleanup()
+  })
 
   it.each(publicLayouts.filter(item => item.route !== 'os'))('$route keeps its canonical URL, structured data, navigation and page content aligned', async ({ route, schemaType, load }) => {
     const product = route in productHeadings
