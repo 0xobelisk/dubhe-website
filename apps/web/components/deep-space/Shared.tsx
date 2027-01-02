@@ -183,7 +183,7 @@ export function NextProduct({ locale, page }: SpaceProps) {
     </div>
   )
 }
-export function Footer({ locale }: SpaceProps) {
+export function Footer({ locale, page }: SpaceProps) {
   const copy = useSpaceCopy()
   return (
     <>
@@ -202,15 +202,17 @@ export function Footer({ locale }: SpaceProps) {
           <a href="#home">{copy.shared.backToTop} ↑</a>
         </div>
       </footer>
-      <dialog id="cinema" aria-label="Dubhe Wallet">
-        <div>
-          <b>Dubhe Wallet</b>
-          <button aria-label={copy.shared.closeFilm}>
-            <i data-icon="x" />
-          </button>
-        </div>
-        <video id="film" playsInline controls preload="none" src="/space/film.mp4" />
-      </dialog>
+      {page !== 'subpage' && (
+        <dialog id="cinema" aria-label="Dubhe Wallet">
+          <div>
+            <b>Dubhe Wallet</b>
+            <button aria-label={copy.shared.closeFilm}>
+              <i data-icon="x" />
+            </button>
+          </div>
+          <video id="film" playsInline controls preload="none" src="/space/film.mp4" />
+        </dialog>
+      )}
       <div role="status" id="notice" />
     </>
   )
