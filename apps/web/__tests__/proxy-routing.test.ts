@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { NextRequest, NextResponse } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
-import proxy from '../proxy'
+import proxy, { config as proxyConfig } from '../proxy'
 import { routing } from '../i18n/routing'
 
 vi.unmock('next/server')
@@ -202,4 +202,24 @@ describe('proxy locale routing with real next-intl middleware', () => {
     expectOriginalRouting(response, originalIntlProxy(request(pathname)))
     expect(response.headers.get('Cache-Control')).toBe('public, max-age=31536000, immutable')
   })
+
+  it.each(['/robots.txt', '/sitemap.xml', '/llms.txt'])(
+    'bypasses locale redirects and rewrites for root metadata route %s',
+    async (pathname) => {
+      const response = await proxy(
+        request(pathname, {
+          headers: { 'accept-language': 'fr-FR,fr;q=0.9', cookie: 'NEXT_LOCALE=zh-CN' },
+        })
+      )
+
+      expect(response.status).toBe(200)
+      expect(response.headers.get('x-middleware-next')).toBe('1')
+      expect(response.headers.get('Location')).toBeNull()
+      expect(response.headers.get('x-middleware-rewrite')).toBeNull()
+      expectSecurityHeaders(response)
+
+      const matcher = new RegExp(`^${proxyConfig.matcher[0]}$`)
+      expect(matcher.test(pathname)).toBe(false)
+    }
+  )
 })

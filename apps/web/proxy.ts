@@ -88,7 +88,10 @@ function checkRateLimit(key: string): { allowed: boolean; remaining: number } {
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const isApiRoute = pathname.startsWith('/api/')
-  const isMetadataRoute = pathname === '/robots.txt' || pathname === '/sitemap.xml'
+  const isMetadataRoute =
+    pathname === '/robots.txt' ||
+    pathname === '/sitemap.xml' ||
+    pathname === '/llms.txt'
   const useUnprefixedRouting =
     (request.method === 'GET' || request.method === 'HEAD') &&
     !pathname.includes('.') &&
@@ -183,6 +186,6 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!space/|brand/|mediakit/|_next/static|_next/image|robots\\.txt$|sitemap\\.xml$|favicon(?:-black|-white)?\\.ico$|sw-cache\\.js$|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'
+    '/((?!space/|brand/|mediakit/|_next/static|_next/image|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|favicon(?:-black|-white)?\\.ico$|sw-cache\\.js$|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'
   ]
 }
