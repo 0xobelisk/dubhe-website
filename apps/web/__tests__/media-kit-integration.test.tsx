@@ -137,9 +137,8 @@ describe('Media Kit Integration Tests', () => {
   describe('Page Rendering', () => {
     it('should render Media Kit page without errors', () => {
       render(<MediaKitPage />)
-      
-      expect(screen.getByTestId('navigation')).toBeInTheDocument()
-      expect(screen.getByTestId('footer')).toBeInTheDocument()
+
+      expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
     })
 
     it('should render hero section with all elements', () => {

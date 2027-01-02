@@ -13,7 +13,7 @@ it.each(routing.locales)('renders all five pages before hydration in %s', async 
   expect(copy.demo.viewTab).toContain('{tab}')
   expect(copy.demo.inventory).toContain('{network}')
 
-  for (const page of ['home', 'engine', 'channel', 'os', 'wallet'] as const) {
+  for (const page of ['home', 'engine', 'channel', 'wallet'] as const) {
     const root = document.createElement('div')
     root.innerHTML = renderToStaticMarkup(
       <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">

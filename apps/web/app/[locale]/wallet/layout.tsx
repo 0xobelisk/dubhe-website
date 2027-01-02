@@ -18,8 +18,19 @@ export async function generateMetadata({ params }: Pick<Props, "params">): Promi
     title,
     description: t("metaDescription"),
     keywords: [title, t("features.1"), t("recoverTitle")],
-    openGraph: { title, description: t("metaDescription"), url, type: "website" },
-    twitter: { title, description: t("metaDescription") },
+    openGraph: {
+      title,
+      description: t("metaDescription"),
+      url,
+      type: "website",
+      images: [{ url: "/og-card.png", width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: t("metaDescription"),
+      images: ["/og-card.png"],
+    },
     alternates: { canonical: url },
   }
 }
@@ -40,7 +51,7 @@ export default async function WalletLayout({ children, params }: Props) {
             url: "https://dubhe.obelisk.build/wallet",
             applicationCategory: "FinanceApplication",
             operatingSystem: "Web",
-            provider: { "@type": "Organization", name: "Dubhe Foundation" },
+            provider: { "@type": "Organization", name: "Obelisk Labs", url: "https://obelisk.build" },
             featureList: [0, 1, 2, 3].map((index) => t(`features.${index}`)),
           }),
         }}

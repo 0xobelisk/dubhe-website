@@ -1,49 +1,52 @@
 import { Metadata } from 'next'
+import { SpaceShell, isSpaceLocale } from '@/components/deep-space/SpacePage'
 import Navigation from '@/components/navigation'
 import Footer from '@/components/footer'
 
 export const metadata: Metadata = {
-  title: 'Contact Us - Get in Touch with Dubhe Team',
-  description: 'Contact the Dubhe team about technical support, ecosystem programs and general inquiries.',
+  title: 'Contact Us | Dubhe Engine & Obelisk Labs',
+  description: 'Contact the Obelisk Labs & Dubhe team about technical support, commercial licensing, partnerships, and general inquiries.',
   keywords: [
     'contact Dubhe',
-    'Dubhe support',
+    'Obelisk Labs support',
     'business inquiries',
     'partnership',
     'technical support',
-    'grant applications',
-    'investor relations',
     'media inquiries'
   ],
   openGraph: {
-    title: 'Contact Dubhe - Get in Touch with Our Team',
-    description: 'Contact the Dubhe team about technical support, ecosystem programs and general inquiries.',
+    title: 'Contact Dubhe & Obelisk Labs',
+    description: 'Contact the Obelisk Labs & Dubhe team about technical support, partnerships, and general inquiries.',
     url: '/contact',
     type: 'website',
     images: [
       {
-        url: '/mediakit/dubhe/png/a.png',
-        width: 3821,
-        height: 906,
-        alt: 'Contact Dubhe Foundation',
+        url: '/og-card.png',
+        width: 1200,
+        height: 630,
+        alt: 'Contact Dubhe & Obelisk Labs',
       },
     ],
   },
   twitter: {
-    title: 'Contact Dubhe - Get in Touch with Our Team',
-    description: 'Contact the Dubhe team about technical support, ecosystem programs and general inquiries.',
-    images: ['/mediakit/dubhe/png/a.png'],
+    card: 'summary_large_image',
+    title: 'Contact Dubhe & Obelisk Labs',
+    description: 'Contact the Obelisk Labs & Dubhe team about technical support, partnerships, and general inquiries.',
+    images: ['/og-card.png'],
   },
   alternates: {
     canonical: '/contact',
   },
 }
 
-export default function ContactLayout({
+export default async function ContactLayout({
   children,
+  params,
 }: {
   children: React.ReactNode
+  params: Promise<{ locale: string }>
 }) {
+  const { locale } = await params
   return (
     <>
       <script
@@ -52,36 +55,43 @@ export default function ContactLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ContactPage",
-            "name": "Contact Dubhe Foundation",
-            "description": "Contact the Dubhe team about technical support, ecosystem programs and general inquiries.",
+            "name": "Contact Dubhe & Obelisk Labs",
+            "description": "Contact the Obelisk Labs & Dubhe team about technical support, partnerships, and general inquiries.",
             "url": "https://dubhe.obelisk.build/contact",
             "mainEntity": {
               "@type": "Organization",
-              "name": "Dubhe Foundation",
-              "email": "hello@dubhe.network",
+              "name": "Obelisk Labs",
+              "url": "https://obelisk.build",
+              "email": "hello@obelisk.build",
               "contactPoint": [
                 {
                   "@type": "ContactPoint",
                   "contactType": "Customer Service",
                   "email": "hello@obelisk.build",
-                  "availableLanguage": ["English"]
+                  "availableLanguage": ["English", "Chinese"]
                 },
                 {
-                  "@type": "ContactPoint", 
+                  "@type": "ContactPoint",
                   "contactType": "Business Development",
                   "email": "dubhe@obelisk.build",
-                  "availableLanguage": ["English"]
+                  "availableLanguage": ["English", "Chinese"]
                 }
               ]
             }
           })
         }}
       />
-      <Navigation />
-      <main className="pt-16">
-        {children}
-      </main>
-      <Footer />
+      {isSpaceLocale(locale) ? (
+        <SpaceShell locale={locale} routePath="contact">
+          {children}
+        </SpaceShell>
+      ) : (
+        <>
+          <Navigation />
+          <main className="pt-16">{children}</main>
+          <Footer />
+        </>
+      )}
     </>
   )
 }

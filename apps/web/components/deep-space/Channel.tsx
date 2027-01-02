@@ -10,7 +10,7 @@ export default function Channel({ locale, page, children }: SpaceProps) {
           <div className="hero-copy">
             <div className="product-id">
               <i data-icon="wave" />
-              Dubhe Channel
+              Dubhe Channel · Preview
             </div>
             <h1 id="hero-title">
               <span>{copy.channel.title}</span>

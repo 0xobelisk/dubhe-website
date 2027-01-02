@@ -9,7 +9,7 @@ test.describe('Language switch on the home and Wallet pages', () => {
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
     const showcase = page.locator('#magic-brothers')
     await expect(showcase.getByRole('heading', { level: 2 })).toBeVisible()
-    await expect(showcase.locator('a[href*="dubhe-scan.obelisk.build/commonware/tx/"]')).toHaveCount(2)
+    await expect(showcase.locator('a[href*="scan.obelisk.build/obelisk/tx/"]')).toHaveCount(2)
 
     const selector = page.locator('[data-language-selector]')
     await selector.locator('summary').click()

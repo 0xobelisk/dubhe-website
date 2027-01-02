@@ -115,9 +115,9 @@
 }
 [data-space] header.solid,
 [data-space] header.open {
-  background: #070813e8;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: #070914;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   box-shadow: 0 1px var(--line);
 }
 [data-space] nav,
@@ -869,14 +869,17 @@
     width: 100%;
     position: absolute;
     transform: none;
-    max-height: calc(100dvh - 84px);
+    max-height: calc(100dvh - 72px);
     overflow: auto;
     padding: 12px 23px 20px;
-    background: #0a0c1afc;
+    background: #070914;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     border-radius: 0 0 18px 18px;
-    box-shadow: 0 17px 25px #05061159;
+    box-shadow: 0 24px 48px rgba(3, 4, 14, 0.92);
     border: 1px solid var(--line);
     font-size: 16px;
+    z-index: 40;
   }
   [data-space] .open .navlinks {
     display: block;

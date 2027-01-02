@@ -3,16 +3,20 @@ import { localeNames } from '@/i18n/routing'
 export const products = [
   ['engine', 'Engine', 'layers'],
   ['channel', 'Channel', 'wave'],
-  ['os', 'OS', 'orbit'],
   ['wallet', 'Wallet', 'wallet'],
 ] as const
-export type SpacePage = 'home' | (typeof products)[number][0]
-export type SpaceProps = { locale: string; page: SpacePage; children?: React.ReactNode }
+export type SpacePage = 'home' | (typeof products)[number][0] | 'subpage'
+export type SpaceProps = {
+  locale: string
+  page: SpacePage
+  routePath?: string
+  children?: React.ReactNode
+}
 
-export function Header({ locale, page }: SpaceProps) {
+export function Header({ locale, page, routePath }: SpaceProps) {
   const copy = useSpaceCopy()
   const home = '/' + locale,
-    suffix = page === 'home' ? '' : '/' + page
+    suffix = page === 'home' ? '' : page === 'subpage' ? (routePath ? '/' + routePath : '') : '/' + page
   return (
     <header>
       <nav className="wide" data-rec="nav.bar" aria-label={copy.shared.main}>
@@ -179,7 +183,7 @@ export function NextProduct({ locale, page }: SpaceProps) {
     </div>
   )
 }
-export function Footer({ locale }: SpaceProps) {
+export function Footer({ locale, page }: SpaceProps) {
   const copy = useSpaceCopy()
   return (
     <>
@@ -198,15 +202,17 @@ export function Footer({ locale }: SpaceProps) {
           <a href="#home">{copy.shared.backToTop} ↑</a>
         </div>
       </footer>
-      <dialog id="cinema" aria-label="Dubhe Wallet">
-        <div>
-          <b>Dubhe Wallet</b>
-          <button aria-label={copy.shared.closeFilm}>
-            <i data-icon="x" />
-          </button>
-        </div>
-        <video id="film" playsInline controls preload="none" src="/space/film.mp4" />
-      </dialog>
+      {page !== 'subpage' && (
+        <dialog id="cinema" aria-label="Dubhe Wallet">
+          <div>
+            <b>Dubhe Wallet</b>
+            <button aria-label={copy.shared.closeFilm}>
+              <i data-icon="x" />
+            </button>
+          </div>
+          <video id="film" playsInline controls preload="none" src="/space/film.mp4" />
+        </dialog>
+      )}
       <div role="status" id="notice" />
     </>
   )

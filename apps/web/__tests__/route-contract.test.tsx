@@ -322,9 +322,9 @@ describe('real home and investor sections', () => {
     expect(within(example).getByText('dubhe-ip-test-20261202-v1')).toBeVisible()
     expect(within(example).getByRole('heading', { name: 'Test settlement receipts' })).toBeVisible()
     expectExternalLink(within(example).getByRole('link', { name: 'Ad settlement' }),
-      'https://dubhe-scan.obelisk.build/commonware/tx/e4be296265c84d0b4ee23e467a2c8577ef7ed256281949b65ea16558046ef6f6')
+      'https://scan.obelisk.build/obelisk/tx/e4be296265c84d0b4ee23e467a2c8577ef7ed256281949b65ea16558046ef6f6')
     expectExternalLink(within(example).getByRole('link', { name: 'In-game purchase' }),
-      'https://dubhe-scan.obelisk.build/commonware/tx/10f7f418d05472ccd5648706a69593be64779c6ba2e243a8424f4eb6e664de58')
+      'https://scan.obelisk.build/obelisk/tx/10f7f418d05472ccd5648706a69593be64779c6ba2e243a8424f4eb6e664de58')
     expect(screen.getByRole('heading', { name: 'Build and verify on Sui' })).toBeVisible()
   })
 
@@ -507,8 +507,7 @@ const publicLayouts: Array<{ route: string; schemaType: string; load: () => Prom
 
 const productHeadings = {
   engine: { en: 'One schema. Two languages.', 'zh-CN': '定义一份模型， 生成两种代码。' },
-  channel: { en: 'Two players. One live world.', 'zh-CN': '两端互动， 实时同步。' },
-  os: { en: 'Many chains. One interface.', 'zh-CN': '多条网络， 一个入口。' },
+  channel: { en: 'Ephemeral Move. Instant settlement.', 'zh-CN': '瞬时 Move 执行， 可验证链上结算。' },
   wallet: { en: 'Your wallet. Your call.', 'zh-CN': '你的钱包， 由你授权。' },
 }
 
@@ -558,7 +557,7 @@ describe.each(['en', 'zh-CN'] as const)('deep-space first paint in %s', locale =
     }
     const example = page.getByRole('region', { name: messages.productOverview.home.caseTitle })
     expect(within(example).getByRole('heading', { name: messages.productOverview.home.receipts })).toBeVisible()
-    expect(example.querySelectorAll('a[href^="https://dubhe-scan.obelisk.build/commonware/tx/"]')).toHaveLength(2)
+    expect(example.querySelectorAll('a[href^="https://scan.obelisk.build/obelisk/tx/"]')).toHaveLength(2)
   })
 
   it.each(Object.keys(productHeadings) as (keyof typeof productHeadings)[])('keeps %s localized with the correct structured data', async route => {
@@ -583,8 +582,88 @@ describe.each(['en', 'zh-CN'] as const)('deep-space first paint in %s', locale =
 })
 
 describe('public route layout and search metadata contracts', () => {
-  it.each(publicLayouts)('$route keeps its canonical URL, structured data, navigation and page content aligned', async ({ route, schemaType, load }) => {
+  const spaceShellRoutes = new Set(['contact', 'privacy', 'terms', 'media-kit'])
+
+  it('redirects /os layout directly to /engine', async () => {
+    const { permanentRedirect } = await import('next/navigation')
+    const osLayout = await import('../app/[locale]/os/layout')
+    await osLayout.default({ children: null, params: Promise.resolve({ locale: 'zh-CN' }) })
+    expect(permanentRedirect).toHaveBeenCalledWith('/zh-CN/engine')
+    expect(osLayout.metadata.robots).toEqual({ index: false, follow: false })
+  })
+
+  it('renders media-kit layout inside the deep-space shell', async () => {
+    const mediaKitLayout = await import('../app/[locale]/media-kit/layout')
+    const markup = renderToStaticMarkup(
+      <NextIntlClientProvider locale="en" messages={english} timeZone="UTC">
+        {await mediaKitLayout.default({ children: <h1>Media Kit</h1>, params: Promise.resolve({ locale: 'en' }) })}
+      </NextIntlClientProvider>,
+    )
+    const { container } = render(<div dangerouslySetInnerHTML={{ __html: markup }} />)
+    expect(container.querySelector('[data-space]')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Media Kit' })).toBeVisible()
+  })
+
+  it('publishes only active public routes in sitemap.xml without retired legacy slugs', async () => {
+    const sitemapMod = await import('../app/[locale]/sitemap')
+    const entries = sitemapMod.default()
+    const urls = entries.map((e) => e.url)
+    expect(urls).toEqual([
+      'https://dubhe.obelisk.build',
+      'https://dubhe.obelisk.build/engine',
+      'https://dubhe.obelisk.build/channel',
+      'https://dubhe.obelisk.build/wallet',
+      'https://dubhe.obelisk.build/media-kit',
+      'https://dubhe.obelisk.build/privacy',
+      'https://dubhe.obelisk.build/terms',
+      'https://dubhe.obelisk.build/contact',
+    ])
+    for (const retired of ['/os', '/grants', '/token', '/foundation', '/labs']) {
+      expect(urls.some((u) => u.endsWith(retired))).toBe(false)
+    }
+    expect(Object.keys(entries[0]!.alternates?.languages ?? {})).toHaveLength(22)
+  })
+
+  it('mounts SpaceShell navigation interactions cleanly without hero media elements', async () => {
+    const { mountSpace } = await import('../components/deep-space/mount-space.js')
+    const { SpaceShell } = await import('../components/deep-space/SpacePage')
+    const markup = renderToStaticMarkup(
+      <NextIntlClientProvider locale="en" messages={english} timeZone="UTC">
+        <SpaceShell locale="en" routePath="contact">
+          <h1>Contact</h1>
+        </SpaceShell>
+      </NextIntlClientProvider>,
+    )
+    const { container } = render(<div dangerouslySetInnerHTML={{ __html: markup }} />)
+    const root = container.querySelector('[data-space]')!
+    vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })))
+    const cleanup = mountSpace(root, 'subpage', english.space)
+    const header = root.querySelector('header')!
+    expect(header).toHaveClass('solid')
+    const menuBtn = root.querySelector('#menu') as HTMLButtonElement
+    const productsBtn = root.querySelector('.dropdown button') as HTMLButtonElement
+    const pop = root.querySelector('.pop') as HTMLElement
+    menuBtn.click()
+    expect(header).toHaveClass('open')
+    expect(menuBtn.getAttribute('aria-expanded')).toBe('true')
+    productsBtn.click()
+    expect(pop.hidden).toBe(false)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    expect(pop.hidden).toBe(true)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    expect(header).not.toHaveClass('open')
+    const search = root.querySelector('[data-language-selector] input') as HTMLInputElement
+    search.value = '日本語'
+    search.dispatchEvent(new Event('input'))
+    const visibleLangs = [...root.querySelectorAll('[data-language-selector] a[hreflang]')].filter((a) => !(a as HTMLElement).hidden)
+    expect(visibleLangs).toHaveLength(1)
+    expect(visibleLangs[0]!.getAttribute('href')).toBe('/ja/contact')
+    cleanup()
+  })
+
+  it.each(publicLayouts.filter(item => item.route !== 'os'))('$route keeps its canonical URL, structured data, navigation and page content aligned', async ({ route, schemaType, load }) => {
     const product = route in productHeadings
+    const usesSpaceNav = product || spaceShellRoutes.has(route)
     const locale = product ? 'fr' : 'en'
     const messages = product ? french : english
     const params = Promise.resolve({ locale })
@@ -607,9 +686,9 @@ describe('public route layout and search metadata contracts', () => {
       name: heading ? `${heading.title} ${heading.accent}` : `${route} product and community information`,
     })).toBeVisible()
     const nav = within(screen.getByRole('navigation'))
-    expect(nav.getByRole('button', { name: product ? messages.space.shared.products : messages.navigation.build, exact: true })).toBeVisible()
+    expect(nav.getByRole('button', { name: usesSpaceNav ? messages.space.shared.products : messages.navigation.build, exact: true })).toBeVisible()
     const footer = within(screen.getByRole('contentinfo'))
-    const links = product ? messages.space.shared : messages.footer.links
+    const links = usesSpaceNav ? messages.space.shared : messages.footer.links
     expect(footer.getByRole('link', { name: links.privacy })).toHaveAttribute('href', '/' + locale + '/privacy')
     expect(footer.getByRole('link', { name: links.terms })).toHaveAttribute('href', '/' + locale + '/terms')
 

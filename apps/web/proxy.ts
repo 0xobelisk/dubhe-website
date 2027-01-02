@@ -34,6 +34,52 @@ const unprefixedIntlProxy = createMiddleware({
   alternateLinks: false,
 })
 
+const RETIRED_HOME_SLUGS = new Set([
+  'token',
+  'grants',
+  'foundation',
+  'labs',
+  'investor',
+  'incubation',
+  'proposal',
+  'ambassador',
+  'moderators',
+  'events',
+  'portal',
+  'team',
+])
+
+function resolveRetiredRedirect(pathname: string): string | null {
+  let normalizedPathname: string
+  try {
+    normalizedPathname = decodeURI(pathname)
+  } catch {
+    return null
+  }
+
+  const trimmed = normalizedPathname.replace(/\/+$/, '') || '/'
+  const segments = trimmed.split('/').filter(Boolean)
+  const firstSegment = segments[0]
+  if (!firstSegment) return null
+
+  const matchedLocale = routing.locales.find(
+    (locale) => locale.toLowerCase() === firstSegment.toLowerCase()
+  )
+  const locale = matchedLocale || routing.defaultLocale
+  const routeSegment = (matchedLocale ? segments[1] : firstSegment)?.toLowerCase()
+  if (!routeSegment) return null
+
+  if (routeSegment === 'os') {
+    return `/${locale}/engine`
+  }
+
+  if (RETIRED_HOME_SLUGS.has(routeSegment)) {
+    return `/${locale}`
+  }
+
+  return null
+}
+
 function hasLocalePrefix(pathname: string): boolean {
   let normalizedPathname: string
   try {
@@ -92,6 +138,19 @@ export default async function proxy(request: NextRequest) {
     pathname === '/robots.txt' ||
     pathname === '/sitemap.xml' ||
     pathname === '/llms.txt'
+
+  if (!isApiRoute && !isMetadataRoute && (request.method === 'GET' || request.method === 'HEAD')) {
+    const retiredTarget = resolveRetiredRedirect(pathname)
+    if (retiredTarget) {
+      const targetUrl = new URL(retiredTarget, request.url)
+      const redirectResponse = NextResponse.redirect(targetUrl, 301)
+      Object.entries(securityHeaders).forEach(([key, value]) => {
+        redirectResponse.headers.set(key, value)
+      })
+      return redirectResponse
+    }
+  }
+
   const useUnprefixedRouting =
     (request.method === 'GET' || request.method === 'HEAD') &&
     !pathname.includes('.') &&

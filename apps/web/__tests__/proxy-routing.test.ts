@@ -222,4 +222,17 @@ describe('proxy locale routing with real next-intl middleware', () => {
       expect(matcher.test(pathname)).toBe(false)
     }
   )
+
+  it.each([
+    ['/os', '/en/engine'],
+    ['/zh-CN/os', '/zh-CN/engine'],
+    ['/grants', '/en'],
+    ['/zh-CN/token', '/zh-CN'],
+    ['/en/foundation', '/en'],
+  ])('permanently redirects retired route %s to %s with 301', async (pathname, target) => {
+    const response = await proxy(request(pathname))
+    expect(response.status).toBe(301)
+    expect(response.headers.get('Location')).toBe(`${origin}${target}`)
+    expectSecurityHeaders(response)
+  })
 })

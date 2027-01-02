@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Code2, Database, ReceiptText, Walle
 import { Link } from "@/i18n/navigation"
 
 const release = "dubhe-ip-test-20261202-v1"
-const scan = "https://dubhe-scan.obelisk.build"
+const scan = "https://scan.obelisk.build"
 const assetLicense = "https://testnet.suivision.xyz/txblock/B8ahtceBBU7QKSWLWUhMbumu8zH1DJAqQv6CDwQN2rQp"
 const receipts = [
   { kind: "ad", digest: "e4be296265c84d0b4ee23e467a2c8577ef7ed256281949b65ea16558046ef6f6" },
@@ -13,11 +13,12 @@ const receipts = [
 
 export default function ProductOverview({space=false}: {space?:boolean} = {}) {
   const t = useTranslations("productOverview.home")
-  const direction = useLocale() === "ur" ? "rtl" : undefined
+  const locale = useLocale()
+  const direction = locale === "ur" || locale === "ar" ? "rtl" : undefined
   const products = [
     { name: "Dubhe Engine", description: t("engine"), href: "/engine", icon: Code2 },
     { name: "Dubhe Wallet", description: t("wallet"), href: "/wallet", icon: Wallet },
-    { name: "DubheScan", description: t("scan"), href: scan, icon: ReceiptText },
+    { name: "Obelisk Scan", description: t("scan"), href: scan, icon: ReceiptText },
     { name: "Indexer Lab", description: t("indexer"), href: "https://obelisk.build/dashboard/organization/indexer-lab", icon: Database },
   ]
 
@@ -69,7 +70,7 @@ export default function ProductOverview({space=false}: {space?:boolean} = {}) {
               <ul className="mt-4 space-y-2">
                 {receipts.map(({ kind, digest }) => (
                   <li key={kind}>
-                    <a href={scan + "/commonware/tx/" + digest} target="_blank" rel="noopener noreferrer"
+                    <a href={scan + "/obelisk/tx/" + digest} target="_blank" rel="noopener noreferrer"
                       className="flex min-h-11 items-center gap-3 rounded-lg border border-slate-700 px-3 py-2 text-sm font-medium text-slate-100 hover:border-violet-400 hover:bg-slate-800">
                       <ReceiptText className="h-4 w-4 shrink-0 text-violet-300" aria-hidden />
                       {t(kind)}<ArrowUpRight className="ms-auto h-4 w-4 shrink-0 text-violet-300" aria-hidden />
