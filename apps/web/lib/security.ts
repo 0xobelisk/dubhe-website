@@ -269,7 +269,7 @@ export function generateCSP(nonce?: string): string {
     "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
     "img-src 'self' data: blob: *.vercel.app *.obelisk.build",
     "font-src 'self' fonts.gstatic.com",
-    "connect-src 'self' *.sentry.io *.vercel-insights.com vitals.vercel-insights.com",
+    "connect-src 'self' *.sentry.io *.vercel-insights.com vitals.vercel-insights.com https://ops.obelisk.build",
     "frame-ancestors 'none'",
     "form-action 'self'",
     "base-uri 'self'",

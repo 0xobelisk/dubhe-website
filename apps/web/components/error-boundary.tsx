@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { captureException } from '@/lib/browser-monitoring'
+import { captureHandledError } from '@/lib/sentinel'
 import { Button } from '@workspace/ui/components/button'
 
 interface ErrorBoundaryState {
@@ -31,7 +32,16 @@ export class ErrorBoundary extends React.Component<
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error('Error caught by boundary:', error, errorInfo)
-    
+
+    captureHandledError(error, {
+      flow: 'error_boundary',
+      step: 'component_did_catch',
+      severity: 'p0',
+      stateSnapshot: {
+        componentStack: (errorInfo.componentStack || '').slice(0, 600),
+      },
+    })
+
     // Send error to Sentry with additional context
     captureException(error, {
       contexts: {

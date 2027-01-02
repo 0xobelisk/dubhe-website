@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "build": "turbo build",
+    "sourcemaps:sentinel": "node scripts/upload-web-sourcemaps.mjs",
+    "sourcemaps:strip": "node scripts/upload-web-sourcemaps.mjs --strip-only",
     "dev": "turbo dev",
     "start": "pnpm --filter web start",
     "lint": "turbo lint",

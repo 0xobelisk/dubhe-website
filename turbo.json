@@ -3,11 +3,13 @@
   "ui": "tui",
   "globalEnv": [
     "ANALYZE",
+    "CF_PAGES_COMMIT_SHA",
     "CI",
     "DEBUG_KEY",
     "NEXT_CONFIG_ENV",
     "NEXT_RUNTIME",
     "NODE_ENV",
+    "OBELISK_SENTINEL_UPLOAD_TOKEN",
     "RESEND_API_KEY",
     "RESEND_FROM_EMAIL",
     "RESEND_TO_EMAIL",
