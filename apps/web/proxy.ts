@@ -20,7 +20,7 @@ const securityHeaders = {
     img-src 'self' data: blob: *.vercel.app *.obelisk.build;
     media-src 'self' https://cdn.prod.website-files.com;
     font-src 'self' fonts.gstatic.com;
-    connect-src 'self' *.sentry.io *.vercel-insights.com vitals.vercel-insights.com https://cloudflareinsights.com;
+    connect-src 'self' *.sentry.io *.vercel-insights.com vitals.vercel-insights.com https://cloudflareinsights.com https://ops.obelisk.build;
     frame-ancestors 'none';
     form-action 'self';
     base-uri 'self';

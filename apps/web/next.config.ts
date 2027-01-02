@@ -45,8 +45,8 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion', '@sentry/nextjs', 'react-countup'],
   },
-  // Optimize production builds
-  productionBrowserSourceMaps: false,
+  // Enable private browser sourcemaps only when Sentinel upload token is provided
+  productionBrowserSourceMaps: Boolean(process.env.OBELISK_SENTINEL_UPLOAD_TOKEN),
   poweredByHeader: false,
   webpack(config, { dev, isServer }) {
     const splitChunks = config.optimization?.splitChunks;

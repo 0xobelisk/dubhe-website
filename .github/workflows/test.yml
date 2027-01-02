@@ -199,6 +199,7 @@ jobs:
         run: pnpm build
         env:
           NODE_ENV: production
+          OBELISK_SENTINEL_UPLOAD_TOKEN: ${{ secrets.OBELISK_SENTINEL_UPLOAD_TOKEN }}
 
       - name: Check build output
         run: |
@@ -207,3 +208,9 @@ jobs:
             exit 1
           fi
           echo "Build successful"
+
+      - name: Upload and strip private sourcemaps
+        run: pnpm run sourcemaps:sentinel
+        env:
+          OBELISK_SENTINEL_UPLOAD_TOKEN: ${{ secrets.OBELISK_SENTINEL_UPLOAD_TOKEN }}
+          GITHUB_SHA: ${{ github.sha }}

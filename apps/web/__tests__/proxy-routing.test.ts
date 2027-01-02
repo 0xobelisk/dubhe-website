@@ -30,6 +30,7 @@ function expectSecurityHeaders(response: Response) {
   expect(response.headers.get('Content-Security-Policy')).toContain("default-src 'self';")
   expect(response.headers.get('Content-Security-Policy')).toContain("frame-ancestors 'none';")
   expect(response.headers.get('Content-Security-Policy')).toContain("form-action 'self';")
+  expect(response.headers.get('Content-Security-Policy')).toContain('https://ops.obelisk.build')
 }
 
 function expectOriginalRouting(actual: NextResponse, expected: NextResponse) {

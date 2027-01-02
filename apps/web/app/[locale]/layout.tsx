@@ -12,6 +12,7 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { WebVitals } from '@/components/web-vitals';
 import { ServiceWorkerProvider } from '@/components/service-worker-provider';
 import { DeferredWebVitalsDashboard } from '@/components/deferred-web-vitals-dashboard';
+import { SentinelDiagBar } from '@/components/sentinel-diag-bar';
 
 const fontSans = localFont({
 	src: '../fonts/Geist-Variable.woff2',
@@ -263,6 +264,7 @@ export default async function LocaleLayout({
               <DeferredWebVitalsDashboard />
               <ServiceWorkerProvider />
               <ServiceWorkerCleanup />
+              <SentinelDiagBar locale={locale} />
               {children}
             </Providers>
           </ErrorBoundary>
