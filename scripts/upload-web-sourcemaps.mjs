@@ -71,99 +71,6 @@ const stripDirs = [
   path.join(webDir, 'public'),
 ];
 
-const discovered = [];
-const seenAssetPaths = new Set();
-for (const target of uploadRoots) {
-  const files = walkFiles(target.dir, (filePath) =>
-    filePath.endsWith('.js.map'),
-  );
-  for (const filePath of files) {
-    const rel = path.relative(target.dir, filePath).replace(/\\/g, '/');
-    const assetPath = `${target.prefix}${rel}`;
-    if (seenAssetPaths.has(assetPath)) continue;
-    seenAssetPaths.add(assetPath);
-    discovered.push({ filePath, assetPath });
-  }
-}
-
-const releaseCommit = resolveReleaseCommit();
-
-if (!stripOnly) {
-  if (!sentinelUploadToken) {
-    console.log(
-      '[sourcemaps] OBELISK_SENTINEL_UPLOAD_TOKEN not set; skipping private R2 upload and stripping public maps',
-    );
-  } else if (!releaseCommit) {
-    console.error(
-      '[sourcemaps] release commit SHA is required when OBELISK_SENTINEL_UPLOAD_TOKEN is set',
-    );
-    process.exit(1);
-  } else if (discovered.length === 0) {
-    console.log(
-      '[sourcemaps] no .js.map files found to upload; continuing with strip pass',
-    );
-  } else {
-    console.log(
-      '[sourcemaps] uploading private browser sourcemaps to Obelisk Sentinel R2',
-    );
-    console.log(
-      JSON.stringify(
-        {
-          app: sentinelApp,
-          commit: releaseCommit,
-          endpoint: sentinelUploadUrl,
-          files: discovered.length,
-        },
-        null,
-        2,
-      ),
-    );
-
-    const concurrency = 8;
-    let cursor = 0;
-    let uploadedCount = 0;
-
-    const uploadOne = async ({ filePath, assetPath }) => {
-      const qs = new URLSearchParams({
-        app: sentinelApp,
-        commit: releaseCommit,
-        assetPath,
-      });
-      const content = fs.readFileSync(filePath, 'utf8');
-      const res = await fetch(`${sentinelUploadUrl}?${qs.toString()}`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${sentinelUploadToken}`,
-          'Content-Type': 'application/json; charset=utf-8',
-        },
-        body: content,
-      });
-      if (!res.ok) {
-        const body = await res.text().catch(() => '');
-        throw new Error(
-          `Upload failed (${res.status}) for ${assetPath}: ${body.slice(0, 200)}`,
-        );
-      }
-      uploadedCount += 1;
-    };
-
-    const workers = Array.from(
-      { length: Math.min(concurrency, discovered.length) },
-      async () => {
-        while (cursor < discovered.length) {
-          const idx = cursor;
-          cursor += 1;
-          await uploadOne(discovered[idx]);
-        }
-      },
-    );
-    await Promise.all(workers);
-    console.log(
-      `[sourcemaps] uploaded ${uploadedCount}/${discovered.length} private sourcemaps to Obelisk Sentinel R2`,
-    );
-  }
-}
-
 function removeFiles(dir, extension) {
   const files = walkFiles(dir, (filePath) => filePath.endsWith(extension));
   for (const filePath of files) {
@@ -192,18 +99,115 @@ function stripSourceMappingUrlComments(dir, extensions) {
   return changed;
 }
 
-let removedMaps = 0;
-let strippedAssets = 0;
-for (const dir of stripDirs) {
-  removedMaps += removeFiles(dir, '.map');
-  strippedAssets += stripSourceMappingUrlComments(dir, ['.js', '.css']);
+function stripPublicSourceMaps() {
+  let removedMaps = 0;
+  let strippedAssets = 0;
+  for (const dir of stripDirs) {
+    removedMaps += removeFiles(dir, '.map');
+    strippedAssets += stripSourceMappingUrlComments(dir, ['.js', '.css']);
+  }
+  console.log(
+    JSON.stringify({
+      app: sentinelApp,
+      stripOnly,
+      removedMaps,
+      strippedAssets,
+    }),
+  );
 }
 
-console.log(
-  JSON.stringify({
-    app: sentinelApp,
-    stripOnly,
-    removedMaps,
-    strippedAssets,
-  }),
-);
+const discovered = [];
+const seenAssetPaths = new Set();
+for (const target of uploadRoots) {
+  const files = walkFiles(target.dir, (filePath) =>
+    filePath.endsWith('.js.map'),
+  );
+  for (const filePath of files) {
+    const rel = path.relative(target.dir, filePath).replace(/\\/g, '/');
+    const assetPath = `${target.prefix}${rel}`;
+    if (seenAssetPaths.has(assetPath)) continue;
+    seenAssetPaths.add(assetPath);
+    discovered.push({ filePath, assetPath });
+  }
+}
+
+const releaseCommit = resolveReleaseCommit();
+
+try {
+  if (!stripOnly) {
+    if (!sentinelUploadToken) {
+      console.log(
+        '[sourcemaps] OBELISK_SENTINEL_UPLOAD_TOKEN not set; skipping private R2 upload and stripping public maps',
+      );
+    } else if (!releaseCommit) {
+      throw new Error(
+        '[sourcemaps] release commit SHA is required when OBELISK_SENTINEL_UPLOAD_TOKEN is set',
+      );
+    } else if (discovered.length === 0) {
+      console.log(
+        '[sourcemaps] no .js.map files found to upload; continuing with strip pass',
+      );
+    } else {
+      console.log(
+        '[sourcemaps] uploading private browser sourcemaps to Obelisk Sentinel R2',
+      );
+      console.log(
+        JSON.stringify(
+          {
+            app: sentinelApp,
+            commit: releaseCommit,
+            endpoint: sentinelUploadUrl,
+            files: discovered.length,
+          },
+          null,
+          2,
+        ),
+      );
+
+      const concurrency = 8;
+      let cursor = 0;
+      let uploadedCount = 0;
+
+      const uploadOne = async ({ filePath, assetPath }) => {
+        const qs = new URLSearchParams({
+          app: sentinelApp,
+          commit: releaseCommit,
+          assetPath,
+        });
+        const content = fs.readFileSync(filePath, 'utf8');
+        const res = await fetch(`${sentinelUploadUrl}?${qs.toString()}`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${sentinelUploadToken}`,
+            'Content-Type': 'application/json; charset=utf-8',
+          },
+          body: content,
+        });
+        if (!res.ok) {
+          const body = await res.text().catch(() => '');
+          throw new Error(
+            `Upload failed (${res.status}) for ${assetPath}: ${body.slice(0, 200)}`,
+          );
+        }
+        uploadedCount += 1;
+      };
+
+      const workers = Array.from(
+        { length: Math.min(concurrency, discovered.length) },
+        async () => {
+          while (cursor < discovered.length) {
+            const idx = cursor;
+            cursor += 1;
+            await uploadOne(discovered[idx]);
+          }
+        },
+      );
+      await Promise.all(workers);
+      console.log(
+        `[sourcemaps] uploaded ${uploadedCount}/${discovered.length} private sourcemaps to Obelisk Sentinel R2`,
+      );
+    }
+  }
+} finally {
+  stripPublicSourceMaps();
+}
