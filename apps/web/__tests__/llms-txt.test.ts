@@ -14,7 +14,7 @@ describe('/llms.txt route handler', () => {
     expect(body).toContain('https://dubhe.obelisk.build')
     expect(body).toContain('https://dubhe.obelisk.build/en/engine')
     expect(body).toContain('https://dubhe.obelisk.build/en/channel')
-    expect(body).toContain('https://dubhe.obelisk.build/en/os')
+    expect(body).not.toContain('https://dubhe.obelisk.build/en/os')
     expect(body).toContain('https://dubhe.obelisk.build/en/wallet')
     expect(body).toContain('https://wallet.dubhe.obelisk.build')
     expect(body).toContain('https://dubhe.mintlify.app/')

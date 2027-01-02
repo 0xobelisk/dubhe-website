@@ -1,51 +1,61 @@
 import { SpacePage, isSpaceLocale } from "@/components/deep-space/SpacePage"
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import Navigation from '@/components/navigation'
 import Footer from '@/components/footer'
 
-export const metadata: Metadata = {
-  title: 'Dubhe Channel - Decentralized Communication Network',
-  description: 'Connect through Dubhe Channel, a secure, decentralized communication infrastructure. Experience peer-to-peer messaging, encrypted channels, and Web3 social networking.',
-  keywords: [
-    'Dubhe Channel',
-    'decentralized communication',
-    'peer-to-peer messaging',
-    'encrypted channels',
-    'Web3 social network',
-    'blockchain communication',
-    'secure messaging',
-    'decentralized networking'
-  ],
-  openGraph: {
-    title: 'Dubhe Channel - Decentralized Communication Network',
-    description: 'Secure peer-to-peer communication with encrypted channels and Web3 social networking capabilities.',
-    url: '/channel',
-    type: 'website',
-    images: [
-      {
-        url: '/mediakit/dubhe/png/a.png',
-        width: 3821,
-        height: 906,
-        alt: 'Dubhe Channel - Decentralized Communication',
-      },
-    ],
-  },
-  twitter: {
-    title: 'Dubhe Channel - Decentralized Communication Network',
-    description: 'Secure peer-to-peer communication with encrypted channels and Web3 social networking capabilities.',
-    images: ['/mediakit/dubhe/png/a.png'],
-  },
-  alternates: {
-    canonical: '/channel',
-  },
+type Props = {
+  children: React.ReactNode
+  params: Promise<{ locale: string }>
 }
 
-export default async function ChannelLayout({
-  children, params,
-}: {
-  children: React.ReactNode
-  params: Promise<{ locale:string }>
-}) {
+export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'space.channel' })
+  const title =
+    locale === 'en'
+      ? 'Dubhe Channel | Ephemeral Move Execution Channel (Preview)'
+      : `Dubhe Channel | ${t('title')} ${t('accent')}`
+  const description = t('description')
+  return {
+    title,
+    description,
+    keywords: [
+      'Dubhe Channel',
+      'ephemeral Move execution',
+      'Sui ephemeral rollup',
+      'real-time Move rooms',
+      'AI agent execution channel',
+      'Obelisk Chain',
+      'deterministic settlement receipts',
+    ],
+    openGraph: {
+      title,
+      description,
+      url: '/channel',
+      type: 'website',
+      images: [
+        {
+          url: '/og-card.png',
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/og-card.png'],
+    },
+    alternates: {
+      canonical: '/channel',
+    },
+  }
+}
+
+export default async function ChannelLayout({ children, params }: Props) {
   const { locale } = await params
   return (
     <>
@@ -56,20 +66,20 @@ export default async function ChannelLayout({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             "name": "Dubhe Channel",
-            "description": "Decentralized communication network with encrypted messaging and Web3 social features",
+            "description": "Ephemeral Move execution channel (Architecture Preview) for low-latency multiplayer rooms and AI agent loops with deterministic settlement to Sui and Obelisk Chain.",
             "url": "https://dubhe.obelisk.build/channel",
-            "applicationCategory": "Communication",
+            "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Cross-platform",
             "provider": {
               "@type": "Organization",
-              "name": "Dubhe Foundation"
+              "name": "Obelisk Labs",
+              "url": "https://obelisk.build"
             },
             "featureList": [
-              "Peer-to-peer messaging",
-              "End-to-end encryption",
-              "Decentralized channels",
-              "Web3 social networking",
-              "Privacy protection"
+              "Allowlisted Sui Move VM sandbox execution",
+              "Session-key authorized low-latency room steps",
+              "Deterministic state root & settlement receipts",
+              "Dual settlement compatibility: Sui & Obelisk Chain"
             ]
           })
         }}

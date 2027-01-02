@@ -7,14 +7,9 @@ const criticalContent = [
     description: 'Define your app’s data once. Dubhe Engine generates Move contracts and TypeScript types from the same schema.',
   },
   {
-    path: '/en/os',
-    headline: /^Many chains\.\s*One interface\.$/,
-    description: 'Dubhe OS explores a shared interface for apps across Move networks. Each network keeps its own state.',
-  },
-  {
     path: '/en/channel',
-    headline: /^Two players\.\s*One live world\.$/,
-    description: 'Dubhe Channel connects players peer to peer, so movement and shared interactions can update as they happen.',
+    headline: /^Ephemeral Move\.\s*Instant settlement\.$/,
+    description: 'Architecture Preview: run millisecond multiplayer rooms and AI agent loops on allowlisted Sui Move bytecode with session keys, then commit verifiable receipts back to Sui or Obelisk Chain.',
   },
   {
     path: '/en/wallet',
@@ -27,9 +22,14 @@ const criticalContent = [
     description: "Have questions about Dubhe? Want to partner with us? We'd love to hear from you.",
   },
   {
-    path: '/en/team',
-    headline: /^Meet the\s*Dubhe Foundation Team$/,
-    description: 'Our diverse, global team of engineers, researchers, and community builders is dedicated to advancing the Move ecosystem and empowering developers worldwide.',
+    path: '/en/privacy',
+    headline: /^Your Privacy\s*Matters$/,
+    description: 'Learn how Dubhe Foundation protects your privacy and handles your data with transparency and security.',
+  },
+  {
+    path: '/en/terms',
+    headline: /^Terms of\s*Service$/,
+    description: 'These terms govern your use of Dubhe services, platforms, and blockchain infrastructure.',
   },
 ]
 

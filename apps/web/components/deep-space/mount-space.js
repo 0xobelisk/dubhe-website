@@ -97,143 +97,170 @@ export function mountSpace(container, page, copy) {
     film = $('#film'),
     cinema = $('#cinema'),
     motion = matchMedia('(prefers-reduced-motion:reduce)')
-  space.muted = true
   let paused = motion.matches,
     visible = true,
     ambient = false
-  try {
-    if (sessionStorage.getItem('dubhe:paused') === 'true') paused = true
-  } catch {
-    // Browsers may block session storage in private contexts.
-  }
-  const canvas = $('#stars'),
-    ctx = canvas.getContext('2d')
-  let seed = 847
-  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-  const stars = Array.from({ length: 490 }, () => [random(), random(), random() ** 4, random() * 6.28])
   let anim = 0,
     elapsed = 0,
     prev = 0,
     active = false
-  function draw(time) {
-    const w = canvas.clientWidth,
-      h = canvas.clientHeight,
-      ratio = Math.min(2, devicePixelRatio)
-    if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
-      canvas.width = Math.round(w * ratio)
-      canvas.height = Math.round(h * ratio)
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+  let viewport = null,
+    resize = null
+  const canvas = $('#stars')
+  const hero = $('.hero')
+
+  if (space && canvas && hero) {
+    space.muted = true
+    try {
+      if (sessionStorage.getItem('dubhe:paused') === 'true') paused = true
+    } catch {
+      // Browsers may block session storage in private contexts.
     }
-    ctx.clearRect(0, 0, w, h)
-    for (let j = 0; j < Math.min(490, Math.floor((w * h) / 2100)); j++) {
-      let [x, y, p, a] = stars[j],
-        shine = Math.sin(a + time * (0.65 + p))
-      let sx = x * w + Math.sin(time * 0.15 + a) * p * 6,
-        sy = y * h + Math.cos(time * 0.12 + a) * p * 5
-      let r = 0.36 + p * 0.92
-      ctx.globalAlpha = (0.36 + 0.29 * shine) * (p * 0.65 + 0.61)
-      ctx.fillStyle = j % 4 ? '#efefff' : '#c1b7ff'
-      ctx.beginPath()
-      ctx.arc(sx, sy, r, 0, Math.PI * 2)
-      ctx.fill()
-      if (p > 0.955) {
-        ctx.globalAlpha *= 0.29
-        ctx.fillRect(sx - 4, sy - 0.36, 8, 0.72)
-        ctx.fillRect(sx - 0.36, sy - 4, 0.72, 8)
+    const ctx = canvas.getContext('2d')
+    let seed = 847
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+    const stars = Array.from({ length: 490 }, () => [random(), random(), random() ** 4, random() * 6.28])
+    function draw(time) {
+      if (!ctx) return
+      const w = canvas.clientWidth,
+        h = canvas.clientHeight,
+        ratio = Math.min(2, devicePixelRatio)
+      if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
+        canvas.width = Math.round(w * ratio)
+        canvas.height = Math.round(h * ratio)
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+      }
+      ctx.clearRect(0, 0, w, h)
+      for (let j = 0; j < Math.min(490, Math.floor((w * h) / 2100)); j++) {
+        let [x, y, p, a] = stars[j],
+          shine = Math.sin(a + time * (0.65 + p))
+        let sx = x * w + Math.sin(time * 0.15 + a) * p * 6,
+          sy = y * h + Math.cos(time * 0.12 + a) * p * 5
+        let r = 0.36 + p * 0.92
+        ctx.globalAlpha = (0.36 + 0.29 * shine) * (p * 0.65 + 0.61)
+        ctx.fillStyle = j % 4 ? '#efefff' : '#c1b7ff'
+        ctx.beginPath()
+        ctx.arc(sx, sy, r, 0, Math.PI * 2)
+        ctx.fill()
+        if (p > 0.955) {
+          ctx.globalAlpha *= 0.29
+          ctx.fillRect(sx - 4, sy - 0.36, 8, 0.72)
+          ctx.fillRect(sx - 0.36, sy - 4, 0.72, 8)
+        }
       }
     }
-  }
-  function tick(now) {
-    if (now - prev > 40) {
-      elapsed += Math.min(70, now - prev) * 0.001
-      prev = now
-      draw(elapsed)
+    function tick(now) {
+      if (now - prev > 40) {
+        elapsed += Math.min(70, now - prev) * 0.001
+        prev = now
+        draw(elapsed)
+      }
+      if (active) anim = requestAnimationFrame(tick)
     }
-    if (active) anim = requestAnimationFrame(tick)
-  }
-  function playback() {
-    active = !paused && visible && !document.hidden && !cinema.open
-    container.classList.toggle('still', !active)
-    cancelAnimationFrame(anim)
-    if (active) {
-      space.muted = true
-      space.play().catch(() => {})
-      anim = requestAnimationFrame(tick)
-    } else {
-      space.pause()
-      draw(elapsed)
+    function playback() {
+      active = !paused && visible && !document.hidden && !(cinema && cinema.open)
+      container.classList.toggle('still', !active)
+      cancelAnimationFrame(anim)
+      if (active) {
+        space.muted = true
+        space.play().catch(() => {})
+        anim = requestAnimationFrame(tick)
+      } else {
+        space.pause()
+        draw(elapsed)
+      }
+      if ($('#pause i')) icon($('#pause i'), paused ? 'play' : 'pause')
+      if ($('#pause')) label($('#pause'), paused ? copy.demo.playBackground : copy.shared.pauseBackground)
+      if ($('#ambient')) label($('#ambient'), ambient ? copy.demo.showWebsite : copy.shared.viewNebula)
+      label(menu, copy.shared.menu)
+      if ($('#cinema button')) label($('#cinema button'), copy.shared.closeFilm)
+      if ($('.command button')) label($('.command button'), copy.demo.copyCommand)
+      $('.scroll')?.setAttribute('aria-label', copy.shared.explore)
     }
-    icon($('#pause i'), paused ? 'play' : 'pause')
-    label($('#pause'), paused ? copy.demo.playBackground : copy.shared.pauseBackground)
-    label($('#ambient'), ambient ? copy.demo.showWebsite : copy.shared.viewNebula)
-    label(menu, copy.shared.menu)
-    label($('#cinema button'), copy.shared.closeFilm)
-    if ($('.command button')) label($('.command button'), copy.demo.copyCommand)
-    $('.scroll')?.setAttribute('aria-label', copy.shared.explore)
-  }
-  $('#pause').onclick = () => {
-    paused = !paused
-    try {
-      sessionStorage.setItem('dubhe:paused', String(paused))
-    } catch {
-      // Keep the current playback setting even if storage is unavailable.
-    }
-    playback()
-  }
-  function setAmbient(on) {
-    ambient = on
-    container.classList.toggle('ambient', on)
-    icon($('#ambient i'), on ? 'exit' : 'expand')
-    if (on) scrollTo({ top: 0, behavior: 'instant' })
-    $$('.section,footer,header,.intro,.scroll,.skip,.hero-copy,.switcher,.next').forEach(
-      (el) => (el.inert = on),
-    )
-    playback()
-  }
-  $('#ambient').onclick = () => setAmbient(!ambient)
-  listen(document, 'keydown', (e) => {
-    if (e.key !== 'Escape' || cinema.open) return
-    if (language.open) {
-      language.open = false
-      $('#lang').focus()
-    } else if (ambient) setAmbient(false)
-    else if (!pop.hidden) {
-      toggleProducts(false)
-      products.focus()
-    } else if (head.classList.contains('open')) {
-      toggleMenu(false)
-      menu.focus()
-    }
-  })
-  listen(motion, 'change', () => {
-    paused = motion.matches
-    playback()
-  })
-  listen(document, 'visibilitychange', playback)
-  const viewport = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
-    playback()
-  })
-  viewport.observe($('.hero'))
-  const resize = new ResizeObserver(() => draw(elapsed))
-  resize.observe(canvas)
-  $$('[data-film]').forEach(
-    (el) =>
-      (el.onclick = () => {
-        cinema.showModal()
+    if ($('#pause')) {
+      $('#pause').onclick = () => {
+        paused = !paused
+        try {
+          sessionStorage.setItem('dubhe:paused', String(paused))
+        } catch {
+          // Keep the current playback setting even if storage is unavailable.
+        }
         playback()
-        film.play().catch(() => {})
-      }),
-  )
-  cinema.onclick = (e) => {
-    if (e.target === cinema || e.target.closest('button')) cinema.close()
-  }
-  cinema.onclose = () => {
-    film.pause()
-    film.currentTime = 0
+      }
+    }
+    function setAmbient(on) {
+      ambient = on
+      container.classList.toggle('ambient', on)
+      if ($('#ambient i')) icon($('#ambient i'), on ? 'exit' : 'expand')
+      if (on) scrollTo({ top: 0, behavior: 'instant' })
+      $$('.section,footer,header,.intro,.scroll,.skip,.hero-copy,.switcher,.next').forEach(
+        (el) => (el.inert = on),
+      )
+      playback()
+    }
+    if ($('#ambient')) $('#ambient').onclick = () => setAmbient(!ambient)
+    listen(document, 'keydown', (e) => {
+      if (e.key !== 'Escape' || (cinema && cinema.open)) return
+      if (language.open) {
+        language.open = false
+        $('#lang').focus()
+      } else if (ambient) setAmbient(false)
+      else if (!pop.hidden) {
+        toggleProducts(false)
+        products.focus()
+      } else if (head.classList.contains('open')) {
+        toggleMenu(false)
+        menu.focus()
+      }
+    })
+    listen(motion, 'change', () => {
+      paused = motion.matches
+      playback()
+    })
+    listen(document, 'visibilitychange', playback)
+    viewport = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      playback()
+    })
+    viewport.observe(hero)
+    resize = new ResizeObserver(() => draw(elapsed))
+    resize.observe(canvas)
+    if (cinema && film) {
+      $$('[data-film]').forEach(
+        (el) =>
+          (el.onclick = () => {
+            cinema.showModal()
+            playback()
+            film.play().catch(() => {})
+          }),
+      )
+      cinema.onclick = (e) => {
+        if (e.target === cinema || e.target.closest('button')) cinema.close()
+      }
+      cinema.onclose = () => {
+        film.pause()
+        film.currentTime = 0
+        playback()
+      }
+    }
     playback()
+  } else {
+    head.classList.add('solid')
+    label(menu, copy.shared.menu)
+    listen(document, 'keydown', (e) => {
+      if (e.key !== 'Escape') return
+      if (language.open) {
+        language.open = false
+        $('#lang').focus()
+      } else if (!pop.hidden) {
+        toggleProducts(false)
+        products.focus()
+      } else if (head.classList.contains('open')) {
+        toggleMenu(false)
+        menu.focus()
+      }
+    })
   }
-  playback()
 
   if (page === 'home') {
     const snippets = [
@@ -298,10 +325,10 @@ export function mountSpace(container, page, copy) {
     const articles = $$('article')
     function diagram(chosen) {
       board.querySelectorAll('.plane').forEach((el) => el.remove())
-      for (let i = 3; i >= 0; i--) {
+      for (let i = 2; i >= 0; i--) {
         let on = chosen === i,
-          k = ['layers', 'wave', 'orbit', 'wallet'][i]
-        let lift = 28 + i * 62
+          k = ['layers', 'wave', 'wallet'][i]
+        let lift = 48 + i * 74
         board.insertAdjacentHTML(
           'beforeend',
           '<g class="plane" transform="translate(0 ' +
@@ -369,11 +396,11 @@ export function mountSpace(container, page, copy) {
   setupDemo(page, container, listen, signal, copy)
   return () => {
     controller.abort()
-    viewport.disconnect()
-    resize.disconnect()
+    viewport?.disconnect()
+    resize?.disconnect()
     active = false
     cancelAnimationFrame(anim)
-    space.pause()
-    film.pause()
+    space?.pause()
+    film?.pause()
   }
 }

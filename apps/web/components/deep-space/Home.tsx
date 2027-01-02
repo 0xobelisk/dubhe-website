@@ -119,20 +119,6 @@ export default function Home({ locale, page, children }: SpaceProps) {
                 </a>
               </div>
             </article>
-            <article id="os">
-              <button aria-expanded="false">
-                <i data-icon="orbit" />
-                Dubhe OS
-                <i data-icon="plus" />
-              </button>
-              <div hidden>
-                <p>{copy.home.os}</p>
-                <a href={'/' + locale + '/os'} className="text">
-                  <span>{copy.home.exploreOs}</span>
-                  <i data-icon="arrow" />
-                </a>
-              </div>
-            </article>
             <article id="wallet">
               <button aria-expanded="false">
                 <i data-icon="wallet" />

@@ -1,51 +1,61 @@
 import { SpacePage, isSpaceLocale } from "@/components/deep-space/SpacePage"
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import Navigation from '@/components/navigation'
 import Footer from '@/components/footer'
 
-export const metadata: Metadata = {
-  title: 'Dubhe Engine - High-Performance Move Virtual Machine',
-  description: 'Dubhe Engine provides schema-based Move development tooling, code generation and application libraries.',
-  keywords: [
-    'Dubhe Engine',
-    'Move virtual machine',
-    'smart contract execution',
-    'blockchain VM',
-    'Move VM optimization',
-    'parallel processing',
-    'high-performance blockchain',
-    'Move smart contracts'
-  ],
-  openGraph: {
-    title: 'Dubhe Engine - High-Performance Move Virtual Machine',
-    description: 'Dubhe Engine provides schema-based Move development tooling, code generation and application libraries.',
-    url: '/engine',
-    type: 'website',
-    images: [
-      {
-        url: '/mediakit/dubhe/png/a.png',
-        width: 3821,
-        height: 906,
-        alt: 'Dubhe Engine - Move Virtual Machine',
-      },
-    ],
-  },
-  twitter: {
-    title: 'Dubhe Engine - High-Performance Move Virtual Machine',
-    description: 'Dubhe Engine provides schema-based Move development tooling, code generation and application libraries.',
-    images: ['/mediakit/dubhe/png/a.png'],
-  },
-  alternates: {
-    canonical: '/engine',
-  },
+type Props = {
+  children: React.ReactNode
+  params: Promise<{ locale: string }>
 }
 
-export default async function EngineLayout({
-  children, params,
-}: {
-  children: React.ReactNode
-  params: Promise<{ locale:string }>
-}) {
+export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'space.engine' })
+  const title =
+    locale === 'en'
+      ? 'Dubhe Engine | Schema-Driven Move Engine'
+      : `Dubhe Engine | ${t('title')} ${t('accent')}`
+  const description = t('description')
+  return {
+    title,
+    description,
+    keywords: [
+      'Dubhe Engine',
+      'Sui Move',
+      'Move code generation',
+      'TypeScript SDK',
+      'ECS framework',
+      'Sui indexer',
+      'programmable worlds',
+    ],
+    openGraph: {
+      title,
+      description,
+      url: '/engine',
+      type: 'website',
+      images: [
+        {
+          url: '/og-card.png',
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/og-card.png'],
+    },
+    alternates: {
+      canonical: '/engine',
+    },
+  }
+}
+
+export default async function EngineLayout({ children, params }: Props) {
   const { locale } = await params
   return (
     <>
@@ -56,20 +66,21 @@ export default async function EngineLayout({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             "name": "Dubhe Engine",
-            "description": "Dubhe Engine provides schema-based Move development tooling, code generation and application libraries.",
+            "description": "Schema-driven Move code generator, contract scaffolding, ECS libraries, and TypeScript client SDK for Sui and Obelisk.",
             "url": "https://dubhe.obelisk.build/engine",
-            "applicationCategory": "Blockchain Infrastructure",
+            "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Cross-platform",
             "provider": {
               "@type": "Organization",
-              "name": "Dubhe Foundation"
+              "name": "Obelisk Labs",
+              "url": "https://obelisk.build"
             },
             "featureList": [
-              "Move VM execution",
-              "Parallel processing",
-              "Gas optimization",
-              "Developer tools",
-              "Security auditing"
+              "Schema-driven Move contract generation",
+              "Type-safe TypeScript & React SDKs",
+              "Three-tier storage & ECS world client",
+              "Session keys for delegated signing",
+              "GraphQL & gRPC event indexer"
             ]
           })
         }}

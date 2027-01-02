@@ -1,7 +1,7 @@
 {
   "productOverview": {
     "home": {
-      "caseLabel": "NUMERON 实作案例",
+      "caseLabel": "NUMERON 实战案例",
       "caseTitle": "《魔法兄弟》",
       "caseDescription": "从 Sui 素材授权一路查到游戏版本与收益分成。下面两笔回执对应同一个版本和同一份授权。",
       "game": "在 NUMERON 查看游戏",
@@ -12,16 +12,16 @@
       "ipOwner": "IP 方",
       "platform": "平台",
       "receipts": "测试结算回执",
-      "testNote": "广告与游戏内购皆为模拟测试，使用测试帐本金额。",
+      "testNote": "广告与游戏内购均为模拟测试，使用测试账本金额。",
       "ad": "广告结算",
       "purchase": "游戏内购",
       "toolsTitle": "在 Sui 上开发与验证",
-      "toolsDescription": "从资料结构产生 Move 程式码、串接钱包，并查询应用资料。",
+      "toolsDescription": "从数据结构生成 Move 代码、连接钱包，并查询应用数据。",
       "quickStart": "Sui 快速开始",
-      "engine": "产生 Move 模组，透过 TypeScript SDK 呼叫合约。",
-      "wallet": "连接钱包，审阅并批准登入或交易。",
-      "scan": "浏览 Sui 测试网资料，查验 Obelisk 回执。",
-      "indexer": "预览专案索引，查询已索引的 Sui 测试网资料。"
+      "engine": "生成 Move 模块，通过 TypeScript SDK 调用合约。",
+      "wallet": "连接钱包，审阅并批准登录或交易。",
+      "scan": "浏览 Sui 与 Obelisk 链上数据，查验结算回执。",
+      "indexer": "在 Obelisk Cloud 查询项目级 Sui 测试网索引（需登录）。"
     },
     "wallet": {
       "title": "用 Dubhe Wallet 连接 Sui 应用",
@@ -31,32 +31,32 @@
       "steps": [
         [
           "打开你已有的钱包",
-          "用平常的方式解锁。如果装置列出多把同名 Dubhe 通行密钥，先选以前使用的密钥，解锁后再核对地址。"
+          "按平时的方式解锁。如果设备列出多把同名 Dubhe 通行密钥，先选择以前使用的密钥，解锁后再核对地址。"
         ],
         [
           "核对账户和网络",
-          "用过去的交易纪录，或仍能开启钱包的装置，比对完整 Sui 地址。要更换地址时，先开启要使用的钱包，再重新发起连线。"
+          "用历史交易记录，或仍能打开钱包的设备，比对完整 Sui 地址。需要切换地址时，先打开目标钱包，再重新发起连接。"
         ],
         [
           "检查请求",
-          "遇到扫码登入时，可用 Dubhe Wallet 扫码或贴上授权连结。批准前先确认网站与使用的钱包。"
+          "遇到扫码登录时，可用 Dubhe Wallet 扫码或粘贴授权链接。批准前先确认网站与当前钱包。"
         ]
       ],
       "recoverTitle": "恢复钱包访问权限",
-      "recoverDescription": "如果还有装置能开启旧钱包，先在那台装置核对地址。确认前请保留浏览器资料和已储存的通行密钥。",
+      "recoverDescription": "如果还有设备能打开旧钱包，先在那台设备核对地址。确认前请保留浏览器数据和已保存的通行密钥。",
       "recoverItems": [
-        "如果使用通行密钥，请从当初储存密钥的装置或通行密钥提供者开始。",
-        "若你有该帐户的助记词或私钥备份，可使用「汇入已有钱包」。仅在官方钱包输入，并在使用前核对恢复出的地址。"
+        "如果使用通行密钥，请从当初保存密钥的设备或通行密钥服务商开始。",
+        "如果你有该账户的助记词或私钥备份，可使用「导入已有钱包」。仅在官方钱包输入，并在使用前核对恢复出的地址。"
       ],
       "tryTitle": "在 NUMERON 试用钱包登录",
-      "tryDescription": "打开「讯息」，选择连接钱包，按照 Dubhe Wallet 的提示操作。这个登入流程使用 Sui 测试网。",
+      "tryDescription": "打开「消息」，选择连接钱包，按照 Dubhe Wallet 的提示操作。该登录流程运行在 Sui 测试网。",
       "tryLink": "打开 NUMERON 消息",
       "metaDescription": "打开 Dubhe 网页钱包，连接 Sui 应用，核对账户和网络，或恢复已有钱包。",
       "features": [
         "Dubhe 网页钱包",
         "连接 Sui 钱包",
-        "登入及签名审阅",
-        "汇入已有钱包"
+        "登录及签名审阅",
+        "导入已有钱包"
       ]
     }
   },
@@ -2343,7 +2343,7 @@
       "stack": "Dubhe 产品栈",
       "engine": "从数据模型开始，生成合约和客户端类型，再用 Move 编写应用逻辑。",
       "exploreEngine": "探索 Dubhe Engine",
-      "channel": "通过点对点通道在客户端之间同步状态，让多人应用能及时响应每次操作。",
+      "channel": "架构预览：在瞬时 Move 通道中运行实时多人房间与 AI 智能体循环，并将可验证回执结算回 Sui 或 Obelisk 链。",
       "exploreChannel": "探索 Dubhe Channel",
       "os": "了解 Dubhe OS 如何用统一接口访问多个 Move 网络，分别读取各自的应用状态。",
       "exploreOs": "探索 Dubhe OS",
@@ -2377,28 +2377,28 @@
       "accent": "生成两种代码。"
     },
     "channel": {
-      "title": "两端互动，",
-      "accent": "实时同步。",
-      "description": "Dubhe Channel 让玩家通过点对点连接共享位置和操作，让每一端都能跟上变化。",
-      "trySync": "体验同步",
-      "howItWorks": "工作原理",
-      "demo": "同步演示",
-      "moveStar": "移动一颗星，",
-      "follow": "两端一起变。",
-      "demoDescription": "在左侧星图上移动天枢星。暂停同步，再改变它的位置，恢复同步后观察另一端的变化。",
-      "simulation": "本页模拟两个客户端，无需连接网络。",
-      "local": "本地模拟",
-      "clientA": "客户端 A",
-      "clientB": "客户端 B",
+      "title": "瞬时 Move 执行，",
+      "accent": "可验证链上结算。",
+      "description": "架构预览：基于白名单 Sui Move 字节码与会话密钥，毫秒级运行多人房间与 AI 智能体高频交互，并将确定性回执结算回 Sui 或 Obelisk 链。",
+      "trySync": "体验状态预览",
+      "howItWorks": "架构流程",
+      "demo": "执行预览",
+      "moveStar": "通道高频执行，",
+      "follow": "终局上链结算。",
+      "demoDescription": "体验房间状态同步与断线续传示例：在左侧移动状态，暂停中继同步模拟离线窗口，再恢复连接查看终局对账。",
+      "simulation": "本页为房间同步与断线重连的本地交互预览。Move VM 执行器已在本地验收，L1 托管委派处于架构预览阶段。",
+      "local": "架构预览",
+      "clientA": "会话端 A",
+      "clientB": "会话端 B",
       "architecture": "架构",
-      "guideTitle": "哪些数据该上链？",
+      "guideTitle": "一条 Channel 如何闭环运行？",
       "readDocs": "阅读文档",
-      "input": "玩家输入",
-      "inputBody": "玩家移动时，客户端就可以在本地绘制新位置。第一张星图展示的就是这个视角。",
-      "peers": "点对点更新",
-      "peersBody": "Channel 在客户端之间传递即时状态。这个例子里，重连时只需获取星标的最新位置。",
-      "results": "链上结果",
-      "resultsBody": "游戏可以在链下同步光标移动，把发放藏品这类需要长期保存的结果交给 Move 合约处理。"
+      "input": "会话密钥无感输入",
+      "inputBody": "玩家或 AI 智能体通过 Dubhe Wallet 会话密钥授权一次，局内高频操作零 Gas、无弹窗直接提交。",
+      "peers": "白名单 Move 字节码执行",
+      "peersBody": "通道节点经 Gateway 与 QUIC/mTLS Relay 运行经 SHA-256 白名单校验的 Sui Move 字节码，产出确定性状态根与可恢复检查点。",
+      "results": "双目标确定性结算",
+      "resultsBody": "对局终局、奖励与微结算以可验证回执原子写回 Sui 或 Obelisk 链，并在 Obelisk Scan 公开查验。"
     },
     "os": {
       "title": "多条网络，",

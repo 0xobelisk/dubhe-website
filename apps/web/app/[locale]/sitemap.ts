@@ -4,23 +4,13 @@ import { routing } from '../../i18n/routing'
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://dubhe.obelisk.build'
   
-  // Static pages
+  // Static pages (active public deep-space routes only)
   const staticPages = [
     '',
     '/engine',
-    '/channel', 
-    '/os',
-    '/token',
-    '/foundation',
-    '/labs',
-    '/grants',
-    '/incubation',
-    '/proposal',
-    '/ambassador',
-    '/moderators',
-    '/events',
-    '/media-kit',
+    '/channel',
     '/wallet',
+    '/media-kit',
     '/privacy',
     '/terms',
     '/contact'
@@ -31,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: Object.fromEntries(routing.locales.map(locale => [locale, `${baseUrl}/${locale}${route}`])) },
     lastModified: new Date(),
     changeFrequency: route === '' ? 'daily' : 'weekly',
-    priority: route === '' ? 1 : route.includes('/grants') || route.includes('/incubation') || route.includes('/proposal') ? 0.9 : 0.8,
+    priority: route === '' ? 1 : ['/engine', '/channel', '/wallet'].includes(route) ? 0.9 : 0.7,
   }))
 
   return sitemap

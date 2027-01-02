@@ -5,15 +5,11 @@ test.describe('网站导航 E2E 测试', () => {
     const pages = [
       { path: '/', title: /Dubhe/i },
       { path: '/engine', title: /Engine|引擎/i },
-      { path: '/wallet', title: /Wallet/i },
-      { path: '/os', title: /OS|操作系统/i },
       { path: '/channel', title: /Channel|通道/i },
-      { path: '/labs', title: /Labs|实验室/i },
-      { path: '/grants', title: /Grants|资助/i },
-      { path: '/incubation', title: /Incubation|孵化/i },
-      { path: '/ambassador', title: /Ambassador|大使/i },
-      { path: '/team', title: /Team|团队/i },
-      { path: '/proposal', title: /Proposal|提案/i },
+      { path: '/wallet', title: /Wallet/i },
+      { path: '/media-kit', title: /Media Kit|媒体/i },
+      { path: '/privacy', title: /Privacy|隐私/i },
+      { path: '/terms', title: /Terms|条款/i },
       { path: '/contact', title: /Contact|联系/i }
     ]
 
@@ -120,7 +116,7 @@ test.describe('网站导航 E2E 测试', () => {
     await expect(page.locator('#pause svg')).toBeAttached()
     await page.locator('#engine a[href="/en/engine"]').click()
     await expect(page).toHaveURL('/en/engine')
-    for (const route of ['channel', 'os', 'wallet']) {
+    for (const route of ['channel', 'wallet']) {
       await page.locator(`.switcher a[href="/en/${route}"]`).click()
       await expect(page).toHaveURL('/en/' + route)
       await expect(page.locator('.switcher a[aria-current="page"]')).toHaveAttribute('href', '/en/' + route)
@@ -131,9 +127,12 @@ test.describe('网站导航 E2E 测试', () => {
     const footer = page.getByRole('contentinfo')
     await footer.locator('a[href="/en/contact"]').click()
     await expect(page).toHaveURL('/en/contact')
-    await footer.locator('a[href="/en/labs"]').click()
-    await expect(page).toHaveURL('/en/labs')
     await expect(page.locator('body')).toBeVisible({ timeout: 5000 })
+
+    await page.goto('/en/os', { waitUntil: 'domcontentloaded' })
+    await expect(page).toHaveURL('/en/engine')
+    await page.goto('/en/grants', { waitUntil: 'domcontentloaded' })
+    await expect(page).toHaveURL('/en')
   })
 
   test('移动端导航菜单功能', async ({ page }) => {

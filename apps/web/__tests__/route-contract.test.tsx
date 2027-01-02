@@ -322,9 +322,9 @@ describe('real home and investor sections', () => {
     expect(within(example).getByText('dubhe-ip-test-20261202-v1')).toBeVisible()
     expect(within(example).getByRole('heading', { name: 'Test settlement receipts' })).toBeVisible()
     expectExternalLink(within(example).getByRole('link', { name: 'Ad settlement' }),
-      'https://dubhe-scan.obelisk.build/commonware/tx/e4be296265c84d0b4ee23e467a2c8577ef7ed256281949b65ea16558046ef6f6')
+      'https://scan.obelisk.build/obelisk/tx/e4be296265c84d0b4ee23e467a2c8577ef7ed256281949b65ea16558046ef6f6')
     expectExternalLink(within(example).getByRole('link', { name: 'In-game purchase' }),
-      'https://dubhe-scan.obelisk.build/commonware/tx/10f7f418d05472ccd5648706a69593be64779c6ba2e243a8424f4eb6e664de58')
+      'https://scan.obelisk.build/obelisk/tx/10f7f418d05472ccd5648706a69593be64779c6ba2e243a8424f4eb6e664de58')
     expect(screen.getByRole('heading', { name: 'Build and verify on Sui' })).toBeVisible()
   })
 
@@ -507,8 +507,7 @@ const publicLayouts: Array<{ route: string; schemaType: string; load: () => Prom
 
 const productHeadings = {
   engine: { en: 'One schema. Two languages.', 'zh-CN': '定义一份模型， 生成两种代码。' },
-  channel: { en: 'Two players. One live world.', 'zh-CN': '两端互动， 实时同步。' },
-  os: { en: 'Many chains. One interface.', 'zh-CN': '多条网络， 一个入口。' },
+  channel: { en: 'Ephemeral Move. Instant settlement.', 'zh-CN': '瞬时 Move 执行， 可验证链上结算。' },
   wallet: { en: 'Your wallet. Your call.', 'zh-CN': '你的钱包， 由你授权。' },
 }
 
@@ -558,7 +557,7 @@ describe.each(['en', 'zh-CN'] as const)('deep-space first paint in %s', locale =
     }
     const example = page.getByRole('region', { name: messages.productOverview.home.caseTitle })
     expect(within(example).getByRole('heading', { name: messages.productOverview.home.receipts })).toBeVisible()
-    expect(example.querySelectorAll('a[href^="https://dubhe-scan.obelisk.build/commonware/tx/"]')).toHaveLength(2)
+    expect(example.querySelectorAll('a[href^="https://scan.obelisk.build/obelisk/tx/"]')).toHaveLength(2)
   })
 
   it.each(Object.keys(productHeadings) as (keyof typeof productHeadings)[])('keeps %s localized with the correct structured data', async route => {
@@ -583,8 +582,11 @@ describe.each(['en', 'zh-CN'] as const)('deep-space first paint in %s', locale =
 })
 
 describe('public route layout and search metadata contracts', () => {
-  it.each(publicLayouts)('$route keeps its canonical URL, structured data, navigation and page content aligned', async ({ route, schemaType, load }) => {
+  const spaceShellRoutes = new Set(['contact', 'privacy', 'terms'])
+
+  it.each(publicLayouts.filter(item => item.route !== 'os'))('$route keeps its canonical URL, structured data, navigation and page content aligned', async ({ route, schemaType, load }) => {
     const product = route in productHeadings
+    const usesSpaceNav = product || spaceShellRoutes.has(route)
     const locale = product ? 'fr' : 'en'
     const messages = product ? french : english
     const params = Promise.resolve({ locale })
@@ -607,9 +609,9 @@ describe('public route layout and search metadata contracts', () => {
       name: heading ? `${heading.title} ${heading.accent}` : `${route} product and community information`,
     })).toBeVisible()
     const nav = within(screen.getByRole('navigation'))
-    expect(nav.getByRole('button', { name: product ? messages.space.shared.products : messages.navigation.build, exact: true })).toBeVisible()
+    expect(nav.getByRole('button', { name: usesSpaceNav ? messages.space.shared.products : messages.navigation.build, exact: true })).toBeVisible()
     const footer = within(screen.getByRole('contentinfo'))
-    const links = product ? messages.space.shared : messages.footer.links
+    const links = usesSpaceNav ? messages.space.shared : messages.footer.links
     expect(footer.getByRole('link', { name: links.privacy })).toHaveAttribute('href', '/' + locale + '/privacy')
     expect(footer.getByRole('link', { name: links.terms })).toHaveAttribute('href', '/' + locale + '/terms')
 
